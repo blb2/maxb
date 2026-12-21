@@ -47,14 +47,14 @@ struct sender_data {
 	std::promise<int> num_sends;
 };
 
-static bool parse_addr(const char* str, asio::ip::udp::endpoint& endpoint)
+static bool parse(const char* str, asio::ip::udp::endpoint& endpoint)
 {
 	asio::error_code ec;
-	endpoint.address(asio::ip::address::from_string(str, ec));
+	endpoint.address(asio::ip::make_address(str, ec));
 	return !ec;
 }
 
-static bool parse_int(const char* str, int& value)
+static bool parse(const char* str, int& value)
 {
 	try {
 		value = std::stoi(str);
@@ -112,13 +112,13 @@ int main(int argc, char* argv[])
 	}
 
 	asio::ip::udp::endpoint endpoint;
-	if (!parse_addr(argv[1], endpoint)) {
+	if (!parse(argv[1], endpoint)) {
 		fprintf(stderr, "invalid address: %s\n", argv[1]);
 		return EXIT_FAILURE;
 	}
 
 	int time_sec;
-	if (!parse_int(argv[2], time_sec) || time_sec < 1) {
+	if (!parse(argv[2], time_sec) || time_sec < 1) {
 		fprintf(stderr, "invalid time: %s\n", argv[2]);
 		return EXIT_FAILURE;
 	}
@@ -128,8 +128,8 @@ int main(int argc, char* argv[])
 		buf[i] = 'A' + (i % 26);
 	}
 
-	asio::io_service io;
-	asio::io_service::work* io_work = new asio::io_service::work(io);
+	asio::io_context io;
+	asio::executor_work_guard<asio::io_context::executor_type> io_work = asio::make_work_guard(io);
 
 	std::vector<std::thread> io_threads;
 	for (unsigned int i = 0, n = std::thread::hardware_concurrency(); i != n; i++) {
@@ -180,8 +180,7 @@ int main(int argc, char* argv[])
 	auto   end_time = std::chrono::high_resolution_clock::now();
 	double elapsed  = std::chrono::duration_cast<std::chrono::duration<double>>(end_time - beg_time).count();
 
-	delete io_work;
-	io_work = nullptr;
+	io_work.reset();
 
 	for (auto& thread : io_threads) {
 		thread.join();
