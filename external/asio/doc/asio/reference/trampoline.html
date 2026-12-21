@@ -1,0 +1,426 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>trampoline</title>
+<link rel="stylesheet" href="../../boostbook.css" type="text/css">
+<meta name="generator" content="DocBook XSL Stylesheets Vsnapshot">
+<link rel="home" href="../../index.html" title="Asio">
+<link rel="up" href="../reference.html" title="Reference">
+<link rel="prev" href="to_exception_ptr.html" title="to_exception_ptr">
+<link rel="next" href="trampoline/context.html" title="trampoline::context">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table cellpadding="2" width="100%"><tr><td valign="top"><img alt="asio C++ library" width="250" height="60" src="../../asio.png"></td></tr></table>
+<hr>
+<div class="spirit-nav">
+<a accesskey="p" href="to_exception_ptr.html"><img src="../../prev.png" alt="Prev"></a><a accesskey="u" href="../reference.html"><img src="../../up.png" alt="Up"></a><a accesskey="h" href="../../index.html"><img src="../../home.png" alt="Home"></a><a accesskey="n" href="trampoline/context.html"><img src="../../next.png" alt="Next"></a>
+</div>
+<div class="section">
+<div class="titlepage"><div><div><h3 class="title">
+<a name="asio.reference.trampoline"></a><a class="link" href="trampoline.html" title="trampoline">trampoline</a>
+</h3></div></div></div>
+<p>
+        <a class="indexterm" name="asio.indexterm.trampoline"></a>
+      </p>
+<p>
+        Performs trampoline execution within the adapted executor, establishing the
+        trampoline from inside that executor's own execution.
+      </p>
+<pre class="programlisting"><span class="keyword">template</span><span class="special">&lt;</span>
+    <span class="keyword">typename</span> <a class="link" href="Executor1.html" title="Executor requirements">Executor</a><span class="special">,</span>
+    <span class="keyword">typename</span> <span class="identifier">Blocking</span> <span class="special">=</span> <span class="identifier">execution</span><span class="special">::</span><span class="identifier">blocking_t</span><span class="special">::</span><span class="identifier">possibly_t</span><span class="special">,</span>
+    <span class="keyword">typename</span> <span class="identifier">InlineExceptionHandling</span> <span class="special">=</span> <span class="identifier">execution</span><span class="special">::</span><span class="identifier">inline_exception_handling_t</span><span class="special">::</span><span class="identifier">propagate_t</span><span class="special">&gt;</span>
+<span class="keyword">class</span> <span class="identifier">trampoline</span>
+</pre>
+<h5>
+<a name="asio.reference.trampoline.h0"></a>
+        <span class="phrase"><a name="asio.reference.trampoline.types"></a></span><a class="link" href="trampoline.html#asio.reference.trampoline.types">Types</a>
+      </h5>
+<div class="informaltable"><table class="table">
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead><tr>
+<th>
+                <p>
+                  Name
+                </p>
+              </th>
+<th>
+                <p>
+                  Description
+                </p>
+              </th>
+</tr></thead>
+<tbody><tr>
+<td>
+                <p>
+                  <a class="link" href="trampoline/inner_executor_type.html" title="trampoline::inner_executor_type"><span class="bold"><strong>inner_executor_type</strong></span></a>
+                </p>
+              </td>
+<td>
+                <p>
+                  The type of the underlying executor.
+                </p>
+              </td>
+</tr></tbody>
+</table></div>
+<h5>
+<a name="asio.reference.trampoline.h1"></a>
+        <span class="phrase"><a name="asio.reference.trampoline.member_functions"></a></span><a class="link" href="trampoline.html#asio.reference.trampoline.member_functions">Member
+        Functions</a>
+      </h5>
+<div class="informaltable"><table class="table">
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead><tr>
+<th>
+                <p>
+                  Name
+                </p>
+              </th>
+<th>
+                <p>
+                  Description
+                </p>
+              </th>
+</tr></thead>
+<tbody>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="trampoline/context.html" title="trampoline::context"><span class="bold"><strong>context</strong></span></a>
+                </p>
+              </td>
+<td>
+                <p>
+                  Obtain the underlying execution context.
+                </p>
+              </td>
+</tr>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="trampoline/defer.html" title="trampoline::defer"><span class="bold"><strong>defer</strong></span></a>
+                </p>
+              </td>
+<td>
+                <p>
+                  Request the executor to invoke the given function object.
+                </p>
+              </td>
+</tr>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="trampoline/dispatch.html" title="trampoline::dispatch"><span class="bold"><strong>dispatch</strong></span></a>
+                </p>
+              </td>
+<td>
+                <p>
+                  Request the executor to invoke the given function object.
+                </p>
+              </td>
+</tr>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="trampoline/execute.html" title="trampoline::execute"><span class="bold"><strong>execute</strong></span></a>
+                </p>
+              </td>
+<td>
+                <p>
+                  Request the executor to invoke the given function object.
+                </p>
+              </td>
+</tr>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="trampoline/get_inner_executor.html" title="trampoline::get_inner_executor"><span class="bold"><strong>get_inner_executor</strong></span></a>
+                </p>
+              </td>
+<td>
+                <p>
+                  Obtain the underlying executor.
+                </p>
+              </td>
+</tr>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="trampoline/max_inline_depth.html" title="trampoline::max_inline_depth"><span class="bold"><strong>max_inline_depth</strong></span></a>
+                </p>
+              </td>
+<td>
+                <p>
+                  Obtain the deepest a blocking.possibly execute() made from inside
+                  this trampoline's own frame may run immediately rather than queue.
+                </p>
+              </td>
+</tr>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="trampoline/max_trampolined_calls.html" title="trampoline::max_trampolined_calls"><span class="bold"><strong>max_trampolined_calls</strong></span></a>
+                </p>
+              </td>
+<td>
+                <p>
+                  Obtain the number of calls that may be queued to a trampoline this
+                  executor installs.
+                </p>
+              </td>
+</tr>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="trampoline/on_work_finished.html" title="trampoline::on_work_finished"><span class="bold"><strong>on_work_finished</strong></span></a>
+                </p>
+              </td>
+<td>
+                <p>
+                  Inform the executor that some work is no longer outstanding.
+                </p>
+              </td>
+</tr>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="trampoline/on_work_started.html" title="trampoline::on_work_started"><span class="bold"><strong>on_work_started</strong></span></a>
+                </p>
+              </td>
+<td>
+                <p>
+                  Inform the executor that it has some outstanding work.
+                </p>
+              </td>
+</tr>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="trampoline/operator_eq_.html" title="trampoline::operator="><span class="bold"><strong>operator=</strong></span></a>
+                </p>
+              </td>
+<td>
+                <p>
+                  Assignment operator. <br> <span class="silver"> —</span><br> Converting assignment operator.
+                  <br> <span class="silver"> —</span><br> Move assignment operator. <br> <span class="silver"> —</span><br> Converting
+                  move assignment operator.
+                </p>
+              </td>
+</tr>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="trampoline/post.html" title="trampoline::post"><span class="bold"><strong>post</strong></span></a>
+                </p>
+              </td>
+<td>
+                <p>
+                  Request the executor to invoke the given function object.
+                </p>
+              </td>
+</tr>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="trampoline/prefer.html" title="trampoline::prefer"><span class="bold"><strong>prefer</strong></span></a>
+                </p>
+              </td>
+<td>
+                <p>
+                  Forward a preference to the underlying executor.
+                </p>
+              </td>
+</tr>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="trampoline/query.html" title="trampoline::query"><span class="bold"><strong>query</strong></span></a>
+                </p>
+              </td>
+<td>
+                <p>
+                  Forward a query to the underlying executor.
+                </p>
+              </td>
+</tr>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="trampoline/query__static.html" title="trampoline::query"><span class="bold"><strong>query</strong></span></a> <span class="silver">[static]</span>
+                </p>
+              </td>
+<td>
+                <p>
+                  Query the current value of the blocking property. <br> <span class="silver"> —</span><br>
+                  Query the current value of the relationship property. <br> <span class="silver"> —</span><br>
+                  Query the current value of the inline_exception_handling property.
+                </p>
+              </td>
+</tr>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="trampoline/require.html" title="trampoline::require"><span class="bold"><strong>require</strong></span></a>
+                </p>
+              </td>
+<td>
+                <p>
+                  Obtain an executor with the blocking.possibly property. <br>
+                  <span class="silver"> —</span><br> Obtain an executor with the blocking.never property. <br>
+                  <span class="silver"> —</span><br> Obtain an executor with the inline_exception_handling.propagate
+                  property. <br> <span class="silver"> —</span><br> Obtain an executor with the inline_exception_handling.terminate
+                  property. <br> <span class="silver"> —</span><br> Forward a requirement to the underlying
+                  executor. <br> <span class="silver"> —</span><br>
+                </p>
+              </td>
+</tr>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="trampoline/running_in_this_thread.html" title="trampoline::running_in_this_thread"><span class="bold"><strong>running_in_this_thread</strong></span></a>
+                </p>
+              </td>
+<td>
+                <p>
+                  Determine whether a trampoline with this executor's identity is
+                  running in the current thread.
+                </p>
+              </td>
+</tr>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="trampoline/trampoline.html" title="trampoline::trampoline"><span class="bold"><strong>trampoline</strong></span></a> <span class="silver">[constructor]</span>
+                </p>
+              </td>
+<td>
+                <p>
+                  Default constructor. <br> <span class="silver"> —</span><br> Construct an executor for the
+                  specified target executor. <br> <span class="silver"> —</span><br> Copy constructor. <br>
+                  <span class="silver"> —</span><br> Converting copy constructor. <br> <span class="silver"> —</span><br> Move constructor.
+                  <br> <span class="silver"> —</span><br> Converting move constructor.
+                </p>
+              </td>
+</tr>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="trampoline/_trampoline.html" title="trampoline::~trampoline"><span class="bold"><strong>~trampoline</strong></span></a> <span class="silver">[destructor]</span>
+                </p>
+              </td>
+<td>
+                <p>
+                  Destructor.
+                </p>
+              </td>
+</tr>
+</tbody>
+</table></div>
+<h5>
+<a name="asio.reference.trampoline.h2"></a>
+        <span class="phrase"><a name="asio.reference.trampoline.friends"></a></span><a class="link" href="trampoline.html#asio.reference.trampoline.friends">Friends</a>
+      </h5>
+<div class="informaltable"><table class="table">
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead><tr>
+<th>
+                <p>
+                  Name
+                </p>
+              </th>
+<th>
+                <p>
+                  Description
+                </p>
+              </th>
+</tr></thead>
+<tbody>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="trampoline/operator_not__eq_.html" title="trampoline::operator!="><span class="bold"><strong>operator!=</strong></span></a>
+                </p>
+              </td>
+<td>
+                <p>
+                  Compare two executors for inequality.
+                </p>
+              </td>
+</tr>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="trampoline/operator_eq__eq_.html" title="trampoline::operator=="><span class="bold"><strong>operator==</strong></span></a>
+                </p>
+              </td>
+<td>
+                <p>
+                  Compare two executors for equality.
+                </p>
+              </td>
+</tr>
+</tbody>
+</table></div>
+<p>
+        The <code class="computeroutput"><span class="identifier">trampoline</span></code> class template
+        adapts an existing executor such that:
+      </p>
+<div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; ">
+<li class="listitem">
+            Posted function objects (or when the <code class="computeroutput"><span class="identifier">blocking</span></code>
+            property is set to <code class="computeroutput"><span class="identifier">blocking</span><span class="special">.</span><span class="identifier">never</span></code>)
+            are submitted to the target executor, unless a trampoline with this executor's
+            identity and with sufficient capacity is already installed on the current
+            thread, in which case they are queued on it.
+          </li>
+<li class="listitem">
+            Dispatched function objects (or when <code class="computeroutput"><span class="identifier">blocking</span></code>
+            is <code class="computeroutput"><span class="identifier">blocking</span><span class="special">.</span><span class="identifier">possibly</span></code>) are submitted to the target
+            executor if there is already a trampoline with this executor's identity
+            on the current thread, but it has already reached its maximum number
+            of calls. If there is such a trampoline with sufficient capacity, the
+            function object is queued to it. Otherwise the target executor is given
+            a wrapper that installs a new trampoline, and the function object runs
+            within it.
+          </li>
+</ul></div>
+<p>
+        A trampoline's identity is assigned once, when it is constructed directly
+        or via <code class="computeroutput"><span class="identifier">make_trampoline</span><span class="special">()</span></code>.
+        This identity is carried through copies, conversions and require/prefer results.
+        The identity is used to determine whether a submitted function object is
+        permitted to join an already-installed trampoline.
+      </p>
+<h5>
+<a name="asio.reference.trampoline.h3"></a>
+        <span class="phrase"><a name="asio.reference.trampoline.requirements"></a></span><a class="link" href="trampoline.html#asio.reference.trampoline.requirements">Requirements</a>
+      </h5>
+<p>
+        <span class="emphasis"><em>Header: </em></span><code class="literal">asio/trampoline.hpp</code>
+      </p>
+<p>
+        <span class="emphasis"><em>Convenience header: </em></span><code class="literal">asio.hpp</code>
+      </p>
+</div>
+<div class="copyright-footer">Copyright © 2003-2026 Christopher
+      M. Kohlhoff<p>
+        Distributed under the Boost Software License, Version 1.0. (See accompanying
+        file LICENSE_1_0.txt or copy at <a href="http://www.boost.org/LICENSE_1_0.txt" target="_top">http://www.boost.org/LICENSE_1_0.txt</a>)
+      </p>
+</div>
+<hr>
+<div class="spirit-nav">
+<a accesskey="p" href="to_exception_ptr.html"><img src="../../prev.png" alt="Prev"></a><a accesskey="u" href="../reference.html"><img src="../../up.png" alt="Up"></a><a accesskey="h" href="../../index.html"><img src="../../home.png" alt="Home"></a><a accesskey="n" href="trampoline/context.html"><img src="../../next.png" alt="Next"></a>
+</div>
+</body>
+</html>

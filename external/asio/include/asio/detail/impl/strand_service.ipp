@@ -2,7 +2,7 @@
 // detail/impl/strand_service.ipp
 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 //
-// Copyright (c) 2003-2022 Christopher M. Kohlhoff (chris at kohlhoff dot com)
+// Copyright (c) 2003-2026 Christopher M. Kohlhoff (chris at kohlhoff dot com)
 //
 // Distributed under the Boost Software License, Version 1.0. (See accompanying
 // file LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)
@@ -22,6 +22,7 @@
 #include "asio/detail/push_options.hpp"
 
 namespace asio {
+ASIO_INLINE_NAMESPACE_BEGIN
 namespace detail {
 
 struct strand_service::on_do_complete_exit
@@ -80,15 +81,18 @@ void strand_service::construct(strand_service::implementation_type& impl)
 #endif // defined(ASIO_ENABLE_SEQUENTIAL_STRAND_ALLOCATION)
   index = index % num_implementations;
 
-  if (!implementations_[index].get())
-    implementations_[index].reset(new strand_impl);
+  if (!implementations_[index])
+  {
+    execution_context::allocator<void> alloc(context());
+    implementations_[index] = allocate_shared<strand_impl>(alloc);
+  }
   impl = implementations_[index].get();
 }
 
 bool strand_service::running_in_this_thread(
     const implementation_type& impl) const
 {
-  return call_stack<strand_impl>::contains(impl) != 0;
+  return call_stack<call_stack_key_only<strand_impl> >::contains(impl) != 0;
 }
 
 struct strand_service::on_dispatch_exit
@@ -121,13 +125,15 @@ void strand_service::do_dispatch(implementation_type& impl, operation* op)
     impl->mutex_.unlock();
 
     // Indicate that this strand is executing on the current thread.
-    call_stack<strand_impl>::context ctx(impl);
+    call_stack_key_only<strand_impl> call_stack_key;
+    call_stack<call_stack_key_only<strand_impl> >::context
+      ctx(impl, call_stack_key);
 
     // Ensure the next handler, if any, is scheduled on block exit.
     on_dispatch_exit on_exit = { &io_context_impl_, impl };
     (void)on_exit;
 
-    op->complete(&io_context_impl_, asio::error_code(), 0);
+    op->complete(&io_context_impl_, 0, 0);
     return;
   }
 
@@ -170,14 +176,16 @@ void strand_service::do_post(implementation_type& impl,
 }
 
 void strand_service::do_complete(void* owner, operation* base,
-    const asio::error_code& ec, std::size_t /*bytes_transferred*/)
+    int error_value, std::size_t /*bytes_transferred*/)
 {
   if (owner)
   {
     strand_impl* impl = static_cast<strand_impl*>(base);
 
     // Indicate that this strand is executing on the current thread.
-    call_stack<strand_impl>::context ctx(impl);
+    call_stack_key_only<strand_impl> call_stack_key;
+    call_stack<call_stack_key_only<strand_impl> >::context
+      ctx(impl, call_stack_key);
 
     // Ensure the next handler, if any, is scheduled on block exit.
     on_do_complete_exit on_exit;
@@ -189,12 +197,13 @@ void strand_service::do_complete(void* owner, operation* base,
     while (operation* o = impl->ready_queue_.front())
     {
       impl->ready_queue_.pop();
-      o->complete(owner, ec, 0);
+      o->complete(owner, error_value, 0);
     }
   }
 }
 
 } // namespace detail
+ASIO_INLINE_NAMESPACE_END
 } // namespace asio
 
 #include "asio/detail/pop_options.hpp"

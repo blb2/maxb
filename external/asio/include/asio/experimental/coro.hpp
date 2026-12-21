@@ -2,7 +2,7 @@
 // experimental/coro.hpp
 // ~~~~~~~~~~~~~~~~~~~~~
 //
-// Copyright (c) 2021-2022 Klemens D. Morgenstern
+// Copyright (c) 2021-2023 Klemens D. Morgenstern
 //                         (klemens dot morgenstern at gmx dot net)
 //
 // Distributed under the Boost Software License, Version 1.0. (See accompanying
@@ -23,14 +23,18 @@
 #include "asio/experimental/coro_traits.hpp"
 #include "asio/experimental/detail/coro_promise_allocator.hpp"
 #include "asio/experimental/detail/partial_promise.hpp"
-#include "asio/experimental/use_coro.hpp"
 #include "asio/post.hpp"
 
 #include "asio/detail/push_options.hpp"
 
 namespace asio {
+ASIO_INLINE_NAMESPACE_BEGIN
 namespace experimental {
 namespace detail {
+
+template <typename Signature, typename Return,
+    typename Executor, typename Allocator>
+struct coro_promise;
 
 template <typename T, typename Coroutine>
 struct coro_with_arg;
@@ -42,16 +46,19 @@ struct coro_with_arg;
  * Template parameter @c Yield specifies type or signature used by co_yield,
  * @c Return specifies the type used for co_return, and @c Executor specifies
  * the underlying executor type.
+ *
+ * @sa @ref overview_coro "Resumable C++20 coroutines"
  */
 template <typename Yield = void, typename Return = void,
-    typename Executor = any_io_executor>
+    typename Executor = any_io_executor,
+    typename Allocator = std::allocator<void>>
 struct coro
 {
   /// The traits of the coroutine. See asio::experimental::coro_traits
   /// for details.
   using traits = coro_traits<Yield, Return, Executor>;
 
-  /// The value that can be passed into a symmetrical cororoutine. @c void if
+  /// The value that can be passed into a symmetrical coroutine. @c void if
   /// asymmetrical.
   using input_type = typename traits::input_type;
 
@@ -61,7 +68,7 @@ struct coro
   /// The type that can be passed out through a co_return.
   using return_type = typename traits::return_type;
 
-  /// The type received by a co_await or async_resume. Its a combination of
+  /// The type received by a co_await or async_resume. It's a combination of
   /// yield and return.
   using result_type = typename traits::result_type;
 
@@ -78,7 +85,7 @@ struct coro
   using completion_handler = typename traits::completion_handler;
 
   /// The internal promise-type of the coroutine.
-  using promise_type = detail::coro_promise<Yield, Return, Executor>;
+  using promise_type = detail::coro_promise<Yield, Return, Executor, Allocator>;
 
 #if !defined(GENERATING_DOCUMENTATION)
   template <typename T, typename Coroutine>
@@ -88,8 +95,11 @@ struct coro
   /// The executor type.
   using executor_type = Executor;
 
+  /// The allocator type.
+  using allocator_type = Allocator;
+
 #if !defined(GENERATING_DOCUMENTATION)
-  friend struct detail::coro_promise<Yield, Return, Executor>;
+  friend struct detail::coro_promise<Yield, Return, Executor, Allocator>;
 #endif // !defined(GENERATING_DOCUMENTATION)
 
   /// The default constructor, gives an invalid coroutine.
@@ -101,7 +111,7 @@ struct coro
   {
   }
 
-  coro(const coro &) = delete;
+  coro(const coro&) = delete;
 
   /// Move assignment.
   coro& operator=(coro&& lhs) noexcept
@@ -163,6 +173,19 @@ struct coro
       return Executor{};
     else
       throw std::logic_error("Coroutine has no executor");
+  }
+
+  /// Get the used allocator.
+  allocator_type get_allocator() const
+  {
+    if (coro_)
+      return coro_->get_allocator();
+
+    if constexpr (std::is_default_constructible_v<Allocator>)
+      return Allocator{};
+    else
+      throw std::logic_error(
+          "Coroutine has no available allocator without a constructed promise");
   }
 
   /// Resume the coroutine.
@@ -253,7 +276,18 @@ private:
   promise_type* coro_{nullptr};
 };
 
+/// A generator is a coro that returns void and yields value.
+template<typename T, typename Executor = asio::any_io_executor,
+    typename Allocator = std::allocator<void>>
+using generator = coro<T, void, Executor, Allocator>;
+
+/// A task is a coro that does not yield values
+template<typename T, typename Executor = asio::any_io_executor,
+    typename Allocator = std::allocator<void>>
+using task = coro<void(), T, Executor, Allocator>;
+
 } // namespace experimental
+ASIO_INLINE_NAMESPACE_END
 } // namespace asio
 
 #include "asio/detail/pop_options.hpp"

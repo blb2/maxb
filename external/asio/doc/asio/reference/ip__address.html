@@ -3,17 +3,18 @@
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <title>ip::address</title>
 <link rel="stylesheet" href="../../boostbook.css" type="text/css">
-<meta name="generator" content="DocBook XSL Stylesheets V1.75.2">
+<meta name="generator" content="DocBook XSL Stylesheets Vsnapshot">
 <link rel="home" href="../../index.html" title="Asio">
 <link rel="up" href="../reference.html" title="Reference">
-<link rel="prev" href="io_service.html" title="io_service">
+<link rel="prev" href="io_context__strand/_strand.html" title="io_context::strand::~strand">
 <link rel="next" href="ip__address/address.html" title="ip::address::address">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
 <table cellpadding="2" width="100%"><tr><td valign="top"><img alt="asio C++ library" width="250" height="60" src="../../asio.png"></td></tr></table>
 <hr>
 <div class="spirit-nav">
-<a accesskey="p" href="io_service.html"><img src="../../prev.png" alt="Prev"></a><a accesskey="u" href="../reference.html"><img src="../../up.png" alt="Up"></a><a accesskey="h" href="../../index.html"><img src="../../home.png" alt="Home"></a><a accesskey="n" href="ip__address/address.html"><img src="../../next.png" alt="Next"></a>
+<a accesskey="p" href="io_context__strand/_strand.html"><img src="../../prev.png" alt="Prev"></a><a accesskey="u" href="../reference.html"><img src="../../up.png" alt="Up"></a><a accesskey="h" href="../../index.html"><img src="../../home.png" alt="Home"></a><a accesskey="n" href="ip__address/address.html"><img src="../../next.png" alt="Next"></a>
 </div>
 <div class="section">
 <div class="titlepage"><div><div><h3 class="title">
@@ -29,7 +30,7 @@
 </pre>
 <h5>
 <a name="asio.reference.ip__address.h0"></a>
-        <span><a name="asio.reference.ip__address.member_functions"></a></span><a class="link" href="ip__address.html#asio.reference.ip__address.member_functions">Member
+        <span class="phrase"><a name="asio.reference.ip__address.member_functions"></a></span><a class="link" href="ip__address.html#asio.reference.ip__address.member_functions">Member
         Functions</a>
       </h5>
 <div class="informaltable"><table class="table">
@@ -61,21 +62,7 @@
                 <p>
                   Default constructor. <br> <span class="silver"> —</span><br> Construct an address from an
                   IPv4 address. <br> <span class="silver"> —</span><br> Construct an address from an IPv6 address.
-                  <br> <span class="silver"> —</span><br> Copy constructor.
-                </p>
-              </td>
-</tr>
-<tr>
-<td>
-                <p>
-                  <a class="link" href="ip__address/from_string.html" title="ip::address::from_string"><span class="bold"><strong>from_string</strong></span></a> <span class="silver">[static]</span>
-                </p>
-              </td>
-<td>
-                <p>
-                  (Deprecated: Use make_address().) Create an address from an IPv4
-                  address string in dotted decimal form, or from an IPv6 address
-                  in hexadecimal notation.
+                  <br> <span class="silver"> —</span><br> Copy constructor. <br> <span class="silver"> —</span><br> Move constructor.
                 </p>
               </td>
 </tr>
@@ -147,8 +134,9 @@
               </td>
 <td>
                 <p>
-                  Assign from another address. <br> <span class="silver"> —</span><br> Assign from an IPv4
-                  address. <br> <span class="silver"> —</span><br> Assign from an IPv6 address.
+                  Assign from another address. <br> <span class="silver"> —</span><br> Move-assign from another
+                  address. <br> <span class="silver"> —</span><br> Assign from an IPv4 address. <br> <span class="silver"> —</span><br>
+                  Assign from an IPv6 address.
                 </p>
               </td>
 </tr>
@@ -160,8 +148,7 @@
               </td>
 <td>
                 <p>
-                  Get the address as a string. <br> <span class="silver"> —</span><br> (Deprecated: Use other
-                  overload.) Get the address as a string.
+                  Get the address as a string.
                 </p>
               </td>
 </tr>
@@ -193,7 +180,7 @@
 </table></div>
 <h5>
 <a name="asio.reference.ip__address.h1"></a>
-        <span><a name="asio.reference.ip__address.friends"></a></span><a class="link" href="ip__address.html#asio.reference.ip__address.friends">Friends</a>
+        <span class="phrase"><a name="asio.reference.ip__address.friends"></a></span><a class="link" href="ip__address.html#asio.reference.ip__address.friends">Friends</a>
       </h5>
 <div class="informaltable"><table class="table">
 <colgroup>
@@ -289,7 +276,7 @@
 </table></div>
 <h5>
 <a name="asio.reference.ip__address.h2"></a>
-        <span><a name="asio.reference.ip__address.related_functions"></a></span><a class="link" href="ip__address.html#asio.reference.ip__address.related_functions">Related
+        <span class="phrase"><a name="asio.reference.ip__address.related_functions"></a></span><a class="link" href="ip__address.html#asio.reference.ip__address.related_functions">Related
         Functions</a>
       </h5>
 <div class="informaltable"><table class="table">
@@ -343,7 +330,7 @@
       </p>
 <h5>
 <a name="asio.reference.ip__address.h3"></a>
-        <span><a name="asio.reference.ip__address.thread_safety"></a></span><a class="link" href="ip__address.html#asio.reference.ip__address.thread_safety">Thread
+        <span class="phrase"><a name="asio.reference.ip__address.thread_safety"></a></span><a class="link" href="ip__address.html#asio.reference.ip__address.thread_safety">Thread
         Safety</a>
       </h5>
 <p>
@@ -354,7 +341,7 @@
       </p>
 <h5>
 <a name="asio.reference.ip__address.h4"></a>
-        <span><a name="asio.reference.ip__address.requirements"></a></span><a class="link" href="ip__address.html#asio.reference.ip__address.requirements">Requirements</a>
+        <span class="phrase"><a name="asio.reference.ip__address.requirements"></a></span><a class="link" href="ip__address.html#asio.reference.ip__address.requirements">Requirements</a>
       </h5>
 <p>
         <span class="emphasis"><em>Header: </em></span><code class="literal">asio/ip/address.hpp</code>
@@ -363,17 +350,15 @@
         <span class="emphasis"><em>Convenience header: </em></span><code class="literal">asio.hpp</code>
       </p>
 </div>
-<table xmlns:rev="http://www.cs.rpi.edu/~gregod/boost/tools/doc/revision" width="100%"><tr>
-<td align="left"></td>
-<td align="right"><div class="copyright-footer">Copyright © 2003-2022 Christopher M. Kohlhoff<p>
+<div class="copyright-footer">Copyright © 2003-2026 Christopher
+      M. Kohlhoff<p>
         Distributed under the Boost Software License, Version 1.0. (See accompanying
         file LICENSE_1_0.txt or copy at <a href="http://www.boost.org/LICENSE_1_0.txt" target="_top">http://www.boost.org/LICENSE_1_0.txt</a>)
       </p>
-</div></td>
-</tr></table>
+</div>
 <hr>
 <div class="spirit-nav">
-<a accesskey="p" href="io_service.html"><img src="../../prev.png" alt="Prev"></a><a accesskey="u" href="../reference.html"><img src="../../up.png" alt="Up"></a><a accesskey="h" href="../../index.html"><img src="../../home.png" alt="Home"></a><a accesskey="n" href="ip__address/address.html"><img src="../../next.png" alt="Next"></a>
+<a accesskey="p" href="io_context__strand/_strand.html"><img src="../../prev.png" alt="Prev"></a><a accesskey="u" href="../reference.html"><img src="../../up.png" alt="Up"></a><a accesskey="h" href="../../index.html"><img src="../../home.png" alt="Home"></a><a accesskey="n" href="ip__address/address.html"><img src="../../next.png" alt="Next"></a>
 </div>
 </body>
 </html>

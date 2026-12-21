@@ -3,11 +3,12 @@
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <title>Tutorial</title>
 <link rel="stylesheet" href="../boostbook.css" type="text/css">
-<meta name="generator" content="DocBook XSL Stylesheets V1.75.2">
+<meta name="generator" content="DocBook XSL Stylesheets Vsnapshot">
 <link rel="home" href="../index.html" title="Asio">
 <link rel="up" href="../index.html" title="Asio">
 <link rel="prev" href="using.html" title="Using, Building, and Configuring Asio">
 <link rel="next" href="tutorial/tuttimer1.html" title="Timer.1 - Using a timer synchronously">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
 <table cellpadding="2" width="100%"><tr><td valign="top"><img alt="asio C++ library" width="250" height="60" src="../asio.png"></td></tr></table>
@@ -21,7 +22,7 @@
 </h2></div></div></div>
 <h4>
 <a name="asio.tutorial.h0"></a>
-      <span><a name="asio.tutorial.basic_skills"></a></span><a class="link" href="tutorial.html#asio.tutorial.basic_skills">Basic
+      <span class="phrase"><a name="asio.tutorial.basic_skills"></a></span><a class="link" href="tutorial.html#asio.tutorial.basic_skills">Basic
       Skills</a>
     </h4>
 <p>
@@ -30,7 +31,7 @@
       network programming, these tutorial programs illustrate the basic skills using
       simple asynchronous timers.
     </p>
-<div class="itemizedlist"><ul class="itemizedlist" type="disc">
+<div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; ">
 <li class="listitem">
           <a class="link" href="tutorial/tuttimer1.html" title="Timer.1 - Using a timer synchronously">Timer.1 - Using a timer synchronously</a>
         </li>
@@ -50,9 +51,26 @@
           handlers in multithreaded programs</a>
         </li>
 </ul></div>
+<p>
+      The final tutorial programs in this section show how to use completion tokens,
+      and how to rewrite the timers using C++20 coroutines.
+    </p>
+<div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; ">
+<li class="listitem">
+          <a class="link" href="tutorial/tuttimer6.html" title="Timer.6 - Using completion tokens">Timer.6 - Using completion tokens</a>
+        </li>
+<li class="listitem">
+          <a class="link" href="tutorial/tuttimer7.html" title="Timer.7 - Using a coroutine to implement a repeating timer">Timer.7 - Using a coroutine to
+          implement a repeating timer</a>
+        </li>
+<li class="listitem">
+          <a class="link" href="tutorial/tuttimer8.html" title="Timer.8 - Synchronising coroutines in multithreaded programs">Timer.8 - Synchronising coroutines
+          in multithreaded programs</a>
+        </li>
+</ul></div>
 <h4>
 <a name="asio.tutorial.h1"></a>
-      <span><a name="asio.tutorial.introduction_to_sockets"></a></span><a class="link" href="tutorial.html#asio.tutorial.introduction_to_sockets">Introduction
+      <span class="phrase"><a name="asio.tutorial.introduction_to_sockets"></a></span><a class="link" href="tutorial.html#asio.tutorial.introduction_to_sockets">Introduction
       to Sockets</a>
     </h4>
 <p>
@@ -63,7 +81,7 @@
 <p>
       The first three tutorial programs implement the daytime protocol using TCP.
     </p>
-<div class="itemizedlist"><ul class="itemizedlist" type="disc">
+<div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; ">
 <li class="listitem">
           <a class="link" href="tutorial/tutdaytime1.html" title="Daytime.1 - A synchronous TCP daytime client">Daytime.1 - A synchronous TCP
           daytime client</a>
@@ -80,7 +98,7 @@
 <p>
       The next three tutorial programs implement the daytime protocol using UDP.
     </p>
-<div class="itemizedlist"><ul class="itemizedlist" type="disc">
+<div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; ">
 <li class="listitem">
           <a class="link" href="tutorial/tutdaytime4.html" title="Daytime.4 - A synchronous UDP daytime client">Daytime.4 - A synchronous UDP
           daytime client</a>
@@ -95,22 +113,39 @@
         </li>
 </ul></div>
 <p>
-      The last tutorial program in this section demonstrates how asio allows the
+      The next tutorial program in this section demonstrates how asio allows the
       TCP and UDP servers to be easily combined into a single program.
     </p>
-<div class="itemizedlist"><ul class="itemizedlist" type="disc"><li class="listitem">
+<div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem">
           <a class="link" href="tutorial/tutdaytime7.html" title="Daytime.7 - A combined TCP/UDP asynchronous server">Daytime.7 - A combined TCP/UDP
           asynchronous server</a>
         </li></ul></div>
+<p>
+      The remaining tutorial programs in this section rewrite the TCP server and
+      client using C++20 coroutines, and show how to add timeouts to operations and
+      test for errors without exceptions.
+    </p>
+<div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; ">
+<li class="listitem">
+          <a class="link" href="tutorial/tutdaytime8.html" title="Daytime.8 - An asynchronous TCP daytime server using coroutines">Daytime.8 - An asynchronous TCP
+          daytime server using coroutines</a>
+        </li>
+<li class="listitem">
+          <a class="link" href="tutorial/tutdaytime9.html" title="Daytime.9 - An asynchronous TCP daytime client with timeouts">Daytime.9 - An asynchronous TCP
+          daytime client with timeouts</a>
+        </li>
+<li class="listitem">
+          <a class="link" href="tutorial/tutdaytime10.html" title="Daytime.10 - An asynchronous TCP daytime client using as_tuple">Daytime.10 - An asynchronous
+          TCP daytime client using as_tuple</a>
+        </li>
+</ul></div>
 </div>
-<table xmlns:rev="http://www.cs.rpi.edu/~gregod/boost/tools/doc/revision" width="100%"><tr>
-<td align="left"></td>
-<td align="right"><div class="copyright-footer">Copyright © 2003-2022 Christopher M. Kohlhoff<p>
+<div class="copyright-footer">Copyright © 2003-2026 Christopher
+      M. Kohlhoff<p>
         Distributed under the Boost Software License, Version 1.0. (See accompanying
         file LICENSE_1_0.txt or copy at <a href="http://www.boost.org/LICENSE_1_0.txt" target="_top">http://www.boost.org/LICENSE_1_0.txt</a>)
       </p>
-</div></td>
-</tr></table>
+</div>
 <hr>
 <div class="spirit-nav">
 <a accesskey="p" href="using.html"><img src="../prev.png" alt="Prev"></a><a accesskey="u" href="../index.html"><img src="../up.png" alt="Up"></a><a accesskey="h" href="../index.html"><img src="../home.png" alt="Home"></a><a accesskey="n" href="tutorial/tuttimer1.html"><img src="../next.png" alt="Next"></a>

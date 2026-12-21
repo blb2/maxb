@@ -2,7 +2,7 @@
 // spawn.hpp
 // ~~~~~~~~~
 //
-// Copyright (c) 2003-2022 Christopher M. Kohlhoff (chris at kohlhoff dot com)
+// Copyright (c) 2003-2026 Christopher M. Kohlhoff (chris at kohlhoff dot com)
 //
 // Distributed under the Boost Software License, Version 1.0. (See accompanying
 // file LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)
@@ -16,6 +16,11 @@
 #endif // defined(_MSC_VER) && (_MSC_VER >= 1200)
 
 #include "asio/detail/config.hpp"
+
+#if defined(ASIO_HAS_BOOST_CONTEXT_FIBER) \
+  || defined(ASIO_HAS_ASM_FIBER) \
+  || defined(GENERATING_DOCUMENTATION)
+
 #include "asio/any_io_executor.hpp"
 #include "asio/cancellation_signal.hpp"
 #include "asio/cancellation_state.hpp"
@@ -26,123 +31,13 @@
 #include "asio/is_executor.hpp"
 #include "asio/strand.hpp"
 
-#if defined(ASIO_HAS_BOOST_COROUTINE)
-# include <boost/coroutine/all.hpp>
-#endif // defined(ASIO_HAS_BOOST_COROUTINE)
-
 #include "asio/detail/push_options.hpp"
 
 namespace asio {
+ASIO_INLINE_NAMESPACE_BEGIN
 namespace detail {
 
-// Base class for all spawn()-ed thread implementations.
-class spawned_thread_base
-{
-public:
-  spawned_thread_base()
-    : owner_(0),
-      has_context_switched_(false),
-      throw_if_cancelled_(false)
-  {
-  }
-
-  virtual ~spawned_thread_base() {}
-  virtual void resume() = 0;
-  virtual void suspend_with(void (*fn)(void*), void* arg) = 0;
-  virtual void destroy() = 0;
-
-  void attach(spawned_thread_base** owner)
-  {
-    owner_ = owner;
-    *owner_ = this;
-  }
-
-  void detach()
-  {
-    if (owner_)
-      *owner_ = 0;
-    owner_ = 0;
-  }
-
-  void suspend()
-  {
-    suspend_with(0, 0);
-  }
-
-  template <typename F>
-  void suspend_with(F f)
-  {
-    suspend_with(&spawned_thread_base::call<F>, &f);
-  }
-
-  cancellation_slot get_cancellation_slot() const ASIO_NOEXCEPT
-  {
-    return cancellation_state_.slot();
-  }
-
-  cancellation_state get_cancellation_state() const ASIO_NOEXCEPT
-  {
-    return cancellation_state_;
-  }
-
-  void reset_cancellation_state()
-  {
-    cancellation_state_ = cancellation_state(parent_cancellation_slot_);
-  }
-
-  template <typename Filter>
-  void reset_cancellation_state(Filter filter)
-  {
-    cancellation_state_ = cancellation_state(
-        parent_cancellation_slot_, filter, filter);
-  }
-
-  template <typename InFilter, typename OutFilter>
-  void reset_cancellation_state(InFilter in_filter, OutFilter out_filter)
-  {
-    cancellation_state_ = cancellation_state(
-        parent_cancellation_slot_, in_filter, out_filter);
-  }
-
-  cancellation_type_t cancelled() const ASIO_NOEXCEPT
-  {
-    return cancellation_state_.cancelled();
-  }
-
-  bool has_context_switched() const ASIO_NOEXCEPT
-  {
-    return has_context_switched_;
-  }
-
-  bool throw_if_cancelled() const ASIO_NOEXCEPT
-  {
-    return throw_if_cancelled_;
-  }
-
-  void throw_if_cancelled(bool value) ASIO_NOEXCEPT
-  {
-    throw_if_cancelled_ = value;
-  }
-
-protected:
-  spawned_thread_base** owner_; // Points to data member in active handler.
-  asio::cancellation_slot parent_cancellation_slot_;
-  asio::cancellation_state cancellation_state_;
-  bool has_context_switched_;
-  bool throw_if_cancelled_;
-
-private:
-  // Disallow copying and assignment.
-  spawned_thread_base(const spawned_thread_base&) ASIO_DELETED;
-  spawned_thread_base& operator=(const spawned_thread_base&) ASIO_DELETED;
-
-  template <typename F>
-  static void call(void* f)
-  {
-    (*static_cast<F*>(f))();
-  }
-};
-
+class spawned_thread;
 
 template <typename T>
 struct spawn_signature
@@ -196,9 +91,9 @@ public:
    */
   template <typename OtherExecutor>
   basic_yield_context(const basic_yield_context<OtherExecutor>& other,
-      typename constraint<
+      constraint_t<
         is_convertible<OtherExecutor, Executor>::value
-      >::type = 0)
+      > = 0)
     : spawned_thread_(other.spawned_thread_),
       executor_(other.executor_),
       ec_(other.ec_)
@@ -206,22 +101,16 @@ public:
   }
 
   /// Get the executor associated with the yield context.
-  executor_type get_executor() const ASIO_NOEXCEPT
+  executor_type get_executor() const noexcept
   {
     return executor_;
   }
 
   /// Get the cancellation slot associated with the coroutine.
-  cancellation_slot_type get_cancellation_slot() const ASIO_NOEXCEPT
-  {
-    return spawned_thread_->get_cancellation_slot();
-  }
+  cancellation_slot_type get_cancellation_slot() const noexcept;
 
   /// Get the cancellation state associated with the coroutine.
-  cancellation_state get_cancellation_state() const ASIO_NOEXCEPT
-  {
-    return spawned_thread_->get_cancellation_state();
-  }
+  cancellation_state get_cancellation_state() const noexcept;
 
   /// Reset the cancellation state associated with the coroutine.
   /**
@@ -230,10 +119,7 @@ public:
    * asio::cancellation_state object <tt>S</tt>, constructed as
    * <tt>S(P)</tt>, into the current coroutine's cancellation state object.
    */
-  void reset_cancellation_state() const
-  {
-    spawned_thread_->reset_cancellation_state();
-  }
+  void reset_cancellation_state() const;
 
   /// Reset the cancellation state associated with the coroutine.
   /**
@@ -244,11 +130,7 @@ public:
    * cancellation state object.
    */
   template <typename Filter>
-  void reset_cancellation_state(ASIO_MOVE_ARG(Filter) filter) const
-  {
-    spawned_thread_->reset_cancellation_state(
-        ASIO_MOVE_CAST(Filter)(filter));
-  }
+  void reset_cancellation_state(Filter&& filter) const;
 
   /// Reset the cancellation state associated with the coroutine.
   /**
@@ -260,33 +142,19 @@ public:
    * cancellation state object.
    */
   template <typename InFilter, typename OutFilter>
-  void reset_cancellation_state(ASIO_MOVE_ARG(InFilter) in_filter,
-      ASIO_MOVE_ARG(OutFilter) out_filter) const
-  {
-    spawned_thread_->reset_cancellation_state(
-        ASIO_MOVE_CAST(InFilter)(in_filter),
-        ASIO_MOVE_CAST(OutFilter)(out_filter));
-  }
+  void reset_cancellation_state(InFilter&& in_filter,
+      OutFilter&& out_filter) const;
 
   /// Determine whether the current coroutine has been cancelled.
-  cancellation_type_t cancelled() const ASIO_NOEXCEPT
-  {
-    return spawned_thread_->cancelled();
-  }
+  cancellation_type_t cancelled() const noexcept;
 
   /// Determine whether the coroutine throws if trying to suspend when it has
   /// been cancelled.
-  bool throw_if_cancelled() const ASIO_NOEXCEPT
-  {
-    return spawned_thread_->throw_if_cancelled();
-  }
+  bool throw_if_cancelled() const noexcept;
 
   /// Set whether the coroutine throws if trying to suspend when it has been
   /// cancelled.
-  void throw_if_cancelled(bool value) const ASIO_NOEXCEPT
-  {
-    spawned_thread_->throw_if_cancelled(value);
-  }
+  void throw_if_cancelled(bool value) const noexcept;
 
   /// Return a yield context that sets the specified error_code.
   /**
@@ -316,15 +184,14 @@ public:
 
 #if !defined(GENERATING_DOCUMENTATION)
 //private:
-  basic_yield_context(detail::spawned_thread_base* spawned_thread,
-      const Executor& ex)
-    : spawned_thread_(spawned_thread),
+  basic_yield_context(detail::spawned_thread* t, const Executor& ex)
+    : spawned_thread_(t),
       executor_(ex),
       ec_(0)
   {
   }
 
-  detail::spawned_thread_base* spawned_thread_;
+  detail::spawned_thread* spawned_thread_;
   Executor executor_;
   asio::error_code* ec_;
 #endif // !defined(GENERATING_DOCUMENTATION)
@@ -338,6 +205,8 @@ typedef basic_yield_context<any_io_executor> yield_context;
  * @defgroup spawn asio::spawn
  *
  * @brief Start a new stackful coroutine.
+ *
+ * @sa @ref overview_spawn "Stackful coroutines"
  *
  * The spawn() function is a high-level wrapper over the Boost.Coroutine
  * library. This function enables programs to implement asynchronous logic in a
@@ -376,8 +245,8 @@ typedef basic_yield_context<any_io_executor> yield_context;
  *
  * @param ex Identifies the executor that will run the stackful coroutine.
  *
- * @param function The coroutine function. The function must be callable the
- * signature:
+ * @param function The coroutine function. The function must be callable
+ * with the signature:
  * @code void function(basic_yield_context<Executor> yield); @endcode
  *
  * @param token The @ref completion_token that will handle the notification
@@ -400,31 +269,19 @@ typedef basic_yield_context<any_io_executor> yield_context;
  */
 template <typename Executor, typename F,
     ASIO_COMPLETION_TOKEN_FOR(typename detail::spawn_signature<
-      typename result_of<F(basic_yield_context<Executor>)>::type>::type)
-        CompletionToken ASIO_DEFAULT_COMPLETION_TOKEN_TYPE(Executor)>
-ASIO_INITFN_AUTO_RESULT_TYPE_PREFIX(CompletionToken,
-    typename detail::spawn_signature<
-      typename result_of<F(basic_yield_context<Executor>)>::type>::type)
-spawn(const Executor& ex, ASIO_MOVE_ARG(F) function,
-    ASIO_MOVE_ARG(CompletionToken) token
-      ASIO_DEFAULT_COMPLETION_TOKEN(Executor),
-#if defined(ASIO_HAS_BOOST_COROUTINE)
-    typename constraint<
-      !is_same<
-        typename decay<CompletionToken>::type,
-        boost::coroutines::attributes
-      >::value
-    >::type = 0,
-#endif // defined(ASIO_HAS_BOOST_COROUTINE)
-    typename constraint<
+      result_of_t<F(basic_yield_context<Executor>)>>::type)
+        CompletionToken = default_completion_token_t<Executor>>
+auto spawn(const Executor& ex, F&& function,
+    CompletionToken&& token = default_completion_token_t<Executor>(),
+    constraint_t<
       is_executor<Executor>::value || execution::is_executor<Executor>::value
-    >::type = 0)
-  ASIO_INITFN_AUTO_RESULT_TYPE_SUFFIX((
+    > = 0)
+  -> decltype(
     async_initiate<CompletionToken,
       typename detail::spawn_signature<
-        typename result_of<F(basic_yield_context<Executor>)>::type>::type>(
-          declval<detail::initiate_spawn<Executor> >(),
-          token, ASIO_MOVE_CAST(F)(function))));
+        result_of_t<F(basic_yield_context<Executor>)>>::type>(
+          declval<detail::initiate_spawn<Executor>>(),
+          token, static_cast<F&&>(function)));
 
 /// Start a new stackful coroutine that executes on a given execution context.
 /**
@@ -433,8 +290,8 @@ spawn(const Executor& ex, ASIO_MOVE_ARG(F) function,
  * @param ctx Identifies the execution context that will run the stackful
  * coroutine.
  *
- * @param function The coroutine function. The function must be callable the
- * signature:
+ * @param function The coroutine function. The function must be callable
+ * with the signature:
  * @code void function(basic_yield_context<Executor> yield); @endcode
  *
  * @param token The @ref completion_token that will handle the notification
@@ -457,37 +314,24 @@ spawn(const Executor& ex, ASIO_MOVE_ARG(F) function,
  */
 template <typename ExecutionContext, typename F,
     ASIO_COMPLETION_TOKEN_FOR(typename detail::spawn_signature<
-      typename result_of<F(basic_yield_context<
-        typename ExecutionContext::executor_type>)>::type>::type)
-          CompletionToken ASIO_DEFAULT_COMPLETION_TOKEN_TYPE(
-            typename ExecutionContext::executor_type)>
-ASIO_INITFN_AUTO_RESULT_TYPE_PREFIX(CompletionToken,
-    typename detail::spawn_signature<
-      typename result_of<F(basic_yield_context<
-        typename ExecutionContext::executor_type>)>::type>::type)
-spawn(ExecutionContext& ctx, ASIO_MOVE_ARG(F) function,
-    ASIO_MOVE_ARG(CompletionToken) token
-      ASIO_DEFAULT_COMPLETION_TOKEN(
-        typename ExecutionContext::executor_type),
-#if defined(ASIO_HAS_BOOST_COROUTINE)
-    typename constraint<
-      !is_same<
-        typename decay<CompletionToken>::type,
-        boost::coroutines::attributes
-      >::value
-    >::type = 0,
-#endif // defined(ASIO_HAS_BOOST_COROUTINE)
-    typename constraint<
+      result_of_t<F(basic_yield_context<
+        typename ExecutionContext::executor_type>)>>::type)
+          CompletionToken = default_completion_token_t<
+            typename ExecutionContext::executor_type>>
+auto spawn(ExecutionContext& ctx, F&& function,
+    CompletionToken&& token
+      = default_completion_token_t<typename ExecutionContext::executor_type>(),
+    constraint_t<
       is_convertible<ExecutionContext&, execution_context&>::value
-    >::type = 0)
-  ASIO_INITFN_AUTO_RESULT_TYPE_SUFFIX((
+    > = 0)
+  -> decltype(
     async_initiate<CompletionToken,
       typename detail::spawn_signature<
-        typename result_of<F(basic_yield_context<
-          typename ExecutionContext::executor_type>)>::type>::type>(
+        result_of_t<F(basic_yield_context<
+          typename ExecutionContext::executor_type>)>>::type>(
             declval<detail::initiate_spawn<
-              typename ExecutionContext::executor_type> >(),
-            token, ASIO_MOVE_CAST(F)(function))));
+              typename ExecutionContext::executor_type>>(),
+            token, static_cast<F&&>(function)));
 
 /// Start a new stackful coroutine, inheriting the executor of another.
 /**
@@ -498,8 +342,8 @@ spawn(ExecutionContext& ctx, ASIO_MOVE_ARG(F) function,
  * of the parent. For example, if the parent coroutine is executing in a
  * particular strand, then the new coroutine will execute in the same strand.
  *
- * @param function The coroutine function. The function must be callable the
- * signature:
+ * @param function The coroutine function. The function must be callable
+ * with the signature:
  * @code void function(basic_yield_context<Executor> yield); @endcode
  *
  * @param token The @ref completion_token that will handle the notification
@@ -522,35 +366,19 @@ spawn(ExecutionContext& ctx, ASIO_MOVE_ARG(F) function,
  */
 template <typename Executor, typename F,
     ASIO_COMPLETION_TOKEN_FOR(typename detail::spawn_signature<
-      typename result_of<F(basic_yield_context<Executor>)>::type>::type)
-        CompletionToken ASIO_DEFAULT_COMPLETION_TOKEN_TYPE(Executor)>
-ASIO_INITFN_AUTO_RESULT_TYPE_PREFIX(CompletionToken,
-    typename detail::spawn_signature<
-      typename result_of<F(basic_yield_context<Executor>)>::type>::type)
-spawn(const basic_yield_context<Executor>& ctx,
-    ASIO_MOVE_ARG(F) function,
-    ASIO_MOVE_ARG(CompletionToken) token
-      ASIO_DEFAULT_COMPLETION_TOKEN(Executor),
-#if defined(ASIO_HAS_BOOST_COROUTINE)
-    typename constraint<
-      !is_same<
-        typename decay<CompletionToken>::type,
-        boost::coroutines::attributes
-      >::value
-    >::type = 0,
-#endif // defined(ASIO_HAS_BOOST_COROUTINE)
-    typename constraint<
+      result_of_t<F(basic_yield_context<Executor>)>>::type)
+        CompletionToken = default_completion_token_t<Executor>>
+auto spawn(const basic_yield_context<Executor>& ctx, F&& function,
+    CompletionToken&& token = default_completion_token_t<Executor>(),
+    constraint_t<
       is_executor<Executor>::value || execution::is_executor<Executor>::value
-    >::type = 0)
-  ASIO_INITFN_AUTO_RESULT_TYPE_SUFFIX((
+    > = 0)
+  -> decltype(
     async_initiate<CompletionToken,
       typename detail::spawn_signature<
-        typename result_of<F(basic_yield_context<Executor>)>::type>::type>(
-          declval<detail::initiate_spawn<Executor> >(),
-          token, ASIO_MOVE_CAST(F)(function))));
-
-#if defined(ASIO_HAS_BOOST_CONTEXT_FIBER) \
-  || defined(GENERATING_DOCUMENTATION)
+        result_of_t<F(basic_yield_context<Executor>)>>::type>(
+          declval<detail::initiate_spawn<Executor>>(),
+          token, static_cast<F&&>(function)));
 
 /// Start a new stackful coroutine that executes on a given executor.
 /**
@@ -560,11 +388,11 @@ spawn(const basic_yield_context<Executor>& ctx,
  * @param ex Identifies the executor that will run the stackful coroutine.
  *
  * @param stack_allocator Denotes the allocator to be used to allocate the
- * underlying coroutine's stack. The type must satisfy the stack-allocator
- * concept defined by the Boost.Context library.
+ * underlying coroutine's stack. The type must meet the StackAllocator
+ * requirements.
  *
- * @param function The coroutine function. The function must be callable the
- * signature:
+ * @param function The coroutine function. The function must be callable
+ * with the signature:
  * @code void function(basic_yield_context<Executor> yield); @endcode
  *
  * @param token The @ref completion_token that will handle the notification
@@ -587,27 +415,22 @@ spawn(const basic_yield_context<Executor>& ctx,
  */
 template <typename Executor, typename StackAllocator, typename F,
     ASIO_COMPLETION_TOKEN_FOR(typename detail::spawn_signature<
-      typename result_of<F(basic_yield_context<Executor>)>::type>::type)
-        CompletionToken ASIO_DEFAULT_COMPLETION_TOKEN_TYPE(Executor)>
-ASIO_INITFN_AUTO_RESULT_TYPE_PREFIX(CompletionToken,
-    typename detail::spawn_signature<
-      typename result_of<F(basic_yield_context<Executor>)>::type>::type)
-spawn(const Executor& ex, allocator_arg_t,
-    ASIO_MOVE_ARG(StackAllocator) stack_allocator,
-    ASIO_MOVE_ARG(F) function,
-    ASIO_MOVE_ARG(CompletionToken) token
-      ASIO_DEFAULT_COMPLETION_TOKEN(Executor),
-    typename constraint<
+      result_of_t<F(basic_yield_context<Executor>)>>::type)
+        CompletionToken = default_completion_token_t<Executor>>
+auto spawn(const Executor& ex, allocator_arg_t,
+    StackAllocator&& stack_allocator, F&& function,
+    CompletionToken&& token = default_completion_token_t<Executor>(),
+    constraint_t<
       is_executor<Executor>::value || execution::is_executor<Executor>::value
-    >::type = 0)
-  ASIO_INITFN_AUTO_RESULT_TYPE_SUFFIX((
+    > = 0)
+  -> decltype(
     async_initiate<CompletionToken,
       typename detail::spawn_signature<
-        typename result_of<F(basic_yield_context<Executor>)>::type>::type>(
-          declval<detail::initiate_spawn<Executor> >(),
+        result_of_t<F(basic_yield_context<Executor>)>>::type>(
+          declval<detail::initiate_spawn<Executor>>(),
           token, allocator_arg_t(),
-          ASIO_MOVE_CAST(StackAllocator)(stack_allocator),
-          ASIO_MOVE_CAST(F)(function))));
+          static_cast<StackAllocator&&>(stack_allocator),
+          static_cast<F&&>(function)));
 
 /// Start a new stackful coroutine that executes on a given execution context.
 /**
@@ -617,11 +440,11 @@ spawn(const Executor& ex, allocator_arg_t,
  * coroutine.
  *
  * @param stack_allocator Denotes the allocator to be used to allocate the
- * underlying coroutine's stack. The type must satisfy the stack-allocator
- * concept defined by the Boost.Context library.
+ * underlying coroutine's stack. The type must meet the StackAllocator
+ * requirements.
  *
- * @param function The coroutine function. The function must be callable the
- * signature:
+ * @param function The coroutine function. The function must be callable
+ * with the signature:
  * @code void function(basic_yield_context<Executor> yield); @endcode
  *
  * @param token The @ref completion_token that will handle the notification
@@ -644,33 +467,27 @@ spawn(const Executor& ex, allocator_arg_t,
  */
 template <typename ExecutionContext, typename StackAllocator, typename F,
     ASIO_COMPLETION_TOKEN_FOR(typename detail::spawn_signature<
-      typename result_of<F(basic_yield_context<
-        typename ExecutionContext::executor_type>)>::type>::type)
-          CompletionToken ASIO_DEFAULT_COMPLETION_TOKEN_TYPE(
-            typename ExecutionContext::executor_type)>
-ASIO_INITFN_AUTO_RESULT_TYPE_PREFIX(CompletionToken,
-    typename detail::spawn_signature<
-      typename result_of<F(basic_yield_context<
-        typename ExecutionContext::executor_type>)>::type>::type)
-spawn(ExecutionContext& ctx, allocator_arg_t,
-    ASIO_MOVE_ARG(StackAllocator) stack_allocator,
-    ASIO_MOVE_ARG(F) function,
-    ASIO_MOVE_ARG(CompletionToken) token
-      ASIO_DEFAULT_COMPLETION_TOKEN(
-        typename ExecutionContext::executor_type),
-    typename constraint<
+      result_of_t<F(basic_yield_context<
+        typename ExecutionContext::executor_type>)>>::type)
+          CompletionToken = default_completion_token_t<
+            typename ExecutionContext::executor_type>>
+auto spawn(ExecutionContext& ctx, allocator_arg_t,
+    StackAllocator&& stack_allocator, F&& function,
+    CompletionToken&& token
+      = default_completion_token_t<typename ExecutionContext::executor_type>(),
+    constraint_t<
       is_convertible<ExecutionContext&, execution_context&>::value
-    >::type = 0)
-  ASIO_INITFN_AUTO_RESULT_TYPE_SUFFIX((
+    > = 0)
+  -> decltype(
     async_initiate<CompletionToken,
       typename detail::spawn_signature<
-        typename result_of<F(basic_yield_context<
-          typename ExecutionContext::executor_type>)>::type>::type>(
+        result_of_t<F(basic_yield_context<
+          typename ExecutionContext::executor_type>)>>::type>(
             declval<detail::initiate_spawn<
-              typename ExecutionContext::executor_type> >(),
+              typename ExecutionContext::executor_type>>(),
             token, allocator_arg_t(),
-            ASIO_MOVE_CAST(StackAllocator)(stack_allocator),
-            ASIO_MOVE_CAST(F)(function))));
+            static_cast<StackAllocator&&>(stack_allocator),
+            static_cast<F&&>(function)));
 
 /// Start a new stackful coroutine, inheriting the executor of another.
 /**
@@ -684,11 +501,11 @@ spawn(ExecutionContext& ctx, allocator_arg_t,
  * strand.
  *
  * @param stack_allocator Denotes the allocator to be used to allocate the
- * underlying coroutine's stack. The type must satisfy the stack-allocator
- * concept defined by the Boost.Context library.
+ * underlying coroutine's stack. The type must meet the StackAllocator
+ * requirements.
  *
- * @param function The coroutine function. The function must be callable the
- * signature:
+ * @param function The coroutine function. The function must be callable
+ * with the signature:
  * @code void function(basic_yield_context<Executor> yield); @endcode
  *
  * @param token The @ref completion_token that will handle the notification
@@ -711,194 +528,38 @@ spawn(ExecutionContext& ctx, allocator_arg_t,
  */
 template <typename Executor, typename StackAllocator, typename F,
     ASIO_COMPLETION_TOKEN_FOR(typename detail::spawn_signature<
-      typename result_of<F(basic_yield_context<Executor>)>::type>::type)
-        CompletionToken ASIO_DEFAULT_COMPLETION_TOKEN_TYPE(Executor)>
-ASIO_INITFN_AUTO_RESULT_TYPE_PREFIX(CompletionToken,
-    typename detail::spawn_signature<
-      typename result_of<F(basic_yield_context<Executor>)>::type>::type)
-spawn(const basic_yield_context<Executor>& ctx, allocator_arg_t,
-    ASIO_MOVE_ARG(StackAllocator) stack_allocator,
-    ASIO_MOVE_ARG(F) function,
-    ASIO_MOVE_ARG(CompletionToken) token
-    ASIO_DEFAULT_COMPLETION_TOKEN(Executor),
-  typename constraint<
-    is_executor<Executor>::value || execution::is_executor<Executor>::value
-  >::type = 0)
-ASIO_INITFN_AUTO_RESULT_TYPE_SUFFIX((
-  async_initiate<CompletionToken,
-    typename detail::spawn_signature<
-      typename result_of<F(basic_yield_context<Executor>)>::type>::type>(
-        declval<detail::initiate_spawn<Executor> >(),
-        token, allocator_arg_t(),
-        ASIO_MOVE_CAST(StackAllocator)(stack_allocator),
-        ASIO_MOVE_CAST(F)(function))));
-
-#endif // defined(ASIO_HAS_BOOST_CONTEXT_FIBER)
-       //   || defined(GENERATING_DOCUMENTATION)
-
-#if defined(ASIO_HAS_BOOST_COROUTINE) \
-  || defined(GENERATING_DOCUMENTATION)
-
-/// (Deprecated: Use overloads with a completion token.) Start a new stackful
-/// coroutine, calling the specified handler when it completes.
-/**
- * This function is used to launch a new coroutine.
- *
- * @param function The coroutine function. The function must have the signature:
- * @code void function(basic_yield_context<Executor> yield); @endcode
- * where Executor is the associated executor type of @c Function.
- *
- * @param attributes Boost.Coroutine attributes used to customise the coroutine.
- */
-template <typename Function>
-void spawn(ASIO_MOVE_ARG(Function) function,
-    const boost::coroutines::attributes& attributes
-      = boost::coroutines::attributes());
-
-/// (Deprecated: Use overloads with a completion token.) Start a new stackful
-/// coroutine, calling the specified handler when it completes.
-/**
- * This function is used to launch a new coroutine.
- *
- * @param handler A handler to be called when the coroutine exits. More
- * importantly, the handler provides an execution context (via the the handler
- * invocation hook) for the coroutine. The handler must have the signature:
- * @code void handler(); @endcode
- *
- * @param function The coroutine function. The function must have the signature:
- * @code void function(basic_yield_context<Executor> yield); @endcode
- * where Executor is the associated executor type of @c Handler.
- *
- * @param attributes Boost.Coroutine attributes used to customise the coroutine.
- */
-template <typename Handler, typename Function>
-void spawn(ASIO_MOVE_ARG(Handler) handler,
-    ASIO_MOVE_ARG(Function) function,
-    const boost::coroutines::attributes& attributes
-      = boost::coroutines::attributes(),
-    typename constraint<
-      !is_executor<typename decay<Handler>::type>::value &&
-      !execution::is_executor<typename decay<Handler>::type>::value &&
-      !is_convertible<Handler&, execution_context&>::value>::type = 0);
-
-/// (Deprecated: Use overloads with a completion token.) Start a new stackful
-/// coroutine, inheriting the execution context of another.
-/**
- * This function is used to launch a new coroutine.
- *
- * @param ctx Identifies the current coroutine as a parent of the new
- * coroutine. This specifies that the new coroutine should inherit the
- * execution context of the parent. For example, if the parent coroutine is
- * executing in a particular strand, then the new coroutine will execute in the
- * same strand.
- *
- * @param function The coroutine function. The function must have the signature:
- * @code void function(basic_yield_context<Executor> yield); @endcode
- *
- * @param attributes Boost.Coroutine attributes used to customise the coroutine.
- */
-template <typename Executor, typename Function>
-void spawn(basic_yield_context<Executor> ctx,
-    ASIO_MOVE_ARG(Function) function,
-    const boost::coroutines::attributes& attributes
-      = boost::coroutines::attributes());
-
-/// (Deprecated: Use overloads with a completion token.) Start a new stackful
-/// coroutine that executes on a given executor.
-/**
- * This function is used to launch a new coroutine.
- *
- * @param ex Identifies the executor that will run the coroutine. The new
- * coroutine is automatically given its own explicit strand within this
- * executor.
- *
- * @param function The coroutine function. The function must have the signature:
- * @code void function(yield_context yield); @endcode
- *
- * @param attributes Boost.Coroutine attributes used to customise the coroutine.
- */
-template <typename Function, typename Executor>
-void spawn(const Executor& ex,
-    ASIO_MOVE_ARG(Function) function,
-    const boost::coroutines::attributes& attributes
-      = boost::coroutines::attributes(),
-    typename constraint<
+      result_of_t<F(basic_yield_context<Executor>)>>::type)
+        CompletionToken = default_completion_token_t<Executor>>
+auto spawn(const basic_yield_context<Executor>& ctx, allocator_arg_t,
+    StackAllocator&& stack_allocator, F&& function,
+    CompletionToken&& token = default_completion_token_t<Executor>(),
+    constraint_t<
       is_executor<Executor>::value || execution::is_executor<Executor>::value
-    >::type = 0);
-
-/// (Deprecated: Use overloads with a completion token.) Start a new stackful
-/// coroutine that executes on a given strand.
-/**
- * This function is used to launch a new coroutine.
- *
- * @param ex Identifies the strand that will run the coroutine.
- *
- * @param function The coroutine function. The function must have the signature:
- * @code void function(yield_context yield); @endcode
- *
- * @param attributes Boost.Coroutine attributes used to customise the coroutine.
- */
-template <typename Function, typename Executor>
-void spawn(const strand<Executor>& ex,
-    ASIO_MOVE_ARG(Function) function,
-    const boost::coroutines::attributes& attributes
-      = boost::coroutines::attributes());
-
-#if !defined(ASIO_NO_TS_EXECUTORS)
-
-/// (Deprecated: Use overloads with a completion token.) Start a new stackful
-/// coroutine that executes in the context of a strand.
-/**
- * This function is used to launch a new coroutine.
- *
- * @param s Identifies a strand. By starting multiple coroutines on the same
- * strand, the implementation ensures that none of those coroutines can execute
- * simultaneously.
- *
- * @param function The coroutine function. The function must have the signature:
- * @code void function(yield_context yield); @endcode
- *
- * @param attributes Boost.Coroutine attributes used to customise the coroutine.
- */
-template <typename Function>
-void spawn(const asio::io_context::strand& s,
-    ASIO_MOVE_ARG(Function) function,
-    const boost::coroutines::attributes& attributes
-      = boost::coroutines::attributes());
-
-#endif // !defined(ASIO_NO_TS_EXECUTORS)
-
-/// (Deprecated: Use overloads with a completion token.) Start a new stackful
-/// coroutine that executes on a given execution context.
-/**
- * This function is used to launch a new coroutine.
- *
- * @param ctx Identifies the execution context that will run the coroutine. The
- * new coroutine is implicitly given its own strand within this execution
- * context.
- *
- * @param function The coroutine function. The function must have the signature:
- * @code void function(yield_context yield); @endcode
- *
- * @param attributes Boost.Coroutine attributes used to customise the coroutine.
- */
-template <typename Function, typename ExecutionContext>
-void spawn(ExecutionContext& ctx,
-    ASIO_MOVE_ARG(Function) function,
-    const boost::coroutines::attributes& attributes
-      = boost::coroutines::attributes(),
-    typename constraint<is_convertible<
-      ExecutionContext&, execution_context&>::value>::type = 0);
-
-#endif // defined(ASIO_HAS_BOOST_COROUTINE)
-       //   || defined(GENERATING_DOCUMENTATION)
+    > = 0)
+  -> decltype(
+    async_initiate<CompletionToken,
+      typename detail::spawn_signature<
+        result_of_t<F(basic_yield_context<Executor>)>>::type>(
+          declval<detail::initiate_spawn<Executor>>(),
+          token, allocator_arg_t(),
+          static_cast<StackAllocator&&>(stack_allocator),
+          static_cast<F&&>(function)));
 
 /*@}*/
 
+ASIO_INLINE_NAMESPACE_END
 } // namespace asio
 
 #include "asio/detail/pop_options.hpp"
 
 #include "asio/impl/spawn.hpp"
+
+#else // defined(ASIO_HAS_BOOST_CONTEXT_FIBER)
+      //   || defined(ASIO_HAS_ASM_FIBER)
+      //   || defined(GENERATING_DOCUMENTATION)
+# error No spawn() implementation available
+#endif // defined(ASIO_HAS_BOOST_CONTEXT_FIBER)
+       //   || defined(ASIO_HAS_ASM_FIBER)
+       //   || defined(GENERATING_DOCUMENTATION)
 
 #endif // ASIO_SPAWN_HPP

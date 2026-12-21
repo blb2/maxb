@@ -2,7 +2,7 @@
 // experimental/channel_error.hpp
 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 //
-// Copyright (c) 2003-2022 Christopher M. Kohlhoff (chris at kohlhoff dot com)
+// Copyright (c) 2003-2026 Christopher M. Kohlhoff (chris at kohlhoff dot com)
 //
 // Distributed under the Boost Software License, Version 1.0. (See accompanying
 // file LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)
@@ -15,70 +15,31 @@
 # pragma once
 #endif // defined(_MSC_VER) && (_MSC_VER >= 1200)
 
-#include "asio/detail/config.hpp"
-#include "asio/error_code.hpp"
+#include "asio/channel_error.hpp"
 
 #include "asio/detail/push_options.hpp"
 
 namespace asio {
+ASIO_INLINE_NAMESPACE_BEGIN
 namespace experimental {
 namespace error {
-
-enum channel_errors
-{
-  /// The channel was closed.
-  channel_closed = 1,
-
-  /// The channel was cancelled.
-  channel_cancelled = 2
-};
-
-extern ASIO_DECL
-const asio::error_category& get_channel_category();
-
-static const asio::error_category&
-  channel_category ASIO_UNUSED_VARIABLE
-  = asio::experimental::error::get_channel_category();
-
+  using asio::channel_errc::channel_errors;
+  using asio::channel_errc::channel_closed;
+  using asio::channel_errc::channel_cancelled;
+  using asio::channel_errc::get_channel_category;
+  ASIO_INLINE_OR_STATIC_VARIABLE const asio::error_category&
+    channel_category ASIO_UNUSED_VARIABLE
+    = asio::channel_errc::get_channel_category();
+  using asio::channel_errc::make_error_code;
 } // namespace error
 namespace channel_errc {
-  // Simulates a scoped enum.
-  using error::channel_closed;
-  using error::channel_cancelled;
+  using asio::channel_errc::channel_closed;
+  using asio::channel_errc::channel_cancelled;
 } // namespace channel_errc
 } // namespace experimental
-} // namespace asio
-
-#if defined(ASIO_HAS_STD_SYSTEM_ERROR)
-namespace std {
-
-template<> struct is_error_code_enum<
-    asio::experimental::error::channel_errors>
-{
-  static const bool value = true;
-};
-
-} // namespace std
-#endif // defined(ASIO_HAS_STD_SYSTEM_ERROR)
-
-namespace asio {
-namespace experimental {
-namespace error {
-
-inline asio::error_code make_error_code(channel_errors e)
-{
-  return asio::error_code(
-      static_cast<int>(e), get_channel_category());
-}
-
-} // namespace error
-} // namespace experimental
+ASIO_INLINE_NAMESPACE_END
 } // namespace asio
 
 #include "asio/detail/pop_options.hpp"
-
-#if defined(ASIO_HEADER_ONLY)
-# include "asio/experimental/impl/channel_error.ipp"
-#endif // defined(ASIO_HEADER_ONLY)
 
 #endif // ASIO_EXPERIMENTAL_CHANNEL_ERROR_HPP

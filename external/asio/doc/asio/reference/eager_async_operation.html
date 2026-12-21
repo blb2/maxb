@@ -1,0 +1,202 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>eager_async_operation</title>
+<link rel="stylesheet" href="../../boostbook.css" type="text/css">
+<meta name="generator" content="DocBook XSL Stylesheets Vsnapshot">
+<link rel="home" href="../../index.html" title="Asio">
+<link rel="up" href="../reference.html" title="Reference">
+<link rel="prev" href="eager.html" title="eager">
+<link rel="next" href="eager_t.html" title="eager_t">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table cellpadding="2" width="100%"><tr><td valign="top"><img alt="asio C++ library" width="250" height="60" src="../../asio.png"></td></tr></table>
+<hr>
+<div class="spirit-nav">
+<a accesskey="p" href="eager.html"><img src="../../prev.png" alt="Prev"></a><a accesskey="u" href="../reference.html"><img src="../../up.png" alt="Up"></a><a accesskey="h" href="../../index.html"><img src="../../home.png" alt="Home"></a><a accesskey="n" href="eager_t.html"><img src="../../next.png" alt="Next"></a>
+</div>
+<div class="section">
+<div class="titlepage"><div><div><h3 class="title">
+<a name="asio.reference.eager_async_operation"></a><a class="link" href="eager_async_operation.html" title="eager_async_operation">eager_async_operation</a>
+</h3></div></div></div>
+<p>
+        <a class="indexterm" name="asio.indexterm.eager_async_operation"></a>
+      </p>
+<p>
+        A handle to an eagerly-initiated asynchronous operation.
+      </p>
+<pre class="programlisting"><span class="keyword">typedef</span> <span class="identifier">basic_eager_async_operation</span><span class="special">&lt;</span> <span class="identifier">any_io_executor</span><span class="special">,</span> <span class="identifier">Signatures</span><span class="special">...</span> <span class="special">&gt;</span> <span class="identifier">eager_async_operation</span><span class="special">;</span>
+</pre>
+<h5>
+<a name="asio.reference.eager_async_operation.h0"></a>
+        <span class="phrase"><a name="asio.reference.eager_async_operation.member_functions"></a></span><a class="link" href="eager_async_operation.html#asio.reference.eager_async_operation.member_functions">Member Functions</a>
+      </h5>
+<div class="informaltable"><table class="table">
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead><tr>
+<th>
+                <p>
+                  Name
+                </p>
+              </th>
+<th>
+                <p>
+                  Description
+                </p>
+              </th>
+</tr></thead>
+<tbody>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="basic_eager_async_operation/basic_eager_async_operation.html" title="basic_eager_async_operation::basic_eager_async_operation"><span class="bold"><strong>basic_eager_async_operation</strong></span></a> <span class="silver">[constructor]</span>
+                </p>
+              </td>
+<td>
+                <p>
+                  Move constructor. <br> <span class="silver"> —</span><br> Converting move constructor.
+                </p>
+              </td>
+</tr>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="basic_eager_async_operation/cancel.html" title="basic_eager_async_operation::cancel"><span class="bold"><strong>cancel</strong></span></a>
+                </p>
+              </td>
+<td>
+                <p>
+                  Cancel the operation.
+                </p>
+              </td>
+</tr>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="basic_eager_async_operation/operator_lp__rp_.html" title="basic_eager_async_operation::operator()"><span class="bold"><strong>operator()</strong></span></a>
+                </p>
+              </td>
+<td>
+                <p>
+                  Wait for the operation to complete, consuming the eager operation.
+                </p>
+              </td>
+</tr>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="basic_eager_async_operation/operator_eq_.html" title="basic_eager_async_operation::operator="><span class="bold"><strong>operator=</strong></span></a>
+                </p>
+              </td>
+<td>
+                <p>
+                  Move assignment operator.
+                </p>
+              </td>
+</tr>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="basic_eager_async_operation/ready.html" title="basic_eager_async_operation::ready"><span class="bold"><strong>ready</strong></span></a>
+                </p>
+              </td>
+<td>
+                <p>
+                  Whether the operation's result is ready to be taken without waiting.
+                </p>
+              </td>
+</tr>
+</tbody>
+</table></div>
+<p>
+        A <code class="computeroutput"><span class="identifier">basic_eager_async_operation</span></code>
+        is a move-only handle to a single asynchronous operation that has already
+        been started. It is produced by passing the <a class="link" href="eager.html" title="eager"><code class="computeroutput"><span class="identifier">eager</span></code></a> completion token to an asynchronous
+        operation, and is more conveniently named using the <a class="link" href="eager_async_operation.html" title="eager_async_operation"><code class="computeroutput"><span class="identifier">eager_async_operation</span></code></a> alias.
+      </p>
+<p>
+        The operation is consumed by invoking it as an rvalue, exactly once, which
+        starts an asynchronous wait for its completion:
+      </p>
+<pre class="programlisting"><span class="identifier">asio</span><span class="special">::</span><span class="identifier">eager_async_operation</span><span class="special">&lt;</span>
+  <span class="keyword">void</span><span class="special">(</span><span class="identifier">asio</span><span class="special">::</span><span class="identifier">error_code</span><span class="special">,</span> <span class="identifier">std</span><span class="special">::</span><span class="identifier">size_t</span><span class="special">)&gt;</span> <span class="identifier">op</span>
+    <span class="special">=</span> <span class="identifier">socket</span><span class="special">.</span><span class="identifier">async_read_some</span><span class="special">(</span><span class="identifier">buffer</span><span class="special">,</span> <span class="identifier">asio</span><span class="special">::</span><span class="identifier">eager</span><span class="special">);</span>
+
+<span class="comment">// ... do other work while the read runs ...</span>
+
+<span class="identifier">std</span><span class="special">::</span><span class="identifier">move</span><span class="special">(</span><span class="identifier">op</span><span class="special">)([](</span><span class="identifier">asio</span><span class="special">::</span><span class="identifier">error_code</span> <span class="identifier">e</span><span class="special">,</span> <span class="identifier">std</span><span class="special">::</span><span class="identifier">size_t</span> <span class="identifier">n</span><span class="special">)</span> <span class="special">{</span> <span class="special">...</span> <span class="special">});</span>
+</pre>
+<p>
+        Destroying a handle that has not been waited on detaches from the operation.
+        The operation is not cancelled. It continues to run, and its result is discarded.
+        Although the handle may be moved as necessary, ownership of the objects the
+        operation refers to is retained by the caller, which must guarantee that
+        they remain valid until the operation completes. To cancel the operation,
+        call <code class="computeroutput"><span class="identifier">cancel</span></code>, or bind a cancellation
+        slot to the completion handler passed when waiting.
+      </p>
+<h5>
+<a name="asio.reference.eager_async_operation.h1"></a>
+        <span class="phrase"><a name="asio.reference.eager_async_operation.thread_safety"></a></span><a class="link" href="eager_async_operation.html#asio.reference.eager_async_operation.thread_safety">Thread
+        Safety</a>
+      </h5>
+<p>
+        <span class="emphasis"><em>Distinct</em></span> <span class="emphasis"><em>objects:</em></span> Safe.
+      </p>
+<p>
+        <span class="emphasis"><em>Shared</em></span> <span class="emphasis"><em>objects:</em></span> Unsafe.
+      </p>
+<p>
+        An eager operation adds no thread safety to the operation that it wraps.
+        A cancellation request is emitted on the thread that requests it, so it is
+        the caller's responsibility to do so from a context that is safe with respect
+        to the operation's execution.
+      </p>
+<h5>
+<a name="asio.reference.eager_async_operation.h2"></a>
+        <span class="phrase"><a name="asio.reference.eager_async_operation.see_also"></a></span><a class="link" href="eager_async_operation.html#asio.reference.eager_async_operation.see_also">See
+        Also</a>
+      </h5>
+<p>
+        <a class="link" href="../overview/composition/eager.html" title="Eager Operations">Eager operations</a>
+      </p>
+<p>
+        A convenience alias for <a class="link" href="basic_eager_async_operation.html" title="basic_eager_async_operation"><code class="computeroutput"><span class="identifier">basic_eager_async_operation</span></code></a> that
+        uses the polymorphic <code class="computeroutput"><span class="identifier">any_io_executor</span></code>.
+        As the type records only the executor and the completion signatures, and
+        not the operation that produced it, eagerly initiated operations of different
+        kinds share this single type, and may be stored together or passed across
+        an interface that is not a template.
+      </p>
+<p>
+        An operation whose executor is a concrete type, or one that alters behaviour
+        such as a strand, has a distinct type of its own, but converts to this one
+        whenever its executor converts to <code class="computeroutput"><span class="identifier">any_io_executor</span></code>.
+      </p>
+<h5>
+<a name="asio.reference.eager_async_operation.h3"></a>
+        <span class="phrase"><a name="asio.reference.eager_async_operation.requirements"></a></span><a class="link" href="eager_async_operation.html#asio.reference.eager_async_operation.requirements">Requirements</a>
+      </h5>
+<p>
+        <span class="emphasis"><em>Header: </em></span><code class="literal">asio/eager.hpp</code>
+      </p>
+<p>
+        <span class="emphasis"><em>Convenience header: </em></span><code class="literal">asio.hpp</code>
+      </p>
+</div>
+<div class="copyright-footer">Copyright © 2003-2026 Christopher
+      M. Kohlhoff<p>
+        Distributed under the Boost Software License, Version 1.0. (See accompanying
+        file LICENSE_1_0.txt or copy at <a href="http://www.boost.org/LICENSE_1_0.txt" target="_top">http://www.boost.org/LICENSE_1_0.txt</a>)
+      </p>
+</div>
+<hr>
+<div class="spirit-nav">
+<a accesskey="p" href="eager.html"><img src="../../prev.png" alt="Prev"></a><a accesskey="u" href="../reference.html"><img src="../../up.png" alt="Up"></a><a accesskey="h" href="../../index.html"><img src="../../home.png" alt="Home"></a><a accesskey="n" href="eager_t.html"><img src="../../next.png" alt="Next"></a>
+</div>
+</body>
+</html>

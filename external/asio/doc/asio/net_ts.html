@@ -3,17 +3,18 @@
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <title>Networking TS compatibility</title>
 <link rel="stylesheet" href="../boostbook.css" type="text/css">
-<meta name="generator" content="DocBook XSL Stylesheets V1.75.2">
+<meta name="generator" content="DocBook XSL Stylesheets Vsnapshot">
 <link rel="home" href="../index.html" title="Asio">
 <link rel="up" href="../index.html" title="Asio">
-<link rel="prev" href="reference/yield_context.html" title="yield_context">
+<link rel="prev" href="reference/ssl__error__stream_errors__gt_/value.html" title="ssl::error::stream_errors &gt;::value">
 <link rel="next" href="std_executors.html" title="Proposed Standard Executors">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
 <table cellpadding="2" width="100%"><tr><td valign="top"><img alt="asio C++ library" width="250" height="60" src="../asio.png"></td></tr></table>
 <hr>
 <div class="spirit-nav">
-<a accesskey="p" href="reference/yield_context.html"><img src="../prev.png" alt="Prev"></a><a accesskey="u" href="../index.html"><img src="../up.png" alt="Up"></a><a accesskey="h" href="../index.html"><img src="../home.png" alt="Home"></a><a accesskey="n" href="std_executors.html"><img src="../next.png" alt="Next"></a>
+<a accesskey="p" href="reference/ssl__error__stream_errors__gt_/value.html"><img src="../prev.png" alt="Prev"></a><a accesskey="u" href="../index.html"><img src="../up.png" alt="Up"></a><a accesskey="h" href="../index.html"><img src="../home.png" alt="Home"></a><a accesskey="n" href="std_executors.html"><img src="../next.png" alt="Next"></a>
 </div>
 <div class="section">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
@@ -179,7 +180,7 @@
             </td>
 <td>
               <p>
-                <a class="link" href="reference/io_service.html" title="io_service"><code class="computeroutput"><span class="identifier">io_service</span></code></a>
+                <code class="computeroutput"><span class="identifier">io_service</span></code>
               </p>
             </td>
 <td>
@@ -197,7 +198,7 @@
             </td>
 <td>
               <p>
-                <a class="link" href="reference/io_context/dispatch.html" title="io_context::dispatch"><code class="computeroutput"><span class="identifier">io_service</span><span class="special">::</span><span class="identifier">dispatch</span></code></a>
+                <code class="computeroutput"><span class="identifier">io_service</span><span class="special">::</span><span class="identifier">dispatch</span></code>
               </p>
             </td>
 <td>
@@ -216,7 +217,7 @@
             </td>
 <td>
               <p>
-                <a class="link" href="reference/io_context/post.html" title="io_context::post"><code class="computeroutput"><span class="identifier">io_service</span><span class="special">::</span><span class="identifier">post</span></code></a>
+                <code class="computeroutput"><span class="identifier">io_service</span><span class="special">::</span><span class="identifier">post</span></code>
               </p>
             </td>
 <td>
@@ -235,8 +236,7 @@
             </td>
 <td>
               <p>
-                <a class="link" href="reference/io_context/post.html" title="io_context::post"><code class="computeroutput"><span class="identifier">io_service</span><span class="special">::</span><span class="identifier">post</span></code></a>
-                when the <a class="link" href="reference/asio_handler_is_continuation.html" title="asio_handler_is_continuation"><code class="computeroutput"><span class="identifier">asio_handler_is_continuation</span></code></a>
+                <code class="computeroutput"><span class="identifier">io_service</span><span class="special">::</span><span class="identifier">post</span></code> when the <a class="link" href="reference/asio_handler_is_continuation.html" title="asio_handler_is_continuation"><code class="computeroutput"><span class="identifier">asio_handler_is_continuation</span></code></a>
                 hook returns true
               </p>
             </td>
@@ -256,8 +256,7 @@
             </td>
 <td>
               <p>
-                <a class="link" href="reference/io_context/poll.html" title="io_context::poll"><code class="computeroutput"><span class="identifier">io_service</span><span class="special">::</span><span class="identifier">poll</span></code></a>
-                overload that takes <code class="computeroutput"><span class="identifier">error_code</span><span class="special">&amp;</span></code>
+                <code class="computeroutput"><span class="identifier">io_service</span><span class="special">::</span><span class="identifier">poll</span></code> overload that takes <code class="computeroutput"><span class="identifier">error_code</span><span class="special">&amp;</span></code>
               </p>
             </td>
 <td>
@@ -275,8 +274,7 @@
             </td>
 <td>
               <p>
-                <a class="link" href="reference/io_context/poll_one.html" title="io_context::poll_one"><code class="computeroutput"><span class="identifier">io_service</span><span class="special">::</span><span class="identifier">poll_one</span></code></a> overload that takes
-                <code class="computeroutput"><span class="identifier">error_code</span><span class="special">&amp;</span></code>
+                <code class="computeroutput"><span class="identifier">io_service</span><span class="special">::</span><span class="identifier">poll_one</span></code> overload that takes <code class="computeroutput"><span class="identifier">error_code</span><span class="special">&amp;</span></code>
               </p>
             </td>
 <td>
@@ -294,8 +292,7 @@
             </td>
 <td>
               <p>
-                <a class="link" href="reference/io_context/run.html" title="io_context::run"><code class="computeroutput"><span class="identifier">io_service</span><span class="special">::</span><span class="identifier">run</span></code></a>
-                overload that takes <code class="computeroutput"><span class="identifier">error_code</span><span class="special">&amp;</span></code>
+                <code class="computeroutput"><span class="identifier">io_service</span><span class="special">::</span><span class="identifier">run</span></code> overload that takes <code class="computeroutput"><span class="identifier">error_code</span><span class="special">&amp;</span></code>
               </p>
             </td>
 <td>
@@ -313,8 +310,7 @@
             </td>
 <td>
               <p>
-                <a class="link" href="reference/io_context/run_one.html" title="io_context::run_one"><code class="computeroutput"><span class="identifier">io_service</span><span class="special">::</span><span class="identifier">run_one</span></code></a>
-                overload that takes <code class="computeroutput"><span class="identifier">error_code</span><span class="special">&amp;</span></code>
+                <code class="computeroutput"><span class="identifier">io_service</span><span class="special">::</span><span class="identifier">run_one</span></code> overload that takes <code class="computeroutput"><span class="identifier">error_code</span><span class="special">&amp;</span></code>
               </p>
             </td>
 <td>
@@ -348,7 +344,7 @@
             </td>
 <td>
               <p>
-                <a class="link" href="reference/io_context/reset.html" title="io_context::reset"><code class="computeroutput"><span class="identifier">io_service</span><span class="special">::</span><span class="identifier">reset</span></code></a>
+                <code class="computeroutput"><span class="identifier">io_service</span><span class="special">::</span><span class="identifier">reset</span></code>
               </p>
             </td>
 <td>
@@ -364,15 +360,12 @@
             </td>
 <td>
               <p>
-                <a class="link" href="reference/io_context/io_context.html" title="io_context::io_context"><code class="computeroutput"><span class="identifier">io_context</span></code></a> constructor
+                <code class="computeroutput"><span class="identifier">io_context</span></code> constructor
                 <code class="computeroutput"><span class="identifier">concurrency_hint</span></code>
                 parameter is type <code class="computeroutput"><span class="identifier">std</span><span class="special">::</span><span class="identifier">size_t</span></code>
               </p>
             </td>
 <td>
-              <p>
-                The old constructor has not been retained as a deprecated overload.
-              </p>
             </td>
 </tr>
 <tr>
@@ -384,8 +377,7 @@
             </td>
 <td>
               <p>
-                <a class="link" href="reference/io_context.html" title="io_context"><code class="computeroutput"><span class="identifier">io_service</span></code></a>,
-                <a class="link" href="reference/io_context__service.html" title="io_context::service"><code class="computeroutput"><span class="identifier">io_service</span><span class="special">::</span><span class="identifier">service</span></code></a>, and <a class="link" href="reference/execution_context__id.html" title="execution_context::id"><code class="computeroutput"><span class="identifier">io_service</span><span class="special">::</span><span class="identifier">id</span></code></a>
+                <code class="computeroutput"><span class="identifier">io_service</span></code>, <code class="computeroutput"><span class="identifier">io_service</span><span class="special">::</span><span class="identifier">service</span></code>, and <code class="computeroutput"><span class="identifier">io_service</span><span class="special">::</span><span class="identifier">id</span></code>
               </p>
             </td>
 <td>
@@ -403,7 +395,7 @@
             </td>
 <td>
               <p>
-                <a class="link" href="reference/execution_context/add_service.html" title="execution_context::add_service"><code class="computeroutput"><span class="identifier">add_service</span></code></a>
+                <code class="computeroutput"><span class="identifier">add_service</span></code>
               </p>
             </td>
 <td>
@@ -436,7 +428,7 @@
             </td>
 <td>
               <p>
-                <a class="link" href="reference/io_context__work.html" title="io_context::work"><code class="computeroutput"><span class="identifier">io_service</span><span class="special">::</span><span class="identifier">work</span></code></a>
+                <code class="computeroutput"><span class="identifier">io_service</span><span class="special">::</span><span class="identifier">work</span></code>
               </p>
             </td>
 <td>
@@ -455,8 +447,7 @@
             </td>
 <td>
               <p>
-                <a class="link" href="reference/io_context/wrap.html" title="io_context::wrap"><code class="computeroutput"><span class="identifier">io_service</span><span class="special">::</span><span class="identifier">wrap</span></code></a>
-                and <a class="link" href="reference/io_context__strand/wrap.html" title="io_context::strand::wrap"><code class="computeroutput"><span class="identifier">io_service</span><span class="special">::</span><span class="identifier">strand</span><span class="special">::</span><span class="identifier">wrap</span></code></a>
+                <code class="computeroutput"><span class="identifier">io_service</span><span class="special">::</span><span class="identifier">wrap</span></code> and <code class="computeroutput"><span class="identifier">io_service</span><span class="special">::</span><span class="identifier">strand</span><span class="special">::</span><span class="identifier">wrap</span></code>
               </p>
             </td>
 <td>
@@ -497,7 +488,7 @@
             </td>
 <td>
               <p>
-                <a class="link" href="reference/asio_handler_invoke.html" title="asio_handler_invoke"><code class="computeroutput"><span class="identifier">asio_handler_invoke</span></code></a>
+                <code class="computeroutput"><span class="identifier">asio_handler_invoke</span></code>
               </p>
             </td>
 <td>
@@ -516,8 +507,8 @@
             </td>
 <td>
               <p>
-                <a class="link" href="reference/asio_handler_allocate.html" title="asio_handler_allocate"><code class="computeroutput"><span class="identifier">asio_handler_allocate</span></code></a> and
-                <a class="link" href="reference/asio_handler_deallocate.html" title="asio_handler_deallocate"><code class="computeroutput"><span class="identifier">asio_handler_deallocate</span></code></a>
+                <code class="computeroutput"><span class="identifier">asio_handler_allocate</span></code>
+                and <code class="computeroutput"><span class="identifier">asio_handler_deallocate</span></code>
               </p>
             </td>
 <td>
@@ -536,7 +527,7 @@
             </td>
 <td>
               <p>
-                <a class="link" href="reference/buffer_cast.html" title="buffer_cast"><code class="computeroutput"><span class="identifier">buffer_cast</span></code></a>
+                <code class="computeroutput"><span class="identifier">buffer_cast</span></code>
               </p>
             </td>
 <td>
@@ -572,7 +563,7 @@
             </td>
 <td>
               <p>
-                <a class="link" href="reference/const_buffers_1.html" title="const_buffers_1"><code class="computeroutput"><span class="identifier">const_buffers_1</span></code></a>
+                <code class="computeroutput"><span class="identifier">const_buffers_1</span></code>
               </p>
             </td>
 <td>
@@ -591,7 +582,7 @@
             </td>
 <td>
               <p>
-                <a class="link" href="reference/mutable_buffers_1.html" title="mutable_buffers_1"><code class="computeroutput"><span class="identifier">mutable_buffers_1</span></code></a>
+                <code class="computeroutput"><span class="identifier">mutable_buffers_1</span></code>
               </p>
             </td>
 <td>
@@ -611,7 +602,7 @@
             </td>
 <td>
               <p>
-                <a class="link" href="reference/basic_io_object/get_io_service.html" title="basic_io_object::get_io_service"><code class="computeroutput"><span class="identifier">basic_io_object</span><span class="special">::</span><span class="identifier">get_io_service</span></code></a>
+                <code class="computeroutput"><span class="identifier">basic_io_object</span><span class="special">::</span><span class="identifier">get_io_service</span></code>
               </p>
             </td>
 <td>
@@ -628,7 +619,7 @@
             </td>
 <td>
               <p>
-                <a class="link" href="reference/socket_base/max_connections.html" title="socket_base::max_connections"><code class="computeroutput"><span class="identifier">socket_base</span><span class="special">::</span><span class="identifier">max_connections</span></code></a>
+                <code class="computeroutput"><span class="identifier">socket_base</span><span class="special">::</span><span class="identifier">max_connections</span></code>
               </p>
             </td>
 <td>
@@ -642,7 +633,7 @@
             </td>
 <td>
               <p>
-                <a class="link" href="reference/null_buffers.html" title="null_buffers"><code class="computeroutput"><span class="identifier">null_buffers</span></code></a>
+                <code class="computeroutput"><span class="identifier">null_buffers</span></code>
               </p>
             </td>
 <td>
@@ -744,7 +735,7 @@
             </td>
 <td>
               <p>
-                <a class="link" href="reference/basic_socket_streambuf/duration_type.html" title="basic_socket_streambuf::duration_type"><code class="computeroutput"><span class="identifier">basic_socket_streambuf</span><span class="special">::</span><span class="identifier">duration_type</span></code></a>
+                <code class="computeroutput"><span class="identifier">basic_socket_streambuf</span><span class="special">::</span><span class="identifier">duration_type</span></code>
               </p>
             </td>
 <td>
@@ -758,7 +749,7 @@
             </td>
 <td>
               <p>
-                <a class="link" href="reference/basic_socket_streambuf/time_type.html" title="basic_socket_streambuf::time_type"><code class="computeroutput"><span class="identifier">basic_socket_streambuf</span><span class="special">::</span><span class="identifier">time_type</span></code></a>
+                <code class="computeroutput"><span class="identifier">basic_socket_streambuf</span><span class="special">::</span><span class="identifier">time_type</span></code>
               </p>
             </td>
 <td>
@@ -772,7 +763,9 @@
             </td>
 <td>
               <p>
-                <a class="link" href="reference/basic_socket_streambuf/expires_at.html" title="basic_socket_streambuf::expires_at"><code class="computeroutput"><span class="identifier">basic_socket_streambuf</span><span class="special">::</span><span class="identifier">expires_at</span></code></a> and <a class="link" href="reference/basic_socket_streambuf/expires_from_now.html" title="basic_socket_streambuf::expires_from_now"><code class="computeroutput"><span class="identifier">basic_socket_streambuf</span><span class="special">::</span><span class="identifier">expires_from_now</span></code></a> getters
+                <code class="computeroutput"><span class="identifier">basic_socket_streambuf</span><span class="special">::</span><span class="identifier">expires_at</span></code>
+                and <code class="computeroutput"><span class="identifier">basic_socket_streambuf</span><span class="special">::</span><span class="identifier">expires_from_now</span></code>
+                getters
               </p>
             </td>
 <td>
@@ -786,7 +779,8 @@
             </td>
 <td>
               <p>
-                <a class="link" href="reference/basic_socket_streambuf/expires_from_now.html" title="basic_socket_streambuf::expires_from_now"><code class="computeroutput"><span class="identifier">basic_socket_streambuf</span><span class="special">::</span><span class="identifier">expires_from_now</span></code></a> setter
+                <code class="computeroutput"><span class="identifier">basic_socket_streambuf</span><span class="special">::</span><span class="identifier">expires_from_now</span></code>
+                setter
               </p>
             </td>
 <td>
@@ -800,7 +794,7 @@
             </td>
 <td>
               <p>
-                <a class="link" href="reference/basic_socket_streambuf/puberror.html" title="basic_socket_streambuf::puberror"><code class="computeroutput"><span class="identifier">basic_socket_streambuf</span><span class="special">::</span><span class="identifier">puberror</span></code></a>
+                <code class="computeroutput"><span class="identifier">basic_socket_streambuf</span><span class="special">::</span><span class="identifier">puberror</span></code>
               </p>
             </td>
 <td>
@@ -814,7 +808,7 @@
             </td>
 <td>
               <p>
-                <a class="link" href="reference/basic_socket_iostream/duration_type.html" title="basic_socket_iostream::duration_type"><code class="computeroutput"><span class="identifier">basic_socket_iostream</span><span class="special">::</span><span class="identifier">duration_type</span></code></a>
+                <code class="computeroutput"><span class="identifier">basic_socket_iostream</span><span class="special">::</span><span class="identifier">duration_type</span></code>
               </p>
             </td>
 <td>
@@ -828,7 +822,7 @@
             </td>
 <td>
               <p>
-                <a class="link" href="reference/basic_socket_iostream/time_type.html" title="basic_socket_iostream::time_type"><code class="computeroutput"><span class="identifier">basic_socket_iostream</span><span class="special">::</span><span class="identifier">time_type</span></code></a>
+                <code class="computeroutput"><span class="identifier">basic_socket_iostream</span><span class="special">::</span><span class="identifier">time_type</span></code>
               </p>
             </td>
 <td>
@@ -842,7 +836,9 @@
             </td>
 <td>
               <p>
-                <a class="link" href="reference/basic_socket_iostream/expires_at.html" title="basic_socket_iostream::expires_at"><code class="computeroutput"><span class="identifier">basic_socket_iostream</span><span class="special">::</span><span class="identifier">expires_at</span></code></a> and <a class="link" href="reference/basic_socket_iostream/expires_from_now.html" title="basic_socket_iostream::expires_from_now"><code class="computeroutput"><span class="identifier">basic_socket_iostream</span><span class="special">::</span><span class="identifier">expires_from_now</span></code></a> getters
+                <code class="computeroutput"><span class="identifier">basic_socket_iostream</span><span class="special">::</span><span class="identifier">expires_at</span></code>
+                and <code class="computeroutput"><span class="identifier">basic_socket_iostream</span><span class="special">::</span><span class="identifier">expires_from_now</span></code>
+                getters
               </p>
             </td>
 <td>
@@ -856,7 +852,8 @@
             </td>
 <td>
               <p>
-                <a class="link" href="reference/basic_socket_iostream/expires_from_now.html" title="basic_socket_iostream::expires_from_now"><code class="computeroutput"><span class="identifier">basic_socket_iostream</span><span class="special">::</span><span class="identifier">expires_from_now</span></code></a> setter
+                <code class="computeroutput"><span class="identifier">basic_socket_iostream</span><span class="special">::</span><span class="identifier">expires_from_now</span></code>
+                setter
               </p>
             </td>
 <td>
@@ -870,8 +867,8 @@
             </td>
 <td>
               <p>
-                <a class="link" href="reference/basic_waitable_timer/cancel.html" title="basic_waitable_timer::cancel"><code class="computeroutput"><span class="identifier">basic_waitable_timer</span><span class="special">::</span><span class="identifier">cancel</span></code></a> overload that takes
-                <code class="computeroutput"><span class="identifier">error_code</span><span class="special">&amp;</span></code>
+                <code class="computeroutput"><span class="identifier">basic_waitable_timer</span><span class="special">::</span><span class="identifier">cancel</span></code>
+                overload that takes <code class="computeroutput"><span class="identifier">error_code</span><span class="special">&amp;</span></code>
               </p>
             </td>
 <td>
@@ -889,8 +886,8 @@
             </td>
 <td>
               <p>
-                <a class="link" href="reference/basic_waitable_timer/cancel_one.html" title="basic_waitable_timer::cancel_one"><code class="computeroutput"><span class="identifier">basic_waitable_timer</span><span class="special">::</span><span class="identifier">cancel_one</span></code></a> overload that
-                takes <code class="computeroutput"><span class="identifier">error_code</span><span class="special">&amp;</span></code>
+                <code class="computeroutput"><span class="identifier">basic_waitable_timer</span><span class="special">::</span><span class="identifier">cancel_one</span></code>
+                overload that takes <code class="computeroutput"><span class="identifier">error_code</span><span class="special">&amp;</span></code>
               </p>
             </td>
 <td>
@@ -908,8 +905,8 @@
             </td>
 <td>
               <p>
-                <a class="link" href="reference/basic_waitable_timer/expires_at.html" title="basic_waitable_timer::expires_at"><code class="computeroutput"><span class="identifier">basic_waitable_timer</span><span class="special">::</span><span class="identifier">expires_at</span></code></a> setter that takes
-                <code class="computeroutput"><span class="identifier">error_code</span><span class="special">&amp;</span></code>
+                <code class="computeroutput"><span class="identifier">basic_waitable_timer</span><span class="special">::</span><span class="identifier">expires_at</span></code>
+                setter that takes <code class="computeroutput"><span class="identifier">error_code</span><span class="special">&amp;</span></code>
               </p>
             </td>
 <td>
@@ -927,7 +924,9 @@
             </td>
 <td>
               <p>
-                <a class="link" href="reference/basic_waitable_timer/expires_at.html" title="basic_waitable_timer::expires_at"><code class="computeroutput"><span class="identifier">basic_waitable_timer</span><span class="special">::</span><span class="identifier">expires_at</span></code></a> and <a class="link" href="reference/basic_waitable_timer/expires_from_now.html" title="basic_waitable_timer::expires_from_now"><code class="computeroutput"><span class="identifier">basic_waitable_timer</span><span class="special">::</span><span class="identifier">expires_from_now</span></code></a> getters
+                <code class="computeroutput"><span class="identifier">basic_waitable_timer</span><span class="special">::</span><span class="identifier">expires_at</span></code>
+                and <code class="computeroutput"><span class="identifier">basic_waitable_timer</span><span class="special">::</span><span class="identifier">expires_from_now</span></code>
+                getters
               </p>
             </td>
 <td>
@@ -941,7 +940,8 @@
             </td>
 <td>
               <p>
-                <a class="link" href="reference/basic_waitable_timer/expires_from_now.html" title="basic_waitable_timer::expires_from_now"><code class="computeroutput"><span class="identifier">basic_waitable_timer</span><span class="special">::</span><span class="identifier">expires_from_now</span></code></a> setter
+                <code class="computeroutput"><span class="identifier">basic_waitable_timer</span><span class="special">::</span><span class="identifier">expires_from_now</span></code>
+                setter
               </p>
             </td>
 <td>
@@ -955,7 +955,7 @@
             </td>
 <td>
               <p>
-                <a class="link" href="reference/ip__address/from_string.html" title="ip::address::from_string"><code class="computeroutput"><span class="identifier">ip</span><span class="special">::</span><span class="identifier">address</span><span class="special">::</span><span class="identifier">from_string</span></code></a>
+                <code class="computeroutput"><span class="identifier">ip</span><span class="special">::</span><span class="identifier">address</span><span class="special">::</span><span class="identifier">from_string</span></code>
               </p>
             </td>
 <td>
@@ -969,7 +969,7 @@
             </td>
 <td>
               <p>
-                <a class="link" href="reference/ip__address_v4/from_string.html" title="ip::address_v4::from_string"><code class="computeroutput"><span class="identifier">ip</span><span class="special">::</span><span class="identifier">address_v4</span><span class="special">::</span><span class="identifier">from_string</span></code></a> and <a class="link" href="reference/ip__address_v6/to_v4.html" title="ip::address_v6::to_v4"><code class="computeroutput"><span class="identifier">ip</span><span class="special">::</span><span class="identifier">address_v6</span><span class="special">::</span><span class="identifier">to_v4</span></code></a>
+                <code class="computeroutput"><span class="identifier">ip</span><span class="special">::</span><span class="identifier">address_v4</span><span class="special">::</span><span class="identifier">from_string</span></code> and <code class="computeroutput"><span class="identifier">ip</span><span class="special">::</span><span class="identifier">address_v6</span><span class="special">::</span><span class="identifier">to_v4</span></code>
               </p>
             </td>
 <td>
@@ -983,7 +983,7 @@
             </td>
 <td>
               <p>
-                <a class="link" href="reference/ip__address_v6/from_string.html" title="ip::address_v6::from_string"><code class="computeroutput"><span class="identifier">ip</span><span class="special">::</span><span class="identifier">address_v6</span><span class="special">::</span><span class="identifier">from_string</span></code></a> and <a class="link" href="reference/ip__address_v6/v4_mapped.html" title="ip::address_v6::v4_mapped"><code class="computeroutput"><span class="identifier">ip</span><span class="special">::</span><span class="identifier">address_v6</span><span class="special">::</span><span class="identifier">v4_mapped</span></code></a>
+                <code class="computeroutput"><span class="identifier">ip</span><span class="special">::</span><span class="identifier">address_v6</span><span class="special">::</span><span class="identifier">from_string</span></code> and <code class="computeroutput"><span class="identifier">ip</span><span class="special">::</span><span class="identifier">address_v6</span><span class="special">::</span><span class="identifier">v4_mapped</span></code>
               </p>
             </td>
 <td>
@@ -997,7 +997,7 @@
             </td>
 <td>
               <p>
-                <a class="link" href="reference/ip__address/to_string.html" title="ip::address::to_string"><code class="computeroutput"><span class="identifier">ip</span><span class="special">::</span><span class="identifier">address</span><span class="special">::</span><span class="identifier">to_string</span></code></a> that takes <code class="computeroutput"><span class="identifier">error_code</span><span class="special">&amp;</span></code>
+                <code class="computeroutput"><span class="identifier">ip</span><span class="special">::</span><span class="identifier">address</span><span class="special">::</span><span class="identifier">to_string</span></code> that takes <code class="computeroutput"><span class="identifier">error_code</span><span class="special">&amp;</span></code>
               </p>
             </td>
 <td>
@@ -1015,7 +1015,7 @@
             </td>
 <td>
               <p>
-                <a class="link" href="reference/ip__address_v4/to_string.html" title="ip::address_v4::to_string"><code class="computeroutput"><span class="identifier">ip</span><span class="special">::</span><span class="identifier">address_v4</span><span class="special">::</span><span class="identifier">to_string</span></code></a> that takes <code class="computeroutput"><span class="identifier">error_code</span><span class="special">&amp;</span></code>
+                <code class="computeroutput"><span class="identifier">ip</span><span class="special">::</span><span class="identifier">address_v4</span><span class="special">::</span><span class="identifier">to_string</span></code> that takes <code class="computeroutput"><span class="identifier">error_code</span><span class="special">&amp;</span></code>
               </p>
             </td>
 <td>
@@ -1033,7 +1033,7 @@
             </td>
 <td>
               <p>
-                <a class="link" href="reference/ip__address_v6/to_string.html" title="ip::address_v6::to_string"><code class="computeroutput"><span class="identifier">ip</span><span class="special">::</span><span class="identifier">address_v6</span><span class="special">::</span><span class="identifier">to_string</span></code></a> that takes <code class="computeroutput"><span class="identifier">error_code</span><span class="special">&amp;</span></code>
+                <code class="computeroutput"><span class="identifier">ip</span><span class="special">::</span><span class="identifier">address_v6</span><span class="special">::</span><span class="identifier">to_string</span></code> that takes <code class="computeroutput"><span class="identifier">error_code</span><span class="special">&amp;</span></code>
               </p>
             </td>
 <td>
@@ -1051,7 +1051,7 @@
             </td>
 <td>
               <p>
-                <a class="link" href="reference/ip__address_v6/is_v4_compatible.html" title="ip::address_v6::is_v4_compatible"><code class="computeroutput"><span class="identifier">ip</span><span class="special">::</span><span class="identifier">address_v6</span><span class="special">::</span><span class="identifier">is_v4_compatible</span></code></a> and <a class="link" href="reference/ip__address_v6/v4_compatible.html" title="ip::address_v6::v4_compatible"><code class="computeroutput"><span class="identifier">ip</span><span class="special">::</span><span class="identifier">address_v6</span><span class="special">::</span><span class="identifier">v4_compatible</span></code></a>
+                <code class="computeroutput"><span class="identifier">ip</span><span class="special">::</span><span class="identifier">address_v6</span><span class="special">::</span><span class="identifier">is_v4_compatible</span></code> and <code class="computeroutput"><span class="identifier">ip</span><span class="special">::</span><span class="identifier">address_v6</span><span class="special">::</span><span class="identifier">v4_compatible</span></code>
               </p>
             </td>
 <td>
@@ -1065,7 +1065,9 @@
             </td>
 <td>
               <p>
-                <a class="link" href="reference/ip__address_v4/broadcast.html" title="ip::address_v4::broadcast"><code class="computeroutput"><span class="identifier">ip</span><span class="special">::</span><span class="identifier">address_v4</span><span class="special">::</span><span class="identifier">broadcast</span></code></a>, <a class="link" href="reference/ip__address_v4/is_class_a.html" title="ip::address_v4::is_class_a"><code class="computeroutput"><span class="identifier">ip</span><span class="special">::</span><span class="identifier">address_v4</span><span class="special">::</span><span class="identifier">is_class_a</span></code></a>, <a class="link" href="reference/ip__address_v4/is_class_b.html" title="ip::address_v4::is_class_b"><code class="computeroutput"><span class="identifier">ip</span><span class="special">::</span><span class="identifier">address_v4</span><span class="special">::</span><span class="identifier">is_class_b</span></code></a>, <a class="link" href="reference/ip__address_v4/is_class_c.html" title="ip::address_v4::is_class_c"><code class="computeroutput"><span class="identifier">ip</span><span class="special">::</span><span class="identifier">address_v4</span><span class="special">::</span><span class="identifier">is_class_c</span></code></a>, and <a class="link" href="reference/ip__address_v4/netmask.html" title="ip::address_v4::netmask"><code class="computeroutput"><span class="identifier">ip</span><span class="special">::</span><span class="identifier">address_v4</span><span class="special">::</span><span class="identifier">netmask</span></code></a>
+                <code class="computeroutput"><span class="identifier">ip</span><span class="special">::</span><span class="identifier">address_v4</span><span class="special">::</span><span class="identifier">broadcast</span></code>, <code class="computeroutput"><span class="identifier">ip</span><span class="special">::</span><span class="identifier">address_v4</span><span class="special">::</span><span class="identifier">is_class_a</span></code>,
+                <code class="computeroutput"><span class="identifier">ip</span><span class="special">::</span><span class="identifier">address_v4</span><span class="special">::</span><span class="identifier">is_class_b</span></code>, <code class="computeroutput"><span class="identifier">ip</span><span class="special">::</span><span class="identifier">address_v4</span><span class="special">::</span><span class="identifier">is_class_c</span></code>,
+                and <code class="computeroutput"><span class="identifier">ip</span><span class="special">::</span><span class="identifier">address_v4</span><span class="special">::</span><span class="identifier">netmask</span></code>
               </p>
             </td>
 <td>
@@ -1132,7 +1134,7 @@
             </td>
 <td>
               <p>
-                <a class="link" href="reference/ip__basic_resolver/iterator.html" title="ip::basic_resolver::iterator"><code class="computeroutput"><span class="identifier">ip</span><span class="special">::</span><span class="identifier">basic_resolver</span><span class="special">::</span><span class="identifier">iterator</span></code></a>
+                <code class="computeroutput"><span class="identifier">ip</span><span class="special">::</span><span class="identifier">basic_resolver</span><span class="special">::</span><span class="identifier">iterator</span></code>
               </p>
             </td>
 <td>
@@ -1150,8 +1152,7 @@
             </td>
 <td>
               <p>
-                <a class="link" href="reference/ip__basic_resolver/resolve.html" title="ip::basic_resolver::resolve"><code class="computeroutput"><span class="identifier">ip</span><span class="special">::</span><span class="identifier">basic_resolver</span><span class="special">::</span><span class="identifier">resolve</span></code></a> overloads taking
-                a <a class="link" href="reference/ip__basic_resolver/query.html" title="ip::basic_resolver::query"><code class="computeroutput"><span class="identifier">ip</span><span class="special">::</span><span class="identifier">basic_resolver</span><span class="special">::</span><span class="identifier">query</span></code></a>
+                <code class="computeroutput"><span class="identifier">ip</span><span class="special">::</span><span class="identifier">basic_resolver</span><span class="special">::</span><span class="identifier">resolve</span></code> overloads taking a <code class="computeroutput"><span class="identifier">ip</span><span class="special">::</span><span class="identifier">basic_resolver</span><span class="special">::</span><span class="identifier">query</span></code>
               </p>
             </td>
 <td>
@@ -1165,8 +1166,7 @@
             </td>
 <td>
               <p>
-                <a class="link" href="reference/ip__basic_resolver/resolve.html" title="ip::basic_resolver::resolve"><code class="computeroutput"><span class="identifier">ip</span><span class="special">::</span><span class="identifier">basic_resolver</span><span class="special">::</span><span class="identifier">resolve</span></code></a> returns a single
-                iterator
+                <code class="computeroutput"><span class="identifier">ip</span><span class="special">::</span><span class="identifier">basic_resolver</span><span class="special">::</span><span class="identifier">resolve</span></code> returns a single iterator
               </p>
             </td>
 <td>
@@ -1181,8 +1181,8 @@
             </td>
 <td>
               <p>
-                <a class="link" href="reference/ip__basic_resolver/async_resolve.html" title="ip::basic_resolver::async_resolve"><code class="computeroutput"><span class="identifier">ip</span><span class="special">::</span><span class="identifier">basic_resolver</span><span class="special">::</span><span class="identifier">async_resolve</span></code></a> overloads
-                taking a <a class="link" href="reference/ip__basic_resolver/query.html" title="ip::basic_resolver::query"><code class="computeroutput"><span class="identifier">ip</span><span class="special">::</span><span class="identifier">basic_resolver</span><span class="special">::</span><span class="identifier">query</span></code></a>
+                <code class="computeroutput"><span class="identifier">ip</span><span class="special">::</span><span class="identifier">basic_resolver</span><span class="special">::</span><span class="identifier">async_resolve</span></code> overloads taking
+                a <code class="computeroutput"><span class="identifier">ip</span><span class="special">::</span><span class="identifier">basic_resolver</span><span class="special">::</span><span class="identifier">query</span></code>
               </p>
             </td>
 <td>
@@ -1197,8 +1197,8 @@
             </td>
 <td>
               <p>
-                <a class="link" href="reference/ip__basic_resolver/async_resolve.html" title="ip::basic_resolver::async_resolve"><code class="computeroutput"><span class="identifier">ip</span><span class="special">::</span><span class="identifier">basic_resolver</span><span class="special">::</span><span class="identifier">async_resolve</span></code></a> calls the
-                handler with a single iterator
+                <code class="computeroutput"><span class="identifier">ip</span><span class="special">::</span><span class="identifier">basic_resolver</span><span class="special">::</span><span class="identifier">async_resolve</span></code> calls the handler
+                with a single iterator
               </p>
             </td>
 <td>
@@ -1207,17 +1207,15 @@
 </tbody>
 </table></div>
 </div>
-<table xmlns:rev="http://www.cs.rpi.edu/~gregod/boost/tools/doc/revision" width="100%"><tr>
-<td align="left"></td>
-<td align="right"><div class="copyright-footer">Copyright © 2003-2022 Christopher M. Kohlhoff<p>
+<div class="copyright-footer">Copyright © 2003-2026 Christopher
+      M. Kohlhoff<p>
         Distributed under the Boost Software License, Version 1.0. (See accompanying
         file LICENSE_1_0.txt or copy at <a href="http://www.boost.org/LICENSE_1_0.txt" target="_top">http://www.boost.org/LICENSE_1_0.txt</a>)
       </p>
-</div></td>
-</tr></table>
+</div>
 <hr>
 <div class="spirit-nav">
-<a accesskey="p" href="reference/yield_context.html"><img src="../prev.png" alt="Prev"></a><a accesskey="u" href="../index.html"><img src="../up.png" alt="Up"></a><a accesskey="h" href="../index.html"><img src="../home.png" alt="Home"></a><a accesskey="n" href="std_executors.html"><img src="../next.png" alt="Next"></a>
+<a accesskey="p" href="reference/ssl__error__stream_errors__gt_/value.html"><img src="../prev.png" alt="Prev"></a><a accesskey="u" href="../index.html"><img src="../up.png" alt="Up"></a><a accesskey="h" href="../index.html"><img src="../home.png" alt="Home"></a><a accesskey="n" href="std_executors.html"><img src="../next.png" alt="Next"></a>
 </div>
 </body>
 </html>

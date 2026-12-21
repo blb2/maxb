@@ -2,7 +2,7 @@
 // detail/win_iocp_socket_service.hpp
 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 //
-// Copyright (c) 2003-2022 Christopher M. Kohlhoff (chris at kohlhoff dot com)
+// Copyright (c) 2003-2026 Christopher M. Kohlhoff (chris at kohlhoff dot com)
 //
 // Distributed under the Boost Software License, Version 1.0. (See accompanying
 // file LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)
@@ -27,7 +27,6 @@
 #include "asio/detail/buffer_sequence_adapter.hpp"
 #include "asio/detail/fenced_block.hpp"
 #include "asio/detail/handler_alloc_helpers.hpp"
-#include "asio/detail/handler_invoke_helpers.hpp"
 #include "asio/detail/memory.hpp"
 #include "asio/detail/mutex.hpp"
 #include "asio/detail/operation.hpp"
@@ -36,6 +35,7 @@
 #include "asio/detail/socket_holder.hpp"
 #include "asio/detail/socket_ops.hpp"
 #include "asio/detail/socket_types.hpp"
+#include "asio/detail/unwrap_ref.hpp"
 #include "asio/detail/win_iocp_io_context.hpp"
 #include "asio/detail/win_iocp_null_buffers_op.hpp"
 #include "asio/detail/win_iocp_socket_accept_op.hpp"
@@ -47,11 +47,12 @@
 #include "asio/detail/push_options.hpp"
 
 namespace asio {
+ASIO_INLINE_NAMESPACE_BEGIN
 namespace detail {
 
 template <typename Protocol>
 class win_iocp_socket_service :
-  public execution_context_service_base<win_iocp_socket_service<Protocol> >,
+  public execution_context_service_base<win_iocp_socket_service<Protocol>>,
   public win_iocp_socket_service_base
 {
 public:
@@ -131,7 +132,7 @@ public:
   // Constructor.
   win_iocp_socket_service(execution_context& context)
     : execution_context_service_base<
-        win_iocp_socket_service<Protocol> >(context),
+        win_iocp_socket_service<Protocol>>(context),
       win_iocp_socket_service_base(context)
   {
   }
@@ -144,7 +145,7 @@ public:
 
   // Move-construct a new socket implementation.
   void move_construct(implementation_type& impl,
-      implementation_type& other_impl) ASIO_NOEXCEPT
+      implementation_type& other_impl) noexcept
   {
     this->base_move_construct(impl, other_impl);
 
@@ -349,7 +350,7 @@ public:
       socket_base::message_flags flags, Handler& handler,
       const IoExecutor& io_ex)
   {
-    typename associated_cancellation_slot<Handler>::type slot
+    associated_cancellation_slot_t<Handler> slot
       = asio::get_associated_cancellation_slot(handler);
 
     // Allocate and construct an operation to wrap the handler.
@@ -391,7 +392,7 @@ public:
     ASIO_HANDLER_CREATION((context_, *p.p, "socket",
           &impl, impl.socket_, "async_send_to(null_buffers)"));
 
-    start_reactor_op(impl, select_reactor::write_op, o);
+    start_reactor_op<select_reactor::write_op>(impl, o);
     p.v = p.p = 0;
   }
 
@@ -443,7 +444,7 @@ public:
       socket_base::message_flags flags, Handler& handler,
       const IoExecutor& io_ex)
   {
-    typename associated_cancellation_slot<Handler>::type slot
+    associated_cancellation_slot_t<Handler> slot
       = asio::get_associated_cancellation_slot(handler);
 
     // Allocate and construct an operation to wrap the handler.
@@ -475,7 +476,7 @@ public:
       endpoint_type& sender_endpoint, socket_base::message_flags flags,
       Handler& handler, const IoExecutor& io_ex)
   {
-    typename associated_cancellation_slot<Handler>::type slot
+    associated_cancellation_slot_t<Handler> slot
       = asio::get_associated_cancellation_slot(handler);
 
     // Allocate and construct an operation to wrap the handler.
@@ -507,6 +508,99 @@ public:
     {
       static_cast<reactor_op_cancellation*>(iocp_op)->use_reactor(
           &get_reactor(), &impl.reactor_data_, op_type);
+    }
+  }
+
+  // Send multiple datagrams to the specified endpoints. Returns the number of
+  // datagrams sent. At most one datagram is sent per call.
+  template <typename BufferSequences, typename EndpointSequence>
+  size_t send_to_multiple(implementation_type& impl,
+      BufferSequences&& buffer_sequences, EndpointSequence&& endpoints,
+      socket_base::message_flags flags, asio::error_code& ec)
+  {
+    size_t n = detail::send_multiple<endpoint_type>(impl.socket_,
+        impl.state_, buffer_sequences, endpoints, flags, ec);
+    ASIO_ERROR_LOCATION(ec);
+    return n;
+  }
+
+  // Receive multiple datagrams with the endpoints of the senders. Returns the
+  // number of datagrams received. At most one datagram is received per call.
+  template <typename BufferSequences, typename EndpointSequence,
+      typename SizeSequence, typename FlagsSequence>
+  size_t receive_from_multiple(implementation_type& impl,
+      BufferSequences&& buffer_sequences, EndpointSequence&& endpoints,
+      SizeSequence&& sizes, FlagsSequence&& out_flags,
+      socket_base::message_flags flags, asio::error_code& ec)
+  {
+    size_t n = detail::receive_multiple(impl.socket_, impl.state_,
+        buffer_sequences, endpoints, sizes, out_flags, flags, ec);
+    ASIO_ERROR_LOCATION(ec);
+    return n;
+  }
+
+  // Start an asynchronous send of multiple datagrams to the specified
+  // endpoints. At most one datagram is sent per operation.
+  template <typename BufferSequences, typename EndpointSequence,
+      typename Handler, typename IoExecutor>
+  void async_send_to_multiple(implementation_type& impl,
+      BufferSequences&& buffer_sequences, EndpointSequence&& endpoints,
+      socket_base::message_flags flags, Handler& handler,
+      const IoExecutor& io_ex)
+  {
+    typedef single_datagram_handler<Handler,
+        empty_range, empty_range> handler_type;
+
+    empty_range none;
+    transmit_multiple_limit<remove_reference_t<EndpointSequence>,
+        empty_range, empty_range> limit(endpoints, none, none);
+    auto&& range = unwrap_ref(buffer_sequences);
+    auto iter = range.begin();
+    bool empty = !(iter != range.end()) || limit.at_end();
+    handler_type handler2(static_cast<Handler&&>(handler),
+        empty_range(), empty_range(), empty);
+
+    if (empty)
+      this->start_empty_multiple_op(impl, handler2, io_ex);
+    else
+    {
+      endpoint_type destination(unwrap_ref(*unwrap_ref(endpoints).begin()));
+      async_send_to(impl, *iter, destination, flags, handler2, io_ex);
+    }
+  }
+
+  // Start an asynchronous receive of multiple datagrams with the endpoints of
+  // the senders. At most one datagram is received per operation.
+  template <typename BufferSequences, typename EndpointSequence,
+      typename SizeSequence, typename FlagsSequence,
+      typename Handler, typename IoExecutor>
+  void async_receive_from_multiple(implementation_type& impl,
+      BufferSequences&& buffer_sequences, EndpointSequence&& endpoints,
+      SizeSequence&& sizes, FlagsSequence&& out_flags,
+      socket_base::message_flags flags, Handler& handler,
+      const IoExecutor& io_ex)
+  {
+    typedef single_datagram_handler<Handler, decay_t<SizeSequence>,
+        decay_t<FlagsSequence>> handler_type;
+
+    transmit_multiple_limit<remove_reference_t<EndpointSequence>,
+        remove_reference_t<SizeSequence>, remove_reference_t<FlagsSequence>>
+      limit(endpoints, sizes, out_flags);
+    auto&& range = unwrap_ref(buffer_sequences);
+    auto iter = range.begin();
+    bool empty = !(iter != range.end()) || limit.at_end();
+    handler_type handler2(static_cast<Handler&&>(handler),
+        static_cast<SizeSequence&&>(sizes),
+        static_cast<FlagsSequence&&>(out_flags), empty);
+
+    if (empty)
+      this->start_empty_multiple_op(impl, handler2, io_ex);
+    else
+    {
+      endpoint_type& sender_endpoint =
+        unwrap_ref(*unwrap_ref(endpoints).begin());
+      async_receive_from(impl, *iter, sender_endpoint,
+          flags, handler2, io_ex);
     }
   }
 
@@ -548,7 +642,7 @@ public:
   void async_accept(implementation_type& impl, Socket& peer,
       endpoint_type* peer_endpoint, Handler& handler, const IoExecutor& io_ex)
   {
-    typename associated_cancellation_slot<Handler>::type slot
+    associated_cancellation_slot_t<Handler> slot
       = asio::get_associated_cancellation_slot(handler);
 
     // Allocate and construct an operation to wrap the handler.
@@ -580,7 +674,6 @@ public:
     p.v = p.p = 0;
   }
 
-#if defined(ASIO_HAS_MOVE)
   // Start an asynchronous accept. The peer and peer_endpoint objects
   // must be valid until the accept's handler is invoked.
   template <typename PeerIoExecutor, typename Handler, typename IoExecutor>
@@ -588,7 +681,7 @@ public:
       const PeerIoExecutor& peer_io_ex, endpoint_type* peer_endpoint,
       Handler& handler, const IoExecutor& io_ex)
   {
-    typename associated_cancellation_slot<Handler>::type slot
+    associated_cancellation_slot_t<Handler> slot
       = asio::get_associated_cancellation_slot(handler);
 
     // Allocate and construct an operation to wrap the handler.
@@ -620,7 +713,6 @@ public:
         p.p->address_length(), o);
     p.v = p.p = 0;
   }
-#endif // defined(ASIO_HAS_MOVE)
 
   // Connect the socket to the specified endpoint.
   asio::error_code connect(implementation_type& impl,
@@ -638,7 +730,7 @@ public:
       const endpoint_type& peer_endpoint, Handler& handler,
       const IoExecutor& io_ex)
   {
-    typename associated_cancellation_slot<Handler>::type slot
+    associated_cancellation_slot_t<Handler> slot
       = asio::get_associated_cancellation_slot(handler);
 
     // Allocate and construct an operation to wrap the handler.
@@ -674,6 +766,7 @@ public:
 };
 
 } // namespace detail
+ASIO_INLINE_NAMESPACE_END
 } // namespace asio
 
 #include "asio/detail/pop_options.hpp"

@@ -1,0 +1,346 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Eager Operations</title>
+<link rel="stylesheet" href="../../../boostbook.css" type="text/css">
+<meta name="generator" content="DocBook XSL Stylesheets Vsnapshot">
+<link rel="home" href="../../../index.html" title="Asio">
+<link rel="up" href="../composition.html" title="Composition and Completion Tokens">
+<link rel="prev" href="deferred.html" title="Deferred Operations">
+<link rel="next" href="promises.html" title="Promises">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table cellpadding="2" width="100%"><tr><td valign="top"><img alt="asio C++ library" width="250" height="60" src="../../../asio.png"></td></tr></table>
+<hr>
+<div class="spirit-nav">
+<a accesskey="p" href="deferred.html"><img src="../../../prev.png" alt="Prev"></a><a accesskey="u" href="../composition.html"><img src="../../../up.png" alt="Up"></a><a accesskey="h" href="../../../index.html"><img src="../../../home.png" alt="Home"></a><a accesskey="n" href="promises.html"><img src="../../../next.png" alt="Next"></a>
+</div>
+<div class="section">
+<div class="titlepage"><div><div><h4 class="title">
+<a name="asio.overview.composition.eager"></a><a class="link" href="eager.html" title="Eager Operations">Eager Operations</a>
+</h4></div></div></div>
+<p>
+          The <a class="link" href="../../reference/eager.html" title="eager"><code class="computeroutput"><span class="identifier">eager</span></code></a>
+          completion token starts an asynchronous operation immediately, and returns
+          a handle whose result is awaited later. This allows other work to proceed
+          while the operation runs:
+        </p>
+<pre class="programlisting"><span class="keyword">auto</span> <span class="identifier">op</span> <span class="special">=</span> <span class="identifier">asio</span><span class="special">::</span><span class="identifier">async_read</span><span class="special">(</span>
+    <span class="identifier">stream</span><span class="special">,</span> <span class="identifier">asio</span><span class="special">::</span><span class="identifier">buffer</span><span class="special">(</span><span class="identifier">my_buffer</span><span class="special">),</span>
+    <span class="identifier">asio</span><span class="special">::</span><span class="identifier">eager</span><span class="special">);</span>
+
+<span class="special">...</span> <span class="keyword">do</span> <span class="identifier">other</span> <span class="identifier">work</span> <span class="keyword">while</span> <span class="identifier">the</span> <span class="identifier">read</span> <span class="identifier">is</span> <span class="identifier">going</span> <span class="identifier">on</span> <span class="special">...</span>
+
+<span class="identifier">std</span><span class="special">::</span><span class="identifier">move</span><span class="special">(</span><span class="identifier">op</span><span class="special">)(</span>
+    <span class="special">[](</span><span class="identifier">asio</span><span class="special">::</span><span class="identifier">error_code</span> <span class="identifier">ec</span><span class="special">,</span> <span class="identifier">std</span><span class="special">::</span><span class="identifier">size_t</span> <span class="identifier">bytes_read</span><span class="special">)</span>
+    <span class="special">{</span>
+      <span class="special">...</span>
+    <span class="special">});</span>
+</pre>
+<p>
+          The handle is move-only, and waiting consumes it, so the call operator
+          must be invoked on an rvalue. Any completion token may be used to await
+          the result:
+        </p>
+<pre class="programlisting"><span class="identifier">std</span><span class="special">::</span><span class="identifier">future</span><span class="special">&lt;</span><span class="identifier">std</span><span class="special">::</span><span class="identifier">size_t</span><span class="special">&gt;</span> <span class="identifier">f</span> <span class="special">=</span> <span class="identifier">std</span><span class="special">::</span><span class="identifier">move</span><span class="special">(</span><span class="identifier">op</span><span class="special">)(</span><span class="identifier">asio</span><span class="special">::</span><span class="identifier">use_future</span><span class="special">);</span>
+</pre>
+<p>
+          or, within a C++20 coroutine:
+        </p>
+<pre class="programlisting"><span class="keyword">auto</span> <span class="special">[</span><span class="identifier">ec</span><span class="special">,</span> <span class="identifier">n</span><span class="special">]</span> <span class="special">=</span> <span class="identifier">co_await</span> <span class="identifier">std</span><span class="special">::</span><span class="identifier">move</span><span class="special">(</span><span class="identifier">op</span><span class="special">)(</span>
+    <span class="identifier">asio</span><span class="special">::</span><span class="identifier">as_tuple</span><span class="special">(</span><span class="identifier">asio</span><span class="special">::</span><span class="identifier">use_awaitable</span><span class="special">));</span>
+</pre>
+<p>
+          Within a C++20 coroutine the token may be omitted entirely, as for any
+          other asynchronous operation:
+        </p>
+<pre class="programlisting"><span class="identifier">std</span><span class="special">::</span><span class="identifier">size_t</span> <span class="identifier">n</span> <span class="special">=</span> <span class="identifier">co_await</span> <span class="identifier">std</span><span class="special">::</span><span class="identifier">move</span><span class="special">(</span><span class="identifier">op</span><span class="special">);</span>
+</pre>
+<p>
+          An eager operation is useful when the operation must be in flight while
+          other work proceeds:
+        </p>
+<pre class="programlisting"><span class="keyword">auto</span> <span class="identifier">op</span> <span class="special">=</span> <span class="identifier">asio</span><span class="special">::</span><span class="identifier">async_read</span><span class="special">(</span><span class="identifier">stream</span><span class="special">,</span> <span class="identifier">asio</span><span class="special">::</span><span class="identifier">buffer</span><span class="special">(</span><span class="identifier">my_buffer</span><span class="special">),</span> <span class="identifier">asio</span><span class="special">::</span><span class="identifier">eager</span><span class="special">);</span>
+
+<span class="identifier">co_await</span> <span class="identifier">other</span><span class="special">.</span><span class="identifier">async_wait</span><span class="special">(</span><span class="identifier">asio</span><span class="special">::</span><span class="identifier">use_awaitable</span><span class="special">);</span>
+
+<span class="keyword">auto</span> <span class="special">[</span><span class="identifier">ec</span><span class="special">,</span> <span class="identifier">n</span><span class="special">]</span> <span class="special">=</span> <span class="identifier">co_await</span> <span class="identifier">std</span><span class="special">::</span><span class="identifier">move</span><span class="special">(</span><span class="identifier">op</span><span class="special">)(</span><span class="identifier">asio</span><span class="special">::</span><span class="identifier">as_tuple</span><span class="special">(</span><span class="identifier">asio</span><span class="special">::</span><span class="identifier">use_awaitable</span><span class="special">));</span>
+</pre>
+<p>
+          Written as a single expression, with nothing in between, <code class="computeroutput"><span class="identifier">eager</span></code> behaves as <a class="link" href="deferred.html" title="Deferred Operations"><code class="computeroutput"><span class="identifier">deferred</span></code></a> does, but allocates shared
+          state to do it. It is also useful where operations of different kinds must
+          share a type, as described below.
+        </p>
+<h6>
+<a name="asio.overview.composition.eager.h0"></a>
+          <span class="phrase"><a name="asio.overview.composition.eager.type_erasure"></a></span><a class="link" href="eager.html#asio.overview.composition.eager.type_erasure">Type
+          Erasure</a>
+        </h6>
+<p>
+          An eager operation's type records the executor and the completion signatures,
+          and nothing else. The initiation and its arguments are held in the shared
+          state rather than in the type. Operations of different kinds share a single
+          type:
+        </p>
+<pre class="programlisting"><span class="keyword">typedef</span> <span class="identifier">asio</span><span class="special">::</span><span class="identifier">eager_async_operation</span><span class="special">&lt;</span>
+    <span class="keyword">void</span><span class="special">(</span><span class="identifier">asio</span><span class="special">::</span><span class="identifier">error_code</span><span class="special">,</span> <span class="identifier">std</span><span class="special">::</span><span class="identifier">size_t</span><span class="special">)&gt;</span> <span class="identifier">read_operation</span><span class="special">;</span>
+
+<span class="identifier">std</span><span class="special">::</span><span class="identifier">vector</span><span class="special">&lt;</span><span class="identifier">read_operation</span><span class="special">&gt;</span> <span class="identifier">operations</span><span class="special">;</span>
+<span class="identifier">operations</span><span class="special">.</span><span class="identifier">push_back</span><span class="special">(</span><span class="identifier">a</span><span class="special">.</span><span class="identifier">async_read_some</span><span class="special">(</span><span class="identifier">asio</span><span class="special">::</span><span class="identifier">buffer</span><span class="special">(</span><span class="identifier">buf1</span><span class="special">),</span> <span class="identifier">asio</span><span class="special">::</span><span class="identifier">eager</span><span class="special">));</span>
+<span class="identifier">operations</span><span class="special">.</span><span class="identifier">push_back</span><span class="special">(</span>
+    <span class="identifier">asio</span><span class="special">::</span><span class="identifier">async_read</span><span class="special">(</span><span class="identifier">b</span><span class="special">,</span> <span class="identifier">asio</span><span class="special">::</span><span class="identifier">buffer</span><span class="special">(</span><span class="identifier">buf2</span><span class="special">,</span> <span class="number">4</span><span class="special">),</span> <span class="identifier">asio</span><span class="special">::</span><span class="identifier">eager</span><span class="special">));</span>
+</pre>
+<p>
+          A leaf read and a composed read are distinct operations, yet both are stored
+          here as the same type. This makes it possible to keep in-flight operations
+          in a container, to pass one across an interface that is not a template,
+          or to return one from a virtual function.
+        </p>
+<p>
+          A <a class="link" href="deferred.html" title="Deferred Operations"><code class="computeroutput"><span class="identifier">deferred</span></code></a>
+          operation cannot do this. Its type is <code class="computeroutput"><span class="identifier">deferred_async_operation</span><span class="special">&lt;</span><span class="identifier">Signature</span><span class="special">,</span> <span class="identifier">Initiation</span><span class="special">,</span> <span class="identifier">InitArgs</span><span class="special">...&gt;</span></code>, which encodes the initiation and
+          every initiation argument, so each operation is a distinct type.
+        </p>
+<p>
+          The executor is part of the type, so operations share a type when their
+          I/O objects share an executor type. Adapting an object to supply a default
+          completion token does not affect this. Such an executor differs from the
+          one it adapts only in the token it carries, and is not recorded in the
+          type. An object adapted with any token's <code class="computeroutput"><span class="identifier">as_default_on_t</span></code>
+          therefore yields the same type as an unadapted one:
+        </p>
+<pre class="programlisting"><span class="identifier">asio</span><span class="special">::</span><span class="identifier">eager_t</span><span class="special">&lt;&gt;::</span><span class="identifier">as_default_on_t</span><span class="special">&lt;</span><span class="identifier">tcp</span><span class="special">::</span><span class="identifier">socket</span><span class="special">&gt;</span> <span class="identifier">c</span><span class="special">(</span><span class="identifier">my_context</span><span class="special">);</span>
+
+<span class="identifier">operations</span><span class="special">.</span><span class="identifier">push_back</span><span class="special">(</span><span class="identifier">c</span><span class="special">.</span><span class="identifier">async_read_some</span><span class="special">(</span><span class="identifier">asio</span><span class="special">::</span><span class="identifier">buffer</span><span class="special">(</span><span class="identifier">buf3</span><span class="special">)));</span>
+</pre>
+<p>
+          An executor that alters behaviour rather than carrying a default token,
+          such as a <a class="link" href="../../reference/strand.html" title="strand"><code class="computeroutput"><span class="identifier">strand</span></code></a>,
+          is recorded in the type, as it determines where the operation completes,
+          as is a concrete executor type such as <code class="computeroutput"><span class="identifier">io_context</span><span class="special">::</span><span class="identifier">executor_type</span></code>.
+          Operations on such objects are named using <a class="link" href="../../reference/basic_eager_async_operation.html" title="basic_eager_async_operation"><code class="computeroutput"><span class="identifier">basic_eager_async_operation</span></code></a>.
+        </p>
+<p>
+          They may still be held alongside the others, as an eager operation converts
+          to one whose executor type its own converts to. The shared state does not
+          depend on the executor, so the conversion moves the operation rather than
+          copying or reallocating it:
+        </p>
+<pre class="programlisting"><span class="identifier">asio</span><span class="special">::</span><span class="identifier">basic_stream_socket</span><span class="special">&lt;</span><span class="identifier">tcp</span><span class="special">,</span> <span class="identifier">asio</span><span class="special">::</span><span class="identifier">io_context</span><span class="special">::</span><span class="identifier">executor_type</span><span class="special">&gt;</span>
+    <span class="identifier">d</span><span class="special">(</span><span class="identifier">my_context</span><span class="special">);</span>
+
+<span class="identifier">operations</span><span class="special">.</span><span class="identifier">push_back</span><span class="special">(</span><span class="identifier">d</span><span class="special">.</span><span class="identifier">async_read_some</span><span class="special">(</span><span class="identifier">asio</span><span class="special">::</span><span class="identifier">buffer</span><span class="special">(</span><span class="identifier">buf4</span><span class="special">),</span> <span class="identifier">asio</span><span class="special">::</span><span class="identifier">eager</span><span class="special">));</span>
+</pre>
+<p>
+          Here the operation's executor is <code class="computeroutput"><span class="identifier">io_context</span><span class="special">::</span><span class="identifier">executor_type</span></code>,
+          which converts to <code class="computeroutput"><span class="identifier">any_io_executor</span></code>,
+          so the operation converts to <code class="computeroutput"><span class="identifier">read_operation</span></code>.
+        </p>
+<h6>
+<a name="asio.overview.composition.eager.h1"></a>
+          <span class="phrase"><a name="asio.overview.composition.eager.piping"></a></span><a class="link" href="eager.html#asio.overview.composition.eager.piping">Piping</a>
+        </h6>
+<p>
+          Eager operations support piping. Since the handle is a value, a stage may
+          be applied at the point of awaiting rather than at the point of starting,
+          which bounds the remaining wait rather than the operation as a whole. A
+          deferred operation cannot express this, as it has not started yet:
+        </p>
+<pre class="programlisting"><span class="keyword">auto</span> <span class="identifier">op</span> <span class="special">=</span> <span class="identifier">asio</span><span class="special">::</span><span class="identifier">async_read</span><span class="special">(</span><span class="identifier">stream</span><span class="special">,</span> <span class="identifier">asio</span><span class="special">::</span><span class="identifier">buffer</span><span class="special">(</span><span class="identifier">my_buffer</span><span class="special">),</span> <span class="identifier">asio</span><span class="special">::</span><span class="identifier">eager</span><span class="special">);</span>
+
+<span class="identifier">co_await</span> <span class="identifier">other</span><span class="special">.</span><span class="identifier">async_wait</span><span class="special">(</span><span class="identifier">asio</span><span class="special">::</span><span class="identifier">use_awaitable</span><span class="special">);</span>
+
+<span class="comment">// Five seconds from here, not from where the read started.</span>
+<span class="keyword">auto</span> <span class="special">[</span><span class="identifier">ec</span><span class="special">,</span> <span class="identifier">n</span><span class="special">]</span> <span class="special">=</span> <span class="identifier">co_await</span> <span class="special">(</span><span class="identifier">std</span><span class="special">::</span><span class="identifier">move</span><span class="special">(</span><span class="identifier">op</span><span class="special">)</span>
+    <span class="special">|</span> <span class="identifier">asio</span><span class="special">::</span><span class="identifier">cancel_after</span><span class="special">(</span><span class="identifier">std</span><span class="special">::</span><span class="identifier">chrono</span><span class="special">::</span><span class="identifier">seconds</span><span class="special">(</span><span class="number">5</span><span class="special">),</span>
+        <span class="identifier">asio</span><span class="special">::</span><span class="identifier">as_tuple</span><span class="special">(</span><span class="identifier">asio</span><span class="special">::</span><span class="identifier">use_awaitable</span><span class="special">)));</span>
+</pre>
+<p>
+          The parentheses around the piped expression are required, as the operand
+          of <code class="computeroutput"><span class="identifier">co_await</span></code> is a <span class="emphasis"><em>cast-expression</em></span>
+          and <code class="computeroutput"><span class="identifier">co_await</span> <span class="identifier">x</span>
+          <span class="special">|</span> <span class="identifier">y</span></code>
+          would otherwise parse as <code class="computeroutput"><span class="special">(</span><span class="identifier">co_await</span> <span class="identifier">x</span><span class="special">)</span> <span class="special">|</span> <span class="identifier">y</span></code>.
+          The <code class="computeroutput"><span class="identifier">std</span><span class="special">::</span><span class="identifier">move</span></code> is also required, as the pipe operator
+          takes its left operand by value and an eager operation is move-only.
+        </p>
+<h6>
+<a name="asio.overview.composition.eager.h2"></a>
+          <span class="phrase"><a name="asio.overview.composition.eager.detaching_and_cancellation"></a></span><a class="link" href="eager.html#asio.overview.composition.eager.detaching_and_cancellation">Detaching
+          and Cancellation</a>
+        </h6>
+<p>
+          An eager operation whose result is no longer required may simply be discarded.
+          Discarding the handle detaches from the operation. The operation is not
+          cancelled, but continues to run, and its result is discarded when it completes.
+        </p>
+<div class="note"><table border="0" summary="Note">
+<tr>
+<td rowspan="2" align="center" valign="top" width="25"><img alt="[Note]" src="../../../note.png"></td>
+<th align="left">Note</th>
+</tr>
+<tr><td align="left" valign="top"><p>
+            Because a detached operation continues to run, any buffers or other objects
+            that it refers to must remain valid until it completes.
+          </p></td></tr>
+</table></div>
+<p>
+          Awaiting the operation passes ownership to the completion token. When the
+          token is a lazy one, such as <a class="link" href="deferred.html" title="Deferred Operations"><code class="computeroutput"><span class="identifier">deferred</span></code></a>, the resulting operation
+          owns the eager operation in turn, and discarding it detaches in the same
+          way.
+        </p>
+<p>
+          To stop an operation rather than detach from it, request cancellation explicitly:
+        </p>
+<pre class="programlisting"><span class="identifier">op</span><span class="special">.</span><span class="identifier">cancel</span><span class="special">();</span>
+</pre>
+<p>
+          or, as for any other asynchronous operation, bind a cancellation slot to
+          the completion handler used to await the result:
+        </p>
+<pre class="programlisting"><span class="identifier">asio</span><span class="special">::</span><span class="identifier">cancellation_signal</span> <span class="identifier">sig</span><span class="special">;</span>
+
+<span class="identifier">std</span><span class="special">::</span><span class="identifier">move</span><span class="special">(</span><span class="identifier">op</span><span class="special">)(</span>
+    <span class="identifier">asio</span><span class="special">::</span><span class="identifier">bind_cancellation_slot</span><span class="special">(</span><span class="identifier">sig</span><span class="special">.</span><span class="identifier">slot</span><span class="special">(),</span>
+      <span class="special">[](</span><span class="identifier">asio</span><span class="special">::</span><span class="identifier">error_code</span> <span class="identifier">ec</span><span class="special">,</span> <span class="identifier">std</span><span class="special">::</span><span class="identifier">size_t</span> <span class="identifier">bytes_read</span><span class="special">)</span>
+      <span class="special">{</span>
+        <span class="special">...</span>
+      <span class="special">}));</span>
+
+<span class="special">...</span>
+
+<span class="identifier">sig</span><span class="special">.</span><span class="identifier">emit</span><span class="special">(</span><span class="identifier">asio</span><span class="special">::</span><span class="identifier">cancellation_type</span><span class="special">::</span><span class="identifier">all</span><span class="special">);</span>
+</pre>
+<p>
+          The cancellation slot remains effective once the operation has been converted
+          to a lazy one, and so is the means of cancelling a chain that no longer
+          has a handle of its own.
+        </p>
+<p>
+          To determine whether the result is already available, and can therefore
+          be taken without waiting, use:
+        </p>
+<pre class="programlisting"><span class="keyword">if</span> <span class="special">(</span><span class="identifier">op</span><span class="special">.</span><span class="identifier">ready</span><span class="special">())</span>
+  <span class="special">...</span>
+</pre>
+<h6>
+<a name="asio.overview.composition.eager.h3"></a>
+          <span class="phrase"><a name="asio.overview.composition.eager.thread_safety"></a></span><a class="link" href="eager.html#asio.overview.composition.eager.thread_safety">Thread
+          Safety</a>
+        </h6>
+<p>
+          An eager operation adds no thread safety to the operation that it wraps.
+          A cancellation request is emitted on the thread that calls <code class="computeroutput"><span class="identifier">cancel</span></code>, or that emits the cancellation
+          signal, and is delivered to the underlying operation there.
+        </p>
+<p>
+          It is the caller's responsibility to ensure that cancellation is requested
+          from a context that is safe with respect to the operation's execution,
+          exactly as it would be when cancelling that operation directly. If the
+          operation was launched on a strand, for example, the cancellation must
+          be emitted from that strand:
+        </p>
+<pre class="programlisting"><span class="identifier">asio</span><span class="special">::</span><span class="identifier">dispatch</span><span class="special">(</span><span class="identifier">my_strand</span><span class="special">,</span>
+    <span class="special">[&amp;]</span>
+    <span class="special">{</span>
+      <span class="identifier">op</span><span class="special">.</span><span class="identifier">cancel</span><span class="special">();</span>
+    <span class="special">});</span>
+</pre>
+<p>
+          The operation's I/O object must also still exist when cancellation is requested.
+        </p>
+<h6>
+<a name="asio.overview.composition.eager.h4"></a>
+          <span class="phrase"><a name="asio.overview.composition.eager.idempotency"></a></span><a class="link" href="eager.html#asio.overview.composition.eager.idempotency">Idempotency</a>
+        </h6>
+<p>
+          The token is idempotent. Applying it to an operation that has already been
+          eagerly initiated yields that same operation, without starting a second
+          one or allocating further shared state:
+        </p>
+<pre class="programlisting"><span class="keyword">auto</span> <span class="identifier">op</span> <span class="special">=</span> <span class="identifier">timer</span><span class="special">.</span><span class="identifier">async_wait</span><span class="special">(</span><span class="identifier">asio</span><span class="special">::</span><span class="identifier">eager</span><span class="special">)(</span><span class="identifier">asio</span><span class="special">::</span><span class="identifier">eager</span><span class="special">);</span>
+</pre>
+<p>
+          Consequently, an allocator specified on a subsequent application is unused,
+          as the shared state has already been allocated.
+        </p>
+<h6>
+<a name="asio.overview.composition.eager.h5"></a>
+          <span class="phrase"><a name="asio.overview.composition.eager.awaiting_several_operations"></a></span><a class="link" href="eager.html#asio.overview.composition.eager.awaiting_several_operations">Awaiting
+          Several Operations</a>
+        </h6>
+<p>
+          Because an eager operation is itself an asynchronous operation, several
+          of them may be combined using <a class="link" href="parallel_group.html" title="Co-ordinating Parallel Operations">parallel
+          groups</a>. As the operations have already been started, the group waits
+          for results that are already in flight. For example, to apply a timeout
+          to a read:
+        </p>
+<pre class="programlisting"><span class="keyword">auto</span> <span class="special">[</span><span class="identifier">order</span><span class="special">,</span> <span class="identifier">timer_ec</span><span class="special">,</span> <span class="identifier">read_ec</span><span class="special">,</span> <span class="identifier">n</span><span class="special">]</span> <span class="special">=</span>
+  <span class="identifier">co_await</span> <span class="identifier">asio</span><span class="special">::</span><span class="identifier">experimental</span><span class="special">::</span><span class="identifier">make_parallel_group</span><span class="special">(</span>
+      <span class="identifier">timer</span><span class="special">.</span><span class="identifier">async_wait</span><span class="special">(</span><span class="identifier">asio</span><span class="special">::</span><span class="identifier">eager</span><span class="special">),</span>
+      <span class="identifier">asio</span><span class="special">::</span><span class="identifier">async_read</span><span class="special">(</span><span class="identifier">stream</span><span class="special">,</span> <span class="identifier">asio</span><span class="special">::</span><span class="identifier">buffer</span><span class="special">(</span><span class="identifier">my_buffer</span><span class="special">),</span> <span class="identifier">asio</span><span class="special">::</span><span class="identifier">eager</span><span class="special">)</span>
+    <span class="special">).</span><span class="identifier">async_wait</span><span class="special">(</span>
+      <span class="identifier">asio</span><span class="special">::</span><span class="identifier">experimental</span><span class="special">::</span><span class="identifier">wait_for_one</span><span class="special">(),</span>
+      <span class="identifier">asio</span><span class="special">::</span><span class="identifier">use_awaitable</span><span class="special">);</span>
+
+<span class="keyword">if</span> <span class="special">(</span><span class="identifier">order</span><span class="special">[</span><span class="number">0</span><span class="special">]</span> <span class="special">==</span> <span class="number">0</span><span class="special">)</span>
+<span class="special">{</span>
+  <span class="comment">// timed out</span>
+<span class="special">}</span>
+<span class="keyword">else</span>
+<span class="special">{</span>
+  <span class="comment">// completed in time</span>
+<span class="special">}</span>
+</pre>
+<h6>
+<a name="asio.overview.composition.eager.h6"></a>
+          <span class="phrase"><a name="asio.overview.composition.eager.eager_as_the_default_completion_token"></a></span><a class="link" href="eager.html#asio.overview.composition.eager.eager_as_the_default_completion_token">Eager
+          as the Default Completion Token</a>
+        </h6>
+<p>
+          An I/O object may be adapted so that <code class="computeroutput"><span class="identifier">eager</span></code>
+          is its default completion token, allowing the token to be omitted at each
+          call site:
+        </p>
+<pre class="programlisting"><span class="keyword">using</span> <span class="identifier">eager_tcp_socket</span> <span class="special">=</span> <span class="identifier">asio</span><span class="special">::</span><span class="identifier">eager_t</span><span class="special">&lt;&gt;::</span><span class="identifier">as_default_on_t</span><span class="special">&lt;</span><span class="identifier">tcp</span><span class="special">::</span><span class="identifier">socket</span><span class="special">&gt;;</span>
+<span class="comment">// ...</span>
+<span class="keyword">void</span> <span class="identifier">do_read</span><span class="special">(</span><span class="identifier">eager_tcp_socket</span> <span class="identifier">my_socket</span><span class="special">)</span>
+<span class="special">{</span>
+  <span class="keyword">auto</span> <span class="identifier">op</span> <span class="special">=</span> <span class="identifier">my_socket</span><span class="special">.</span><span class="identifier">async_read_some</span><span class="special">(</span><span class="identifier">asio</span><span class="special">::</span><span class="identifier">buffer</span><span class="special">(</span><span class="identifier">my_buffer</span><span class="special">));</span>
+  <span class="comment">// ...</span>
+  <span class="identifier">std</span><span class="special">::</span><span class="identifier">move</span><span class="special">(</span><span class="identifier">op</span><span class="special">)(</span>
+      <span class="special">[](</span><span class="identifier">asio</span><span class="special">::</span><span class="identifier">error_code</span> <span class="identifier">ec</span><span class="special">,</span> <span class="identifier">std</span><span class="special">::</span><span class="identifier">size_t</span> <span class="identifier">bytes_read</span><span class="special">)</span>
+      <span class="special">{</span>
+        <span class="special">...</span>
+      <span class="special">});</span>
+<span class="special">}</span>
+</pre>
+<h6>
+<a name="asio.overview.composition.eager.h7"></a>
+          <span class="phrase"><a name="asio.overview.composition.eager.see_also"></a></span><a class="link" href="eager.html#asio.overview.composition.eager.see_also">See
+          Also</a>
+        </h6>
+<p>
+          <a class="link" href="../../reference/eager.html" title="eager">eager</a>, <a class="link" href="../../reference/eager_t.html" title="eager_t">eager_t</a>,
+          <a class="link" href="../../reference/basic_eager_async_operation.html" title="basic_eager_async_operation">basic_eager_async_operation</a>,
+          <a class="link" href="deferred.html" title="Deferred Operations">Deferred Operations</a>,
+          <a class="link" href="type_erasure.html" title="Type Erasure, Separate Compilation and Virtual Functions">Type Erasure</a>,
+          <a class="link" href="../../examples/cpp11_examples.html#asio.examples.cpp11_examples.eager">Eager examples (C++11)</a>,
+          <a class="link" href="../../examples/cpp20_examples.html#asio.examples.cpp20_examples.eager">Eager examples (C++20)</a>.
+        </p>
+</div>
+<div class="copyright-footer">Copyright © 2003-2026 Christopher
+      M. Kohlhoff<p>
+        Distributed under the Boost Software License, Version 1.0. (See accompanying
+        file LICENSE_1_0.txt or copy at <a href="http://www.boost.org/LICENSE_1_0.txt" target="_top">http://www.boost.org/LICENSE_1_0.txt</a>)
+      </p>
+</div>
+<hr>
+<div class="spirit-nav">
+<a accesskey="p" href="deferred.html"><img src="../../../prev.png" alt="Prev"></a><a accesskey="u" href="../composition.html"><img src="../../../up.png" alt="Up"></a><a accesskey="h" href="../../../index.html"><img src="../../../home.png" alt="Home"></a><a accesskey="n" href="promises.html"><img src="../../../next.png" alt="Next"></a>
+</div>
+</body>
+</html>

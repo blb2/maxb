@@ -10,6 +10,7 @@ LDADD = libasio.a
 endif
 
 noinst_PROGRAMS = \
+	invocation/completion_executor \
 	operations/c_callback_wrapper \
 	operations/callback_wrapper \
 	operations/composed_1 \
@@ -24,6 +25,8 @@ noinst_PROGRAMS = \
 
 if HAVE_COROUTINES
 noinst_PROGRAMS += \
+	channels/mutual_exclusion_1 \
+	channels/mutual_exclusion_2 \
 	channels/throttling_proxy \
 	coroutines/chat_server \
 	coroutines/echo_server \
@@ -33,11 +36,21 @@ noinst_PROGRAMS += \
 	coroutines/echo_server_with_as_single_default \
 	coroutines/echo_server_with_as_tuple_default \
 	coroutines/refactored_echo_server \
-	coroutines/timeout
+	coroutines/timeout_watchdog \
+	coroutines/timeout_cancel_after \
+	eager/pipeline \
+	services/sort_server \
+	tutorial/daytime8/server \
+	tutorial/daytime9/client \
+	tutorial/daytime10/client \
+	tutorial/timer7/timer \
+	tutorial/timer8/timer \
+	type_erasure/type_erasure
 endif
 
 AM_CXXFLAGS = -I$(srcdir)/../../../include
 
+invocation_completion_executor_SOURCES = invocation/completion_executor.cpp
 operations_c_callback_wrapper_SOURCES = operations/c_callback_wrapper.cpp
 operations_callback_wrapper_SOURCES = operations/callback_wrapper.cpp
 operations_composed_1_SOURCES = operations/composed_1.cpp
@@ -50,6 +63,8 @@ operations_composed_7_SOURCES = operations/composed_7.cpp
 operations_composed_8_SOURCES = operations/composed_8.cpp
 
 if HAVE_COROUTINES
+channels_mutual_exclusion_1_SOURCES = channels/mutual_exclusion_1.cpp
+channels_mutual_exclusion_2_SOURCES = channels/mutual_exclusion_2.cpp
 channels_throttling_proxy_SOURCES = channels/throttling_proxy.cpp
 coroutines_chat_server_SOURCES = coroutines/chat_server.cpp
 coroutines_echo_server_SOURCES = coroutines/echo_server.cpp
@@ -59,8 +74,24 @@ coroutines_echo_server_with_deferred_default_SOURCES = coroutines/echo_server_wi
 coroutines_echo_server_with_as_single_default_SOURCES = coroutines/echo_server_with_as_single_default.cpp
 coroutines_echo_server_with_as_tuple_default_SOURCES = coroutines/echo_server_with_as_tuple_default.cpp
 coroutines_refactored_echo_server_SOURCES = coroutines/refactored_echo_server.cpp
-coroutines_timeout_SOURCES = coroutines/timeout.cpp
+coroutines_timeout_watchdog_SOURCES = coroutines/timeout_watchdog.cpp
+coroutines_timeout_cancel_after_SOURCES = coroutines/timeout_cancel_after.cpp
+eager_pipeline_SOURCES = eager/pipeline.cpp
+services_sort_server_SOURCES = services/sort_server.cpp
+tutorial_daytime8_server_SOURCES = tutorial/daytime8/server.cpp
+tutorial_daytime9_client_SOURCES = tutorial/daytime9/client.cpp
+tutorial_daytime10_client_SOURCES = tutorial/daytime10/client.cpp
+tutorial_timer7_timer_SOURCES = tutorial/timer7/timer.cpp
+tutorial_timer8_timer_SOURCES = tutorial/timer8/timer.cpp
+type_erasure_type_erasure_SOURCES = type_erasure/main.cpp type_erasure/stdin_line_reader.cpp type_erasure/sleep.cpp
 endif
+
+EXTRA_DIST = \
+	services/async_sort.hpp \
+	services/worker_thread_service.hpp \
+	type_erasure/line_reader.hpp \
+	type_erasure/stdin_line_reader.hpp \
+	type_erasure/sleep.hpp
 
 MAINTAINERCLEANFILES = \
 	$(srcdir)/Makefile.in

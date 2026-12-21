@@ -3,17 +3,18 @@
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <title>Handler Tracking</title>
 <link rel="stylesheet" href="../../../boostbook.css" type="text/css">
-<meta name="generator" content="DocBook XSL Stylesheets V1.75.2">
+<meta name="generator" content="DocBook XSL Stylesheets Vsnapshot">
 <link rel="home" href="../../../index.html" title="Asio">
 <link rel="up" href="../core.html" title="Core Concepts and Functionality">
 <link rel="prev" href="cancellation.html" title="Per-Operation Cancellation">
-<link rel="next" href="concurrency_hint.html" title="Concurrency Hints">
+<link rel="next" href="configuration.html" title="Runtime Configuration and Concurrency Hints">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
 <table cellpadding="2" width="100%"><tr><td valign="top"><img alt="asio C++ library" width="250" height="60" src="../../../asio.png"></td></tr></table>
 <hr>
 <div class="spirit-nav">
-<a accesskey="p" href="cancellation.html"><img src="../../../prev.png" alt="Prev"></a><a accesskey="u" href="../core.html"><img src="../../../up.png" alt="Up"></a><a accesskey="h" href="../../../index.html"><img src="../../../home.png" alt="Home"></a><a accesskey="n" href="concurrency_hint.html"><img src="../../../next.png" alt="Next"></a>
+<a accesskey="p" href="cancellation.html"><img src="../../../prev.png" alt="Prev"></a><a accesskey="u" href="../core.html"><img src="../../../up.png" alt="Up"></a><a accesskey="h" href="../../../index.html"><img src="../../../home.png" alt="Home"></a><a accesskey="n" href="configuration.html"><img src="../../../next.png" alt="Next"></a>
 </div>
 <div class="section">
 <div class="titlepage"><div><div><h4 class="title">
@@ -22,8 +23,13 @@
 <p>
           To aid in debugging asynchronous programs, Asio provides support for handler
           tracking. When enabled by defining <code class="computeroutput"><span class="identifier">ASIO_ENABLE_HANDLER_TRACKING</span></code>,
-          Asio writes debugging output to the standard error stream. The output records
-          asynchronous operations and the relationships between their handlers.
+          Asio writes debugging output that records asynchronous operations and the
+          relationships between their handlers. By default this output is a text
+          format written to the standard error stream, as described below. Alternatively,
+          defining <code class="computeroutput"><span class="identifier">ASIO_ENABLE_HANDLER_TRACKING</span><span class="special">=</span><span class="identifier">perfetto</span></code>
+          selects a backend that writes the Perfetto trace file format instead. See
+          <a class="link" href="handler_tracking.html#asio.overview.core.handler_tracking.perfetto_trace_format">Perfetto
+          Trace Format</a> below.
         </p>
 <p>
           This feature is useful when debugging and you need to know how your asynchronous
@@ -76,7 +82,7 @@
         </p>
 <div class="variablelist">
 <p class="title"><b></b></p>
-<dl>
+<dl class="variablelist">
 <dt><span class="term">&gt;n</span></dt>
 <dd><p>
                 The program entered the handler number <code class="computeroutput">n</code>. The <code class="computeroutput">&lt;description&gt;</code>
@@ -140,7 +146,7 @@
         </p>
 <h6>
 <a name="asio.overview.core.handler_tracking.h0"></a>
-          <span><a name="asio.overview.core.handler_tracking.adding_location_information"></a></span><a class="link" href="handler_tracking.html#asio.overview.core.handler_tracking.adding_location_information">Adding
+          <span class="phrase"><a name="asio.overview.core.handler_tracking.adding_location_information"></a></span><a class="link" href="handler_tracking.html#asio.overview.core.handler_tracking.adding_location_information">Adding
           Location Information</a>
         </h6>
 <p>
@@ -192,7 +198,7 @@
         </p>
 <h6>
 <a name="asio.overview.core.handler_tracking.h1"></a>
-          <span><a name="asio.overview.core.handler_tracking.visual_representations"></a></span><a class="link" href="handler_tracking.html#asio.overview.core.handler_tracking.visual_representations">Visual
+          <span class="phrase"><a name="asio.overview.core.handler_tracking.visual_representations"></a></span><a class="link" href="handler_tracking.html#asio.overview.core.handler_tracking.visual_representations">Visual
           Representations</a>
         </h6>
 <p>
@@ -202,7 +208,253 @@
         </p>
 <h6>
 <a name="asio.overview.core.handler_tracking.h2"></a>
-          <span><a name="asio.overview.core.handler_tracking.custom_tracking"></a></span><a class="link" href="handler_tracking.html#asio.overview.core.handler_tracking.custom_tracking">Custom Tracking</a>
+          <span class="phrase"><a name="asio.overview.core.handler_tracking.perfetto_trace_format"></a></span><a class="link" href="handler_tracking.html#asio.overview.core.handler_tracking.perfetto_trace_format">Perfetto
+          Trace Format</a>
+        </h6>
+<p>
+          Defining <code class="computeroutput"><span class="identifier">ASIO_ENABLE_HANDLER_TRACKING</span><span class="special">=</span><span class="identifier">perfetto</span></code>
+          selects a backend that writes the Perfetto trace file format, viewable
+          at <a href="https://ui.perfetto.dev" target="_top">ui.perfetto.dev</a>. This backend
+          has no dependency on the Perfetto SDK, protobuf, or any other library or
+          tool.
+        </p>
+<p>
+          Each completion handler invocation appears as a slice on the thread that
+          runs it, titled after the operation that created it (for example, <code class="literal">socket@0x....async_send
+          completion</code>). These slices correspond to the handler nodes produced
+          by the <code class="literal">handlerviz.pl</code> tool. Everything the handler does
+          while running, such as starting further operations, nests within its slice.
+          The point at which an operation is created is recorded as an instant, and
+          a flow arrow links that creation point to the resulting invocation slice.
+          Any system calls performed for the operation (such as non-blocking reads
+          and writes) appear as further instants on the same flow, between the creation
+          and the invocation.
+        </p>
+<p>
+          Each call to an execution context's <code class="computeroutput"><span class="identifier">run</span></code>,
+          <code class="computeroutput"><span class="identifier">run_one</span></code>, <code class="computeroutput"><span class="identifier">poll</span></code> or <code class="computeroutput"><span class="identifier">poll_one</span></code>
+          function appears as an enclosing slice on the calling thread, so that the
+          handler invocations it dispatches nest within it. Reactor readiness and
+          registration events are also recorded as instants on the thread that observes
+          them. Each <code class="computeroutput"><span class="identifier">ASIO_HANDLER_LOCATION</span></code>
+          is recorded as its own slice, named after the function and annotated with
+          its source file and line. Because these nest within the running handler,
+          the call sites leading to an operation form a call tree on the thread's
+          timeline. Completion handler arguments (such as the error code and bytes
+          transferred) are attached to the invocation slice as debug annotations.
+        </p>
+<p>
+          The backend selection has the following precedence: a user-supplied <code class="computeroutput"><span class="identifier">ASIO_CUSTOM_HANDLER_TRACKING</span></code> header (see
+          <a class="link" href="handler_tracking.html#asio.overview.core.handler_tracking.custom_tracking">Custom
+          Tracking</a>) always takes priority. Otherwise <code class="computeroutput"><span class="identifier">ASIO_ENABLE_HANDLER_TRACKING</span><span class="special">=</span><span class="identifier">perfetto</span></code>
+          selects the Perfetto backend, and any other enabled value selects the default
+          stderr text backend.
+        </p>
+<h6>
+<a name="asio.overview.core.handler_tracking.h3"></a>
+          <span class="phrase"><a name="asio.overview.core.handler_tracking.perfetto_configuration"></a></span><a class="link" href="handler_tracking.html#asio.overview.core.handler_tracking.perfetto_configuration">Perfetto
+          Configuration</a>
+        </h6>
+<p>
+          The Perfetto backend may be configured either through environment variables
+          or from code. The environment variables are:
+        </p>
+<div class="informaltable"><table class="table">
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead><tr>
+<th>
+                  <p>
+                    Variable
+                  </p>
+                </th>
+<th>
+                  <p>
+                    Description
+                  </p>
+                </th>
+</tr></thead>
+<tbody>
+<tr>
+<td>
+                  <p>
+                    <code class="computeroutput"><span class="identifier">ASIO_PERFETTO_OUTPUT_PATH</span></code>
+                  </p>
+                </td>
+<td>
+                  <p>
+                    The path of the trace file to write. Defaults to <code class="literal">asio_handler_tracking.&lt;pid&gt;.pftrace</code>
+                    in the current directory.
+                  </p>
+                </td>
+</tr>
+<tr>
+<td>
+                  <p>
+                    <code class="computeroutput"><span class="identifier">ASIO_PERFETTO_RECLAIM_IDLE_MS</span></code>
+                  </p>
+                </td>
+<td>
+                  <p>
+                    How long, in milliseconds, a thread's encode buffer may sit idle
+                    before the writer reclaims it: its partial contents are flushed
+                    and the buffer returns to a shared pool for other threads to
+                    lease. Defaults to 100. This bounds memory to roughly the peak
+                    count of concurrently-active threads rather than the total ever
+                    created, which matters for programs with many transient threads.
+                    Set to 0 to disable reclamation (each active thread keeps its
+                    buffer). Reclamation is race-free with respect to a resuming
+                    producer.
+                  </p>
+                </td>
+</tr>
+<tr>
+<td>
+                  <p>
+                    <code class="computeroutput"><span class="identifier">ASIO_PERFETTO_FLUSH_INTERVAL_MS</span></code>
+                  </p>
+                </td>
+<td>
+                  <p>
+                    How long, in milliseconds, records may sit in a thread's encode
+                    buffer before it is handed to the writer, even when the buffer
+                    is not yet full. Defaults to 250. This bounds the trace tail
+                    lost on an abnormal termination (a crash or a hard exit that
+                    skips the atexit flush) to roughly one interval of each active
+                    thread's most recent records. Set to 0 to disable periodic flushing,
+                    in which case a buffer reaches the file only when it fills or
+                    at normal exit.
+                  </p>
+                </td>
+</tr>
+<tr>
+<td>
+                  <p>
+                    <code class="computeroutput"><span class="identifier">ASIO_PERFETTO_WRITER_IDLE_MS</span></code>
+                  </p>
+                </td>
+<td>
+                  <p>
+                    The longest the background writer thread sleeps between polls
+                    once tracing has gone quiet, in milliseconds. Defaults to 1.
+                    Larger values lower the idle cost of the writer thread at the
+                    expense of latency in flushing the last buffered events after
+                    a burst of activity. A value of 0 makes the writer busy-poll,
+                    spinning on one core for the lowest drain latency. This is best
+                    paired with <code class="computeroutput"><span class="identifier">ASIO_PERFETTO_WRITER_CPU</span></code>
+                    to pin it to a dedicated core.
+                  </p>
+                </td>
+</tr>
+<tr>
+<td>
+                  <p>
+                    <code class="computeroutput"><span class="identifier">ASIO_PERFETTO_WRITER_CPU</span></code>
+                  </p>
+                </td>
+<td>
+                  <p>
+                    If set to a core number, the background writer thread is pinned
+                    to that core. Unset by default (the thread is left unpinned).
+                    Pinning is best effort and has no effect on platforms that do
+                    not support it.
+                  </p>
+                </td>
+</tr>
+<tr>
+<td>
+                  <p>
+                    <code class="computeroutput"><span class="identifier">ASIO_PERFETTO_MAX_FILE_SIZE</span></code>
+                  </p>
+                </td>
+<td>
+                  <p>
+                    If set to a non-zero number of bytes, output is rotated across
+                    multiple files: the writer starts a new segment once the current
+                    one reaches this size (checked at record boundaries, so packets
+                    are never split). Unset by default, in which case a single file
+                    is written. The first segment keeps the output path. Later segments
+                    are named <code class="literal">&lt;path&gt;.1</code>, <code class="literal">&lt;path&gt;.2</code>,
+                    and so on. Each segment is independently openable, though an
+                    operation that straddles a rotation boundary is split between
+                    the adjacent segments.
+                  </p>
+                </td>
+</tr>
+<tr>
+<td>
+                  <p>
+                    <code class="computeroutput"><span class="identifier">ASIO_PERFETTO_MAX_FILES</span></code>
+                  </p>
+                </td>
+<td>
+                  <p>
+                    When rotation is enabled, the maximum number of segments to retain.
+                    The writer unlinks the oldest as it rolls over. Defaults to 0,
+                    which keeps every segment.
+                  </p>
+                </td>
+</tr>
+</tbody>
+</table></div>
+<h6>
+<a name="asio.overview.core.handler_tracking.h4"></a>
+          <span class="phrase"><a name="asio.overview.core.handler_tracking.configuring_from_code"></a></span><a class="link" href="handler_tracking.html#asio.overview.core.handler_tracking.configuring_from_code">Configuring
+          From Code</a>
+        </h6>
+<p>
+          The same settings may be supplied programmatically, for applications that
+          prefer not to depend on the environment. Populate a <code class="computeroutput"><span class="identifier">perfetto_writer</span><span class="special">::</span><span class="identifier">config</span></code>
+          and pass it to <code class="computeroutput"><span class="identifier">perfetto_writer</span><span class="special">::</span><span class="identifier">init</span></code>
+          before the first execution context (such as an <code class="computeroutput"><span class="identifier">io_context</span></code>
+          or <code class="computeroutput"><span class="identifier">thread_pool</span></code>) is constructed:
+        </p>
+<pre class="programlisting"><span class="keyword">namespace</span> <span class="identifier">pw</span> <span class="special">=</span> <span class="identifier">asio</span><span class="special">::</span><span class="identifier">detail</span><span class="special">::</span><span class="identifier">perfetto_writer</span><span class="special">;</span>
+
+<span class="identifier">pw</span><span class="special">::</span><span class="identifier">config</span> <span class="identifier">cfg</span><span class="special">;</span>
+<span class="identifier">cfg</span><span class="special">.</span><span class="identifier">output_path</span> <span class="special">=</span> <span class="string">"trace.pftrace"</span><span class="special">;</span>
+<span class="identifier">cfg</span><span class="special">.</span><span class="identifier">writer_cpu</span> <span class="special">=</span> <span class="number">3</span><span class="special">;</span>    <span class="comment">// pin the writer thread</span>
+<span class="identifier">pw</span><span class="special">::</span><span class="identifier">init</span><span class="special">(</span><span class="identifier">cfg</span><span class="special">);</span>
+</pre>
+<p>
+          The <code class="computeroutput"><span class="identifier">config</span></code> fields mirror
+          the environment variables above (<code class="computeroutput"><span class="identifier">output_path</span></code>,
+          <code class="computeroutput"><span class="identifier">writer_idle_sleep_ns</span></code>,
+          <code class="computeroutput"><span class="identifier">writer_cpu</span></code>, <code class="computeroutput"><span class="identifier">max_file_size</span></code>, <code class="computeroutput"><span class="identifier">max_files</span></code>,
+          <code class="computeroutput"><span class="identifier">reclaim_idle_ns</span></code> and <code class="computeroutput"><span class="identifier">flush_interval_ns</span></code>), except that <code class="computeroutput"><span class="identifier">writer_idle_sleep_ns</span></code>, <code class="computeroutput"><span class="identifier">reclaim_idle_ns</span></code>
+          and <code class="computeroutput"><span class="identifier">flush_interval_ns</span></code> are
+          expressed in nanoseconds rather than milliseconds. A default-constructed
+          <code class="computeroutput"><span class="identifier">config</span></code> carries the same
+          defaults as when no environment variable is set, and <code class="computeroutput"><span class="identifier">perfetto_writer</span><span class="special">::</span><span class="identifier">config</span><span class="special">::</span><span class="identifier">from_env</span><span class="special">()</span></code> returns one populated from the environment
+          variables. That is the configuration used when <code class="computeroutput"><span class="identifier">init</span></code>
+          is called without an explicit configuration. (<code class="computeroutput"><span class="identifier">perfetto_handler_tracking</span><span class="special">::</span><span class="identifier">init</span></code>
+          and <code class="computeroutput"><span class="identifier">perfetto_handler_tracking</span><span class="special">::</span><span class="identifier">config</span></code>
+          remain available as forwarders for code that prefers the handler-tracking
+          name.)
+        </p>
+<p>
+          The tracking state is created when the first execution context is constructed,
+          so <code class="computeroutput"><span class="identifier">init</span></code> must be called
+          before that point to take effect. Once the state exists, a later <code class="computeroutput"><span class="identifier">init</span></code> call has no effect.
+        </p>
+<h6>
+<a name="asio.overview.core.handler_tracking.h5"></a>
+          <span class="phrase"><a name="asio.overview.core.handler_tracking.merging_traces_from_multiple_processes"></a></span><a class="link" href="handler_tracking.html#asio.overview.core.handler_tracking.merging_traces_from_multiple_processes">Merging
+          Traces From Multiple Processes</a>
+        </h6>
+<p>
+          Every trace uses per-process-unique identifier spaces, so traces written
+          by different processes can be merged without collision. The files may be
+          combined either by plain byte concatenation or by collecting them into
+          a ZIP archive, and the result opened as a single trace. Each process appears
+          as a separately labelled process with its own threads, and no flow links
+          are drawn between processes.
+        </p>
+<h6>
+<a name="asio.overview.core.handler_tracking.h6"></a>
+          <span class="phrase"><a name="asio.overview.core.handler_tracking.custom_tracking"></a></span><a class="link" href="handler_tracking.html#asio.overview.core.handler_tracking.custom_tracking">Custom Tracking</a>
         </h6>
 <p>
           Handling tracking may be customised by defining the <code class="computeroutput"><span class="identifier">ASIO_CUSTOM_HANDLER_TRACKING</span></code>
@@ -298,6 +550,8 @@
                     function argument list containing the owning execution context,
                     the tracked handler, the name of the object type, a pointer to
                     the object, the object's native handle, and the operation name.
+                    For an operation that has no owning execution context, the execution
+                    context argument is omitted.
                   </p>
                 </td>
 </tr>
@@ -461,11 +715,26 @@
                   </p>
                 </td>
 </tr>
+<tr>
+<td>
+                  <p>
+                    <code class="computeroutput"><span class="identifier">ASIO_HANDLER_SCHEDULER_RUN</span><span class="special">(</span><span class="identifier">args</span><span class="special">)</span></code>
+                  </p>
+                </td>
+<td>
+                  <p>
+                    Optional. A variable declaration used to record an execution
+                    context run call for its duration. <code class="computeroutput"><span class="identifier">args</span></code>
+                    is a parenthesised argument list containing the name of the run
+                    function. If it is not defined, it defaults to doing nothing.
+                  </p>
+                </td>
+</tr>
 </tbody>
 </table></div>
 <h6>
-<a name="asio.overview.core.handler_tracking.h3"></a>
-          <span><a name="asio.overview.core.handler_tracking.see_also"></a></span><a class="link" href="handler_tracking.html#asio.overview.core.handler_tracking.see_also">See
+<a name="asio.overview.core.handler_tracking.h7"></a>
+          <span class="phrase"><a name="asio.overview.core.handler_tracking.see_also"></a></span><a class="link" href="handler_tracking.html#asio.overview.core.handler_tracking.see_also">See
           Also</a>
         </h6>
 <p>
@@ -473,17 +742,15 @@
           examples</a>.
         </p>
 </div>
-<table xmlns:rev="http://www.cs.rpi.edu/~gregod/boost/tools/doc/revision" width="100%"><tr>
-<td align="left"></td>
-<td align="right"><div class="copyright-footer">Copyright © 2003-2022 Christopher M. Kohlhoff<p>
+<div class="copyright-footer">Copyright © 2003-2026 Christopher
+      M. Kohlhoff<p>
         Distributed under the Boost Software License, Version 1.0. (See accompanying
         file LICENSE_1_0.txt or copy at <a href="http://www.boost.org/LICENSE_1_0.txt" target="_top">http://www.boost.org/LICENSE_1_0.txt</a>)
       </p>
-</div></td>
-</tr></table>
+</div>
 <hr>
 <div class="spirit-nav">
-<a accesskey="p" href="cancellation.html"><img src="../../../prev.png" alt="Prev"></a><a accesskey="u" href="../core.html"><img src="../../../up.png" alt="Up"></a><a accesskey="h" href="../../../index.html"><img src="../../../home.png" alt="Home"></a><a accesskey="n" href="concurrency_hint.html"><img src="../../../next.png" alt="Next"></a>
+<a accesskey="p" href="cancellation.html"><img src="../../../prev.png" alt="Prev"></a><a accesskey="u" href="../core.html"><img src="../../../up.png" alt="Up"></a><a accesskey="h" href="../../../index.html"><img src="../../../home.png" alt="Home"></a><a accesskey="n" href="configuration.html"><img src="../../../next.png" alt="Next"></a>
 </div>
 </body>
 </html>

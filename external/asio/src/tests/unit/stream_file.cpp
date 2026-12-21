@@ -2,7 +2,7 @@
 // stream_file.cpp
 // ~~~~~~~~~~~~~~~
 //
-// Copyright (c) 2003-2022 Christopher M. Kohlhoff (chris at kohlhoff dot com)
+// Copyright (c) 2003-2026 Christopher M. Kohlhoff (chris at kohlhoff dot com)
 //
 // Distributed under the Boost Software License, Version 1.0. (See accompanying
 // file LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)
@@ -16,8 +16,13 @@
 // Test that header file is self-contained.
 #include "asio/stream_file.hpp"
 
+#include <cstdio>
+#include <cstring>
+#include <vector>
 #include "archetypes/async_result.hpp"
 #include "asio/io_context.hpp"
+#include "asio/read.hpp"
+#include "asio/write.hpp"
 #include "unit_test.hpp"
 
 // stream_file_compile test
@@ -31,22 +36,18 @@ struct write_some_handler
 {
   write_some_handler() {}
   void operator()(const asio::error_code&, std::size_t) {}
-#if defined(ASIO_HAS_MOVE)
   write_some_handler(write_some_handler&&) {}
 private:
   write_some_handler(const write_some_handler&);
-#endif // defined(ASIO_HAS_MOVE)
 };
 
 struct read_some_handler
 {
   read_some_handler() {}
   void operator()(const asio::error_code&, std::size_t) {}
-#if defined(ASIO_HAS_MOVE)
   read_some_handler(read_some_handler&&) {}
 private:
   read_some_handler(const read_some_handler&);
-#endif // defined(ASIO_HAS_MOVE)
 };
 
 void test()
@@ -78,22 +79,18 @@ void test()
     stream_file::native_handle_type native_file2 = file1.native_handle();
     stream_file file8(ioc_ex, native_file2);
 
-#if defined(ASIO_HAS_MOVE)
     stream_file file9(std::move(file8));
 
     basic_stream_file<io_context::executor_type> file10(ioc);
     stream_file file11(std::move(file10));
-#endif // defined(ASIO_HAS_MOVE)
 
     // basic_stream_file operators.
 
-#if defined(ASIO_HAS_MOVE)
     file1 = stream_file(ioc);
     file1 = std::move(file2);
     file1 = std::move(file10);
-#endif // defined(ASIO_HAS_MOVE)
 
-    // basic_io_object functions.
+    // I/O object functions.
 
     stream_file::executor_type ex = file1.get_executor();
     (void)ex;
@@ -174,8 +171,128 @@ void test()
 
 } // namespace stream_file_compile
 
+// stream_file_runtime test
+// ~~~~~~~~~~~~~~~~~~~~~~~~
+// The following tests check that the file position advances by the number of
+// bytes transferred when using multi-buffer sequences.
+
+namespace stream_file_runtime {
+
+#if defined(ASIO_HAS_FILE)
+const char path[] = "stream_file_runtime.tmp";
+const char data[] = "abcdefgh";
+#endif // defined(ASIO_HAS_FILE)
+
+void sync_test()
+{
+#if defined(ASIO_HAS_FILE)
+  using namespace asio;
+
+  io_context ioc;
+  asio::error_code ec;
+
+  std::vector<const_buffer> write_buffers;
+  write_buffers.push_back(buffer(data, 0));
+  write_buffers.push_back(buffer(data, 3));
+  write_buffers.push_back(buffer(data + 3, 5));
+
+  stream_file file(ioc, path, stream_file::write_only
+      | stream_file::create | stream_file::truncate);
+  std::size_t n = write(file, write_buffers);
+  ASIO_CHECK(n == 8);
+  ASIO_CHECK(file.seek(0, stream_file::seek_cur) == 8);
+  file.close();
+
+  char read_data[16] = "";
+  std::vector<mutable_buffer> read_buffers;
+  read_buffers.push_back(buffer(read_data, 0));
+  read_buffers.push_back(buffer(read_data, 3));
+  read_buffers.push_back(buffer(read_data + 3, 5));
+
+  file.open(path, stream_file::read_only);
+  ASIO_CHECK(file.size() == 8);
+  n = read(file, read_buffers);
+  ASIO_CHECK(n == 8);
+  ASIO_CHECK(memcmp(read_data, data, 8) == 0);
+  ASIO_CHECK(file.seek(0, stream_file::seek_cur) == 8);
+
+  file.seek(0, stream_file::seek_set);
+  n = file.read_some(buffer(read_data), ec);
+  ASIO_CHECK(n == 8);
+  ASIO_CHECK(!ec);
+  ASIO_CHECK(file.seek(0, stream_file::seek_cur) == 8);
+
+  n = file.read_some(buffer(read_data), ec);
+  ASIO_CHECK(n == 0);
+  ASIO_CHECK(ec == asio::error::eof);
+  ASIO_CHECK(file.seek(0, stream_file::seek_cur) == 8);
+
+  file.close();
+  std::remove(path);
+#endif // defined(ASIO_HAS_FILE)
+}
+
+void async_test()
+{
+#if defined(ASIO_HAS_FILE)
+  using namespace asio;
+
+  io_context ioc;
+  asio::error_code ec;
+  std::size_t n = 0;
+
+  std::vector<const_buffer> write_buffers;
+  write_buffers.push_back(buffer(data, 0));
+  write_buffers.push_back(buffer(data, 3));
+  write_buffers.push_back(buffer(data + 3, 5));
+
+  stream_file file(ioc, path, stream_file::write_only
+      | stream_file::create | stream_file::truncate);
+  async_write(file, write_buffers,
+      [&](const asio::error_code& e, std::size_t bytes)
+      {
+        ec = e;
+        n = bytes;
+      });
+  ioc.run();
+  ASIO_CHECK(!ec);
+  ASIO_CHECK(n == 8);
+  ASIO_CHECK(file.seek(0, stream_file::seek_cur) == 8);
+  file.close();
+
+  char read_data[16] = "";
+  std::vector<mutable_buffer> read_buffers;
+  read_buffers.push_back(buffer(read_data, 0));
+  read_buffers.push_back(buffer(read_data, 3));
+  read_buffers.push_back(buffer(read_data + 3, 5));
+
+  file.open(path, stream_file::read_only);
+  ASIO_CHECK(file.size() == 8);
+  n = 0;
+  async_read(file, read_buffers,
+      [&](const asio::error_code& e, std::size_t bytes)
+      {
+        ec = e;
+        n = bytes;
+      });
+  ioc.restart();
+  ioc.run();
+  ASIO_CHECK(!ec);
+  ASIO_CHECK(n == 8);
+  ASIO_CHECK(memcmp(read_data, data, 8) == 0);
+  ASIO_CHECK(file.seek(0, stream_file::seek_cur) == 8);
+
+  file.close();
+  std::remove(path);
+#endif // defined(ASIO_HAS_FILE)
+}
+
+} // namespace stream_file_runtime
+
 ASIO_TEST_SUITE
 (
   "stream_file",
   ASIO_COMPILE_TEST_CASE(stream_file_compile::test)
+  ASIO_TEST_CASE(stream_file_runtime::sync_test)
+  ASIO_TEST_CASE(stream_file_runtime::async_test)
 )

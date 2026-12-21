@@ -3,11 +3,12 @@
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <title>ip::address_v4</title>
 <link rel="stylesheet" href="../../boostbook.css" type="text/css">
-<meta name="generator" content="DocBook XSL Stylesheets V1.75.2">
+<meta name="generator" content="DocBook XSL Stylesheets Vsnapshot">
 <link rel="home" href="../../index.html" title="Asio">
 <link rel="up" href="../reference.html" title="Reference">
 <link rel="prev" href="ip__address/to_v6.html" title="ip::address::to_v6">
 <link rel="next" href="ip__address_v4/address_v4.html" title="ip::address_v4::address_v4">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
 <table cellpadding="2" width="100%"><tr><td valign="top"><img alt="asio C++ library" width="250" height="60" src="../../asio.png"></td></tr></table>
@@ -29,7 +30,7 @@
 </pre>
 <h5>
 <a name="asio.reference.ip__address_v4.h0"></a>
-        <span><a name="asio.reference.ip__address_v4.types"></a></span><a class="link" href="ip__address_v4.html#asio.reference.ip__address_v4.types">Types</a>
+        <span class="phrase"><a name="asio.reference.ip__address_v4.types"></a></span><a class="link" href="ip__address_v4.html#asio.reference.ip__address_v4.types">Types</a>
       </h5>
 <div class="informaltable"><table class="table">
 <colgroup>
@@ -77,7 +78,7 @@
 </table></div>
 <h5>
 <a name="asio.reference.ip__address_v4.h1"></a>
-        <span><a name="asio.reference.ip__address_v4.member_functions"></a></span><a class="link" href="ip__address_v4.html#asio.reference.ip__address_v4.member_functions">Member
+        <span class="phrase"><a name="asio.reference.ip__address_v4.member_functions"></a></span><a class="link" href="ip__address_v4.html#asio.reference.ip__address_v4.member_functions">Member
         Functions</a>
       </h5>
 <div class="informaltable"><table class="table">
@@ -108,7 +109,8 @@
                 <p>
                   Default constructor. <br> <span class="silver"> —</span><br> Construct an address from raw
                   bytes. <br> <span class="silver"> —</span><br> Construct an address from an unsigned integer
-                  in host byte order. <br> <span class="silver"> —</span><br> Copy constructor.
+                  in host byte order. <br> <span class="silver"> —</span><br> Copy constructor. <br> <span class="silver"> —</span><br>
+                  Move constructor.
                 </p>
               </td>
 </tr>
@@ -134,61 +136,6 @@
 <td>
                 <p>
                   Obtain an address object that represents the broadcast address.
-                  <br> <span class="silver"> —</span><br> (Deprecated: Use network_v4 class.) Obtain an address
-                  object that represents the broadcast address that corresponds to
-                  the specified address and netmask.
-                </p>
-              </td>
-</tr>
-<tr>
-<td>
-                <p>
-                  <a class="link" href="ip__address_v4/from_string.html" title="ip::address_v4::from_string"><span class="bold"><strong>from_string</strong></span></a> <span class="silver">[static]</span>
-                </p>
-              </td>
-<td>
-                <p>
-                  (Deprecated: Use make_address_v4().) Create an address from an
-                  IP address string in dotted decimal form.
-                </p>
-              </td>
-</tr>
-<tr>
-<td>
-                <p>
-                  <a class="link" href="ip__address_v4/is_class_a.html" title="ip::address_v4::is_class_a"><span class="bold"><strong>is_class_a</strong></span></a>
-                </p>
-              </td>
-<td>
-                <p>
-                  (Deprecated: Use network_v4 class.) Determine whether the address
-                  is a class A address.
-                </p>
-              </td>
-</tr>
-<tr>
-<td>
-                <p>
-                  <a class="link" href="ip__address_v4/is_class_b.html" title="ip::address_v4::is_class_b"><span class="bold"><strong>is_class_b</strong></span></a>
-                </p>
-              </td>
-<td>
-                <p>
-                  (Deprecated: Use network_v4 class.) Determine whether the address
-                  is a class B address.
-                </p>
-              </td>
-</tr>
-<tr>
-<td>
-                <p>
-                  <a class="link" href="ip__address_v4/is_class_c.html" title="ip::address_v4::is_class_c"><span class="bold"><strong>is_class_c</strong></span></a>
-                </p>
-              </td>
-<td>
-                <p>
-                  (Deprecated: Use network_v4 class.) Determine whether the address
-                  is a class C address.
                 </p>
               </td>
 </tr>
@@ -243,25 +190,13 @@
 <tr>
 <td>
                 <p>
-                  <a class="link" href="ip__address_v4/netmask.html" title="ip::address_v4::netmask"><span class="bold"><strong>netmask</strong></span></a> <span class="silver">[static]</span>
-                </p>
-              </td>
-<td>
-                <p>
-                  (Deprecated: Use network_v4 class.) Obtain the netmask that corresponds
-                  to the address, based on its address class.
-                </p>
-              </td>
-</tr>
-<tr>
-<td>
-                <p>
                   <a class="link" href="ip__address_v4/operator_eq_.html" title="ip::address_v4::operator="><span class="bold"><strong>operator=</strong></span></a>
                 </p>
               </td>
 <td>
                 <p>
-                  Assign from another address.
+                  Assign from another address. <br> <span class="silver"> —</span><br> Move-assign from another
+                  address.
                 </p>
               </td>
 </tr>
@@ -285,9 +220,7 @@
               </td>
 <td>
                 <p>
-                  Get the address as a string in dotted decimal format. <br> <span class="silver"> —</span><br>
-                  (Deprecated: Use other overload.) Get the address as a string in
-                  dotted decimal format.
+                  Get the address as a string in dotted decimal format.
                 </p>
               </td>
 </tr>
@@ -303,23 +236,11 @@
                 </p>
               </td>
 </tr>
-<tr>
-<td>
-                <p>
-                  <a class="link" href="ip__address_v4/to_ulong.html" title="ip::address_v4::to_ulong"><span class="bold"><strong>to_ulong</strong></span></a>
-                </p>
-              </td>
-<td>
-                <p>
-                  Get the address as an unsigned long in host byte order.
-                </p>
-              </td>
-</tr>
 </tbody>
 </table></div>
 <h5>
 <a name="asio.reference.ip__address_v4.h2"></a>
-        <span><a name="asio.reference.ip__address_v4.friends"></a></span><a class="link" href="ip__address_v4.html#asio.reference.ip__address_v4.friends">Friends</a>
+        <span class="phrase"><a name="asio.reference.ip__address_v4.friends"></a></span><a class="link" href="ip__address_v4.html#asio.reference.ip__address_v4.friends">Friends</a>
       </h5>
 <div class="informaltable"><table class="table">
 <colgroup>
@@ -415,7 +336,7 @@
 </table></div>
 <h5>
 <a name="asio.reference.ip__address_v4.h3"></a>
-        <span><a name="asio.reference.ip__address_v4.related_functions"></a></span><a class="link" href="ip__address_v4.html#asio.reference.ip__address_v4.related_functions">Related
+        <span class="phrase"><a name="asio.reference.ip__address_v4.related_functions"></a></span><a class="link" href="ip__address_v4.html#asio.reference.ip__address_v4.related_functions">Related
         Functions</a>
       </h5>
 <div class="informaltable"><table class="table">
@@ -454,7 +375,7 @@
                   form.
                 </p>
                 <p>
-                  Create an IPv4 address from a IPv4-mapped IPv6 address.
+                  Create an IPv4 address from an IPv4-mapped IPv6 address.
                 </p>
               </td>
 </tr>
@@ -496,7 +417,7 @@
       </p>
 <h5>
 <a name="asio.reference.ip__address_v4.h4"></a>
-        <span><a name="asio.reference.ip__address_v4.thread_safety"></a></span><a class="link" href="ip__address_v4.html#asio.reference.ip__address_v4.thread_safety">Thread
+        <span class="phrase"><a name="asio.reference.ip__address_v4.thread_safety"></a></span><a class="link" href="ip__address_v4.html#asio.reference.ip__address_v4.thread_safety">Thread
         Safety</a>
       </h5>
 <p>
@@ -507,7 +428,7 @@
       </p>
 <h5>
 <a name="asio.reference.ip__address_v4.h5"></a>
-        <span><a name="asio.reference.ip__address_v4.requirements"></a></span><a class="link" href="ip__address_v4.html#asio.reference.ip__address_v4.requirements">Requirements</a>
+        <span class="phrase"><a name="asio.reference.ip__address_v4.requirements"></a></span><a class="link" href="ip__address_v4.html#asio.reference.ip__address_v4.requirements">Requirements</a>
       </h5>
 <p>
         <span class="emphasis"><em>Header: </em></span><code class="literal">asio/ip/address_v4.hpp</code>
@@ -516,14 +437,12 @@
         <span class="emphasis"><em>Convenience header: </em></span><code class="literal">asio.hpp</code>
       </p>
 </div>
-<table xmlns:rev="http://www.cs.rpi.edu/~gregod/boost/tools/doc/revision" width="100%"><tr>
-<td align="left"></td>
-<td align="right"><div class="copyright-footer">Copyright © 2003-2022 Christopher M. Kohlhoff<p>
+<div class="copyright-footer">Copyright © 2003-2026 Christopher
+      M. Kohlhoff<p>
         Distributed under the Boost Software License, Version 1.0. (See accompanying
         file LICENSE_1_0.txt or copy at <a href="http://www.boost.org/LICENSE_1_0.txt" target="_top">http://www.boost.org/LICENSE_1_0.txt</a>)
       </p>
-</div></td>
-</tr></table>
+</div>
 <hr>
 <div class="spirit-nav">
 <a accesskey="p" href="ip__address/to_v6.html"><img src="../../prev.png" alt="Prev"></a><a accesskey="u" href="../reference.html"><img src="../../up.png" alt="Up"></a><a accesskey="h" href="../../index.html"><img src="../../home.png" alt="Home"></a><a accesskey="n" href="ip__address_v4/address_v4.html"><img src="../../next.png" alt="Next"></a>

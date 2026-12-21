@@ -2,7 +2,7 @@
 // detail/impl/win_iocp_handle_service.ipp
 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 //
-// Copyright (c) 2003-2022 Christopher M. Kohlhoff (chris at kohlhoff dot com)
+// Copyright (c) 2003-2026 Christopher M. Kohlhoff (chris at kohlhoff dot com)
 // Copyright (c) 2008 Rep Invariant Systems, Inc. (info@repinvariant.com)
 //
 // Distributed under the Boost Software License, Version 1.0. (See accompanying
@@ -21,10 +21,12 @@
 #if defined(ASIO_HAS_IOCP)
 
 #include "asio/detail/win_iocp_handle_service.hpp"
+#include "asio/error.hpp"
 
 #include "asio/detail/push_options.hpp"
 
 namespace asio {
+ASIO_INLINE_NAMESPACE_BEGIN
 namespace detail {
 
 class win_iocp_handle_service::overlapped_wrapper
@@ -68,6 +70,7 @@ public:
 win_iocp_handle_service::win_iocp_handle_service(execution_context& context)
   : execution_context_service_base<win_iocp_handle_service>(context),
     iocp_service_(asio::use_service<win_iocp_io_context>(context)),
+    nt_set_info_(0),
     mutex_(),
     impl_list_(0)
 {
@@ -162,7 +165,7 @@ void win_iocp_handle_service::destroy(
     win_iocp_handle_service::implementation_type& impl)
 {
   close_for_destruction(impl);
-  
+
   // Remove implementation from linked list of all implementations.
   asio::detail::mutex::scoped_lock lock(mutex_);
   if (impl_list_ == &impl)
@@ -193,7 +196,7 @@ asio::error_code win_iocp_handle_service::assign(
   }
 
   impl.handle_ = handle;
-  ec = asio::error_code();
+  asio::error::clear(ec);
   return ec;
 }
 
@@ -214,7 +217,7 @@ asio::error_code win_iocp_handle_service::close(
     }
     else
     {
-      ec = asio::error_code();
+      asio::error::clear(ec);
     }
 
     impl.handle_ = INVALID_HANDLE_VALUE;
@@ -222,7 +225,7 @@ asio::error_code win_iocp_handle_service::close(
   }
   else
   {
-    ec = asio::error_code();
+    asio::error::clear(ec);
   }
 
   ASIO_ERROR_LOCATION(ec);
@@ -295,7 +298,7 @@ asio::error_code win_iocp_handle_service::cancel(
         // ERROR_NOT_FOUND means that there were no operations to be
         // cancelled. We swallow this error to match the behaviour on other
         // platforms.
-        ec = asio::error_code();
+        asio::error::clear(ec);
       }
       else
       {
@@ -305,13 +308,13 @@ asio::error_code win_iocp_handle_service::cancel(
     }
     else
     {
-      ec = asio::error_code();
+      asio::error::clear(ec);
     }
   }
   else if (impl.safe_cancellation_thread_id_ == 0)
   {
     // No operations have been started, so there's nothing to cancel.
-    ec = asio::error_code();
+    asio::error::clear(ec);
   }
   else if (impl.safe_cancellation_thread_id_ == ::GetCurrentThreadId())
   {
@@ -325,7 +328,7 @@ asio::error_code win_iocp_handle_service::cancel(
     }
     else
     {
-      ec = asio::error_code();
+      asio::error::clear(ec);
     }
   }
   else
@@ -353,7 +356,7 @@ size_t win_iocp_handle_service::do_write(
   // A request to write 0 bytes on a handle is a no-op.
   if (buffer.size() == 0)
   {
-    ec = asio::error_code();
+    asio::error::clear(ec);
     return 0;
   }
 
@@ -364,12 +367,12 @@ size_t win_iocp_handle_service::do_write(
     return 0;
   }
 
-  // Write the data. 
+  // Write the data.
   overlapped.Offset = offset & 0xFFFFFFFF;
   overlapped.OffsetHigh = (offset >> 32) & 0xFFFFFFFF;
   BOOL ok = ::WriteFile(impl.handle_, buffer.data(),
-      static_cast<DWORD>(buffer.size()), 0, &overlapped);
-  if (!ok) 
+      transfer_size(buffer.size()), 0, &overlapped);
+  if (!ok)
   {
     DWORD last_error = ::GetLastError();
     if (last_error != ERROR_IO_PENDING)
@@ -394,7 +397,7 @@ size_t win_iocp_handle_service::do_write(
     return 0;
   }
 
-  ec = asio::error_code();
+  asio::error::clear(ec);
   return bytes_transferred;
 }
 
@@ -420,7 +423,7 @@ void win_iocp_handle_service::start_write_op(
     op->Offset = offset & 0xFFFFFFFF;
     op->OffsetHigh = (offset >> 32) & 0xFFFFFFFF;
     BOOL ok = ::WriteFile(impl.handle_, buffer.data(),
-        static_cast<DWORD>(buffer.size()),
+        transfer_size(buffer.size()),
         &bytes_transferred, op);
     DWORD last_error = ::GetLastError();
     if (!ok && last_error != ERROR_IO_PENDING
@@ -445,11 +448,11 @@ size_t win_iocp_handle_service::do_read(
     ASIO_ERROR_LOCATION(ec);
     return 0;
   }
-  
+
   // A request to read 0 bytes on a stream handle is a no-op.
   if (buffer.size() == 0)
   {
-    ec = asio::error_code();
+    asio::error::clear(ec);
     return 0;
   }
 
@@ -464,8 +467,8 @@ size_t win_iocp_handle_service::do_read(
   overlapped.Offset = offset & 0xFFFFFFFF;
   overlapped.OffsetHigh = (offset >> 32) & 0xFFFFFFFF;
   BOOL ok = ::ReadFile(impl.handle_, buffer.data(),
-      static_cast<DWORD>(buffer.size()), 0, &overlapped);
-  if (!ok) 
+      transfer_size(buffer.size()), 0, &overlapped);
+  if (!ok)
   {
     DWORD last_error = ::GetLastError();
     if (last_error != ERROR_IO_PENDING && last_error != ERROR_MORE_DATA)
@@ -504,7 +507,7 @@ size_t win_iocp_handle_service::do_read(
     return (last_error == ERROR_MORE_DATA) ? bytes_transferred : 0;
   }
 
-  ec = asio::error_code();
+  asio::error::clear(ec);
   return bytes_transferred;
 }
 
@@ -530,7 +533,7 @@ void win_iocp_handle_service::start_read_op(
     op->Offset = offset & 0xFFFFFFFF;
     op->OffsetHigh = (offset >> 32) & 0xFFFFFFFF;
     BOOL ok = ::ReadFile(impl.handle_, buffer.data(),
-        static_cast<DWORD>(buffer.size()),
+        transfer_size(buffer.size()),
         &bytes_transferred, op);
     DWORD last_error = ::GetLastError();
     if (!ok && last_error != ERROR_IO_PENDING
@@ -609,6 +612,7 @@ void* win_iocp_handle_service::interlocked_exchange_pointer(
 }
 
 } // namespace detail
+ASIO_INLINE_NAMESPACE_END
 } // namespace asio
 
 #include "asio/detail/pop_options.hpp"

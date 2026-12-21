@@ -3,17 +3,18 @@
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <title>io_context</title>
 <link rel="stylesheet" href="../../boostbook.css" type="text/css">
-<meta name="generator" content="DocBook XSL Stylesheets V1.75.2">
+<meta name="generator" content="DocBook XSL Stylesheets Vsnapshot">
 <link rel="home" href="../../index.html" title="Asio">
 <link rel="up" href="../reference.html" title="Reference">
 <link rel="prev" href="invalid_service_owner/invalid_service_owner.html" title="invalid_service_owner::invalid_service_owner">
-<link rel="next" href="io_context/add_service.html" title="io_context::add_service">
+<link rel="next" href="io_context/count_type.html" title="io_context::count_type">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
 <table cellpadding="2" width="100%"><tr><td valign="top"><img alt="asio C++ library" width="250" height="60" src="../../asio.png"></td></tr></table>
 <hr>
 <div class="spirit-nav">
-<a accesskey="p" href="invalid_service_owner/invalid_service_owner.html"><img src="../../prev.png" alt="Prev"></a><a accesskey="u" href="../reference.html"><img src="../../up.png" alt="Up"></a><a accesskey="h" href="../../index.html"><img src="../../home.png" alt="Home"></a><a accesskey="n" href="io_context/add_service.html"><img src="../../next.png" alt="Next"></a>
+<a accesskey="p" href="invalid_service_owner/invalid_service_owner.html"><img src="../../prev.png" alt="Prev"></a><a accesskey="u" href="../reference.html"><img src="../../up.png" alt="Up"></a><a accesskey="h" href="../../index.html"><img src="../../home.png" alt="Home"></a><a accesskey="n" href="io_context/count_type.html"><img src="../../next.png" alt="Next"></a>
 </div>
 <div class="section">
 <div class="titlepage"><div><div><h3 class="title">
@@ -30,7 +31,7 @@
 </pre>
 <h5>
 <a name="asio.reference.io_context.h0"></a>
-        <span><a name="asio.reference.io_context.types"></a></span><a class="link" href="io_context.html#asio.reference.io_context.types">Types</a>
+        <span class="phrase"><a name="asio.reference.io_context.types"></a></span><a class="link" href="io_context.html#asio.reference.io_context.types">Types</a>
       </h5>
 <div class="informaltable"><table class="table">
 <colgroup>
@@ -89,19 +90,6 @@
 <tr>
 <td>
                 <p>
-                  <a class="link" href="io_context__work.html" title="io_context::work"><span class="bold"><strong>work</strong></span></a>
-                </p>
-              </td>
-<td>
-                <p>
-                  (Deprecated: Use executor_work_guard.) Class to inform the io_context
-                  when it has work to do.
-                </p>
-              </td>
-</tr>
-<tr>
-<td>
-                <p>
                   <a class="link" href="io_context/count_type.html" title="io_context::count_type"><span class="bold"><strong>count_type</strong></span></a>
                 </p>
               </td>
@@ -139,7 +127,7 @@
 </table></div>
 <h5>
 <a name="asio.reference.io_context.h1"></a>
-        <span><a name="asio.reference.io_context.member_functions"></a></span><a class="link" href="io_context.html#asio.reference.io_context.member_functions">Member
+        <span class="phrase"><a name="asio.reference.io_context.member_functions"></a></span><a class="link" href="io_context.html#asio.reference.io_context.member_functions">Member
         Functions</a>
       </h5>
 <div class="informaltable"><table class="table">
@@ -160,19 +148,6 @@
               </th>
 </tr></thead>
 <tbody>
-<tr>
-<td>
-                <p>
-                  <a class="link" href="io_context/dispatch.html" title="io_context::dispatch"><span class="bold"><strong>dispatch</strong></span></a>
-                </p>
-              </td>
-<td>
-                <p>
-                  (Deprecated: Use asio::dispatch().) Request the io_context to invoke
-                  the given handler.
-                </p>
-              </td>
-</tr>
 <tr>
 <td>
                 <p>
@@ -218,8 +193,6 @@
 <td>
                 <p>
                   Run the io_context object's event processing loop to execute ready
-                  handlers. <br> <span class="silver"> —</span><br> (Deprecated: Use non-error_code overload.)
-                  Run the io_context object's event processing loop to execute ready
                   handlers.
                 </p>
               </td>
@@ -233,35 +206,7 @@
 <td>
                 <p>
                   Run the io_context object's event processing loop to execute one
-                  ready handler. <br> <span class="silver"> —</span><br> (Deprecated: Use non-error_code overload.)
-                  Run the io_context object's event processing loop to execute one
                   ready handler.
-                </p>
-              </td>
-</tr>
-<tr>
-<td>
-                <p>
-                  <a class="link" href="io_context/post.html" title="io_context::post"><span class="bold"><strong>post</strong></span></a>
-                </p>
-              </td>
-<td>
-                <p>
-                  (Deprecated: Use asio::post().) Request the io_context to invoke
-                  the given handler and return immediately.
-                </p>
-              </td>
-</tr>
-<tr>
-<td>
-                <p>
-                  <a class="link" href="io_context/reset.html" title="io_context::reset"><span class="bold"><strong>reset</strong></span></a>
-                </p>
-              </td>
-<td>
-                <p>
-                  (Deprecated: Use restart().) Reset the io_context in preparation
-                  for a subsequent run() invocation.
                 </p>
               </td>
 </tr>
@@ -285,9 +230,7 @@
               </td>
 <td>
                 <p>
-                  Run the io_context object's event processing loop. <br> <span class="silver"> —</span><br>
-                  (Deprecated: Use non-error_code overload.) Run the io_context object's
-                  event processing loop.
+                  Run the io_context object's event processing loop.
                 </p>
               </td>
 </tr>
@@ -313,9 +256,7 @@
 <td>
                 <p>
                   Run the io_context object's event processing loop to execute at
-                  most one handler. <br> <span class="silver"> —</span><br> (Deprecated: Use non-error_code
-                  overload.) Run the io_context object's event processing loop to
-                  execute at most one handler.
+                  most one handler.
                 </p>
               </td>
 </tr>
@@ -411,7 +352,7 @@
 </table></div>
 <h5>
 <a name="asio.reference.io_context.h2"></a>
-        <span><a name="asio.reference.io_context.protected_member_functions"></a></span><a class="link" href="io_context.html#asio.reference.io_context.protected_member_functions">Protected
+        <span class="phrase"><a name="asio.reference.io_context.protected_member_functions"></a></span><a class="link" href="io_context.html#asio.reference.io_context.protected_member_functions">Protected
         Member Functions</a>
       </h5>
 <div class="informaltable"><table class="table">
@@ -460,7 +401,7 @@
 </table></div>
 <h5>
 <a name="asio.reference.io_context.h3"></a>
-        <span><a name="asio.reference.io_context.friends"></a></span><a class="link" href="io_context.html#asio.reference.io_context.friends">Friends</a>
+        <span class="phrase"><a name="asio.reference.io_context.friends"></a></span><a class="link" href="io_context.html#asio.reference.io_context.friends">Friends</a>
       </h5>
 <div class="informaltable"><table class="table">
 <colgroup>
@@ -479,73 +420,30 @@
                 </p>
               </th>
 </tr></thead>
-<tbody>
-<tr>
-<td>
-                <p>
-                  <a class="link" href="io_context/add_service.html" title="io_context::add_service"><span class="bold"><strong>add_service</strong></span></a>
-                </p>
-              </td>
-<td>
-                <p>
-                  (Deprecated: Use make_service().) Add a service object to the execution_context.
-                </p>
-              </td>
-</tr>
-<tr>
-<td>
-                <p>
-                  <a class="link" href="io_context/has_service.html" title="io_context::has_service"><span class="bold"><strong>has_service</strong></span></a>
-                </p>
-              </td>
-<td>
-                <p>
-                  Determine if an execution_context contains a specified service
-                  type.
-                </p>
-              </td>
-</tr>
-<tr>
-<td>
-                <p>
-                  <a class="link" href="io_context/make_service.html" title="io_context::make_service"><span class="bold"><strong>make_service</strong></span></a>
-                </p>
-              </td>
-<td>
-                <p>
-                  Creates a service object and adds it to the execution_context.
-                </p>
-              </td>
-</tr>
-<tr>
+<tbody><tr>
 <td>
                 <p>
                   <a class="link" href="io_context/use_service.html" title="io_context::use_service"><span class="bold"><strong>use_service</strong></span></a>
                 </p>
               </td>
 <td>
-                <p>
-                  <br> <span class="silver"> —</span><br> Obtain the service object corresponding to the given
-                  type.
-                </p>
               </td>
-</tr>
-</tbody>
+</tr></tbody>
 </table></div>
 <p>
         The <a class="link" href="io_context.html" title="io_context"><code class="computeroutput"><span class="identifier">io_context</span></code></a>
         class provides the core I/O functionality for users of the asynchronous I/O
         objects, including:
       </p>
-<div class="itemizedlist"><ul class="itemizedlist" type="disc">
+<div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; ">
 <li class="listitem">
-            <code class="computeroutput"><span class="identifier">asio</span><span class="special">::</span><span class="identifier">ip</span><span class="special">::</span><span class="identifier">tcp</span><span class="special">::</span><span class="identifier">socket</span></code>
+            <a class="link" href="ip__tcp/socket.html" title="ip::tcp::socket"><code class="computeroutput"><span class="identifier">ip</span><span class="special">::</span><span class="identifier">tcp</span><span class="special">::</span><span class="identifier">socket</span></code></a>
           </li>
 <li class="listitem">
-            <code class="computeroutput"><span class="identifier">asio</span><span class="special">::</span><span class="identifier">ip</span><span class="special">::</span><span class="identifier">tcp</span><span class="special">::</span><span class="identifier">acceptor</span></code>
+            <a class="link" href="ip__tcp/acceptor.html" title="ip::tcp::acceptor"><code class="computeroutput"><span class="identifier">ip</span><span class="special">::</span><span class="identifier">tcp</span><span class="special">::</span><span class="identifier">acceptor</span></code></a>
           </li>
 <li class="listitem">
-            <code class="computeroutput"><span class="identifier">asio</span><span class="special">::</span><span class="identifier">ip</span><span class="special">::</span><span class="identifier">udp</span><span class="special">::</span><span class="identifier">socket</span></code>
+            <a class="link" href="ip__udp/socket.html" title="ip::udp::socket"><code class="computeroutput"><span class="identifier">ip</span><span class="special">::</span><span class="identifier">udp</span><span class="special">::</span><span class="identifier">socket</span></code></a>
           </li>
 <li class="listitem">
             <a class="link" href="deadline_timer.html" title="deadline_timer"><code class="computeroutput"><span class="identifier">deadline_timer</span></code></a>.
@@ -558,7 +456,7 @@
       </p>
 <h5>
 <a name="asio.reference.io_context.h4"></a>
-        <span><a name="asio.reference.io_context.thread_safety"></a></span><a class="link" href="io_context.html#asio.reference.io_context.thread_safety">Thread
+        <span class="phrase"><a name="asio.reference.io_context.thread_safety"></a></span><a class="link" href="io_context.html#asio.reference.io_context.thread_safety">Thread
         Safety</a>
       </h5>
 <p>
@@ -566,59 +464,60 @@
       </p>
 <p>
         <span class="emphasis"><em>Shared</em></span> <span class="emphasis"><em>objects:</em></span> Safe, with the
-        specific exceptions of the <code class="computeroutput"><span class="identifier">restart</span><span class="special">()</span></code> and <code class="computeroutput"><span class="identifier">notify_fork</span><span class="special">()</span></code> functions. Calling <code class="computeroutput"><span class="identifier">restart</span><span class="special">()</span></code> while there are unfinished <code class="computeroutput"><span class="identifier">run</span><span class="special">()</span></code>,
-        <code class="computeroutput"><span class="identifier">run_one</span><span class="special">()</span></code>,
-        <code class="computeroutput"><span class="identifier">run_for</span><span class="special">()</span></code>,
-        <code class="computeroutput"><span class="identifier">run_until</span><span class="special">()</span></code>,
-        <code class="computeroutput"><span class="identifier">poll</span><span class="special">()</span></code>
-        or <code class="computeroutput"><span class="identifier">poll_one</span><span class="special">()</span></code>
-        calls results in undefined behaviour. The <code class="computeroutput"><span class="identifier">notify_fork</span><span class="special">()</span></code> function should not be called while any
-        <a class="link" href="io_context.html" title="io_context"><code class="computeroutput"><span class="identifier">io_context</span></code></a>
-        function, or any function on an I/O object that is associated with the <a class="link" href="io_context.html" title="io_context"><code class="computeroutput"><span class="identifier">io_context</span></code></a>,
-        is being called in another thread.
+        specific exceptions of the <a class="link" href="io_context/restart.html" title="io_context::restart"><code class="computeroutput"><span class="identifier">restart</span><span class="special">()</span></code></a>
+        and <a class="link" href="execution_context/notify_fork.html" title="execution_context::notify_fork"><code class="computeroutput"><span class="identifier">notify_fork</span><span class="special">()</span></code></a>
+        functions. Calling <a class="link" href="io_context/restart.html" title="io_context::restart"><code class="computeroutput"><span class="identifier">restart</span><span class="special">()</span></code></a>
+        while there are unfinished <a class="link" href="io_context/run.html" title="io_context::run"><code class="computeroutput"><span class="identifier">run</span><span class="special">()</span></code></a>,
+        <a class="link" href="io_context/run_one.html" title="io_context::run_one"><code class="computeroutput"><span class="identifier">run_one</span><span class="special">()</span></code></a>, <a class="link" href="io_context/run_for.html" title="io_context::run_for"><code class="computeroutput"><span class="identifier">run_for</span><span class="special">()</span></code></a>,
+        <a class="link" href="io_context/run_until.html" title="io_context::run_until"><code class="computeroutput"><span class="identifier">run_until</span><span class="special">()</span></code></a>, <a class="link" href="io_context/poll.html" title="io_context::poll"><code class="computeroutput"><span class="identifier">poll</span><span class="special">()</span></code></a>
+        or <a class="link" href="io_context/poll_one.html" title="io_context::poll_one"><code class="computeroutput"><span class="identifier">poll_one</span><span class="special">()</span></code></a> calls results in undefined behaviour.
+        The <a class="link" href="execution_context/notify_fork.html" title="execution_context::notify_fork"><code class="computeroutput"><span class="identifier">notify_fork</span><span class="special">()</span></code></a>
+        function should not be called while any <a class="link" href="io_context.html" title="io_context"><code class="computeroutput"><span class="identifier">io_context</span></code></a> function, or any function
+        on an I/O object that is associated with the <a class="link" href="io_context.html" title="io_context"><code class="computeroutput"><span class="identifier">io_context</span></code></a>, is being called in another
+        thread.
       </p>
 <h5>
 <a name="asio.reference.io_context.h5"></a>
-        <span><a name="asio.reference.io_context.synchronous_and_asynchronous_operations"></a></span><a class="link" href="io_context.html#asio.reference.io_context.synchronous_and_asynchronous_operations">Synchronous
+        <span class="phrase"><a name="asio.reference.io_context.synchronous_and_asynchronous_operations"></a></span><a class="link" href="io_context.html#asio.reference.io_context.synchronous_and_asynchronous_operations">Synchronous
         and asynchronous operations</a>
       </h5>
 <p>
         Synchronous operations on I/O objects implicitly run the <a class="link" href="io_context.html" title="io_context"><code class="computeroutput"><span class="identifier">io_context</span></code></a> object for an individual
         operation. The <a class="link" href="io_context.html" title="io_context"><code class="computeroutput"><span class="identifier">io_context</span></code></a>
-        functions <code class="computeroutput"><span class="identifier">run</span><span class="special">()</span></code>,
-        <code class="computeroutput"><span class="identifier">run_one</span><span class="special">()</span></code>,
-        <code class="computeroutput"><span class="identifier">run_for</span><span class="special">()</span></code>,
-        <code class="computeroutput"><span class="identifier">run_until</span><span class="special">()</span></code>,
-        <code class="computeroutput"><span class="identifier">poll</span><span class="special">()</span></code>
-        or <code class="computeroutput"><span class="identifier">poll_one</span><span class="special">()</span></code>
+        functions <a class="link" href="io_context/run.html" title="io_context::run"><code class="computeroutput"><span class="identifier">run</span><span class="special">()</span></code></a>, <a class="link" href="io_context/run_one.html" title="io_context::run_one"><code class="computeroutput"><span class="identifier">run_one</span><span class="special">()</span></code></a>,
+        <a class="link" href="io_context/run_for.html" title="io_context::run_for"><code class="computeroutput"><span class="identifier">run_for</span><span class="special">()</span></code></a>, <a class="link" href="io_context/run_until.html" title="io_context::run_until"><code class="computeroutput"><span class="identifier">run_until</span><span class="special">()</span></code></a>,
+        <a class="link" href="io_context/poll.html" title="io_context::poll"><code class="computeroutput"><span class="identifier">poll</span><span class="special">()</span></code></a> or <a class="link" href="io_context/poll_one.html" title="io_context::poll_one"><code class="computeroutput"><span class="identifier">poll_one</span><span class="special">()</span></code></a>
         must be called for the <a class="link" href="io_context.html" title="io_context"><code class="computeroutput"><span class="identifier">io_context</span></code></a> to perform asynchronous
         operations on behalf of a C++ program. Notification that an asynchronous
         operation has completed is delivered by invocation of the associated handler.
         Handlers are invoked only by a thread that is currently calling any overload
-        of <code class="computeroutput"><span class="identifier">run</span><span class="special">()</span></code>,
-        <code class="computeroutput"><span class="identifier">run_one</span><span class="special">()</span></code>,
-        <code class="computeroutput"><span class="identifier">run_for</span><span class="special">()</span></code>,
-        <code class="computeroutput"><span class="identifier">run_until</span><span class="special">()</span></code>,
-        <code class="computeroutput"><span class="identifier">poll</span><span class="special">()</span></code>
-        or <code class="computeroutput"><span class="identifier">poll_one</span><span class="special">()</span></code>
+        of <a class="link" href="io_context/run.html" title="io_context::run"><code class="computeroutput"><span class="identifier">run</span><span class="special">()</span></code></a>, <a class="link" href="io_context/run_one.html" title="io_context::run_one"><code class="computeroutput"><span class="identifier">run_one</span><span class="special">()</span></code></a>,
+        <a class="link" href="io_context/run_for.html" title="io_context::run_for"><code class="computeroutput"><span class="identifier">run_for</span><span class="special">()</span></code></a>, <a class="link" href="io_context/run_until.html" title="io_context::run_until"><code class="computeroutput"><span class="identifier">run_until</span><span class="special">()</span></code></a>,
+        <a class="link" href="io_context/poll.html" title="io_context::poll"><code class="computeroutput"><span class="identifier">poll</span><span class="special">()</span></code></a> or <a class="link" href="io_context/poll_one.html" title="io_context::poll_one"><code class="computeroutput"><span class="identifier">poll_one</span><span class="special">()</span></code></a>
         for the <a class="link" href="io_context.html" title="io_context"><code class="computeroutput"><span class="identifier">io_context</span></code></a>.
       </p>
 <h5>
 <a name="asio.reference.io_context.h6"></a>
-        <span><a name="asio.reference.io_context.effect_of_exceptions_thrown_from_handlers"></a></span><a class="link" href="io_context.html#asio.reference.io_context.effect_of_exceptions_thrown_from_handlers">Effect
+        <span class="phrase"><a name="asio.reference.io_context.effect_of_exceptions_thrown_from_handlers"></a></span><a class="link" href="io_context.html#asio.reference.io_context.effect_of_exceptions_thrown_from_handlers">Effect
         of exceptions thrown from handlers</a>
       </h5>
 <p>
         If an exception is thrown from a handler, the exception is allowed to propagate
-        through the throwing thread's invocation of <code class="computeroutput"><span class="identifier">run</span><span class="special">()</span></code>, <code class="computeroutput"><span class="identifier">run_one</span><span class="special">()</span></code>, <code class="computeroutput"><span class="identifier">run_for</span><span class="special">()</span></code>, <code class="computeroutput"><span class="identifier">run_until</span><span class="special">()</span></code>, <code class="computeroutput"><span class="identifier">poll</span><span class="special">()</span></code> or <code class="computeroutput"><span class="identifier">poll_one</span><span class="special">()</span></code>. No other threads that are calling any
-        of these functions are affected. It is then the responsibility of the application
-        to catch the exception.
+        through the throwing thread's invocation of <a class="link" href="io_context/run.html" title="io_context::run"><code class="computeroutput"><span class="identifier">run</span><span class="special">()</span></code></a>,
+        <a class="link" href="io_context/run_one.html" title="io_context::run_one"><code class="computeroutput"><span class="identifier">run_one</span><span class="special">()</span></code></a>, <a class="link" href="io_context/run_for.html" title="io_context::run_for"><code class="computeroutput"><span class="identifier">run_for</span><span class="special">()</span></code></a>,
+        <a class="link" href="io_context/run_until.html" title="io_context::run_until"><code class="computeroutput"><span class="identifier">run_until</span><span class="special">()</span></code></a>, <a class="link" href="io_context/poll.html" title="io_context::poll"><code class="computeroutput"><span class="identifier">poll</span><span class="special">()</span></code></a>
+        or <a class="link" href="io_context/poll_one.html" title="io_context::poll_one"><code class="computeroutput"><span class="identifier">poll_one</span><span class="special">()</span></code></a>. No other threads that are calling
+        any of these functions are affected. It is then the responsibility of the
+        application to catch the exception.
       </p>
 <p>
-        After the exception has been caught, the <code class="computeroutput"><span class="identifier">run</span><span class="special">()</span></code>, <code class="computeroutput"><span class="identifier">run_one</span><span class="special">()</span></code>, <code class="computeroutput"><span class="identifier">run_for</span><span class="special">()</span></code>, <code class="computeroutput"><span class="identifier">run_until</span><span class="special">()</span></code>, <code class="computeroutput"><span class="identifier">poll</span><span class="special">()</span></code> or <code class="computeroutput"><span class="identifier">poll_one</span><span class="special">()</span></code> call may be restarted <span class="emphasis"><em>without</em></span>
-        the need for an intervening call to <code class="computeroutput"><span class="identifier">restart</span><span class="special">()</span></code>. This allows the thread to rejoin the
-        <a class="link" href="io_context.html" title="io_context"><code class="computeroutput"><span class="identifier">io_context</span></code></a>
-        object's thread pool without impacting any other threads in the pool.
+        After the exception has been caught, the <a class="link" href="io_context/run.html" title="io_context::run"><code class="computeroutput"><span class="identifier">run</span><span class="special">()</span></code></a>,
+        <a class="link" href="io_context/run_one.html" title="io_context::run_one"><code class="computeroutput"><span class="identifier">run_one</span><span class="special">()</span></code></a>, <a class="link" href="io_context/run_for.html" title="io_context::run_for"><code class="computeroutput"><span class="identifier">run_for</span><span class="special">()</span></code></a>,
+        <a class="link" href="io_context/run_until.html" title="io_context::run_until"><code class="computeroutput"><span class="identifier">run_until</span><span class="special">()</span></code></a>, <a class="link" href="io_context/poll.html" title="io_context::poll"><code class="computeroutput"><span class="identifier">poll</span><span class="special">()</span></code></a>
+        or <a class="link" href="io_context/poll_one.html" title="io_context::poll_one"><code class="computeroutput"><span class="identifier">poll_one</span><span class="special">()</span></code></a> call may be restarted <span class="emphasis"><em>without</em></span>
+        the need for an intervening call to <a class="link" href="io_context/restart.html" title="io_context::restart"><code class="computeroutput"><span class="identifier">restart</span><span class="special">()</span></code></a>.
+        This allows the thread to rejoin the <a class="link" href="io_context.html" title="io_context"><code class="computeroutput"><span class="identifier">io_context</span></code></a> object's thread pool
+        without impacting any other threads in the pool.
       </p>
 <p>
         For example:
@@ -640,7 +539,7 @@
 </pre>
 <h5>
 <a name="asio.reference.io_context.h7"></a>
-        <span><a name="asio.reference.io_context.submitting_arbitrary_tasks_to_the_io_context"></a></span><a class="link" href="io_context.html#asio.reference.io_context.submitting_arbitrary_tasks_to_the_io_context">Submitting
+        <span class="phrase"><a name="asio.reference.io_context.submitting_arbitrary_tasks_to_the_io_context"></a></span><a class="link" href="io_context.html#asio.reference.io_context.submitting_arbitrary_tasks_to_the_io_context">Submitting
         arbitrary tasks to the io_context</a>
       </h5>
 <p>
@@ -673,14 +572,14 @@
 </pre>
 <h5>
 <a name="asio.reference.io_context.h8"></a>
-        <span><a name="asio.reference.io_context.stopping_the_io_context_from_running_out_of_work"></a></span><a class="link" href="io_context.html#asio.reference.io_context.stopping_the_io_context_from_running_out_of_work">Stopping
+        <span class="phrase"><a name="asio.reference.io_context.stopping_the_io_context_from_running_out_of_work"></a></span><a class="link" href="io_context.html#asio.reference.io_context.stopping_the_io_context_from_running_out_of_work">Stopping
         the io_context from running out of work</a>
       </h5>
 <p>
-        Some applications may need to prevent an <a class="link" href="io_context.html" title="io_context"><code class="computeroutput"><span class="identifier">io_context</span></code></a> object's <code class="computeroutput"><span class="identifier">run</span><span class="special">()</span></code> call
-        from returning when there is no more work to do. For example, the <a class="link" href="io_context.html" title="io_context"><code class="computeroutput"><span class="identifier">io_context</span></code></a> may be being run in a
-        background thread that is launched prior to the application's asynchronous
-        operations. The <code class="computeroutput"><span class="identifier">run</span><span class="special">()</span></code>
+        Some applications may need to prevent an <a class="link" href="io_context.html" title="io_context"><code class="computeroutput"><span class="identifier">io_context</span></code></a> object's <a class="link" href="io_context/run.html" title="io_context::run"><code class="computeroutput"><span class="identifier">run</span><span class="special">()</span></code></a>
+        call from returning when there is no more work to do. For example, the <a class="link" href="io_context.html" title="io_context"><code class="computeroutput"><span class="identifier">io_context</span></code></a>
+        may be being run in a background thread that is launched prior to the application's
+        asynchronous operations. The <a class="link" href="io_context/run.html" title="io_context::run"><code class="computeroutput"><span class="identifier">run</span><span class="special">()</span></code></a>
         call may be kept running by using the <a class="link" href="make_work_guard.html" title="make_work_guard"><code class="computeroutput"><span class="identifier">make_work_guard</span></code></a> function to create
         an object of type asio::executor_work_guard&lt;io_context::executor_type&gt;:
       </p>
@@ -690,9 +589,10 @@
 <span class="special">...</span>
 </pre>
 <p>
-        To effect a shutdown, the application will then need to call the <a class="link" href="io_context.html" title="io_context"><code class="computeroutput"><span class="identifier">io_context</span></code></a> object's <code class="computeroutput"><span class="identifier">stop</span><span class="special">()</span></code>
-        member function. This will cause the <a class="link" href="io_context.html" title="io_context"><code class="computeroutput"><span class="identifier">io_context</span></code></a> <code class="computeroutput"><span class="identifier">run</span><span class="special">()</span></code> call to return as soon as possible, abandoning
-        unfinished operations and without permitting ready handlers to be dispatched.
+        To effect a shutdown, the application will then need to call the <a class="link" href="io_context.html" title="io_context"><code class="computeroutput"><span class="identifier">io_context</span></code></a> object's <a class="link" href="io_context/stop.html" title="io_context::stop"><code class="computeroutput"><span class="identifier">stop</span><span class="special">()</span></code></a>
+        member function. This will cause the <a class="link" href="io_context.html" title="io_context"><code class="computeroutput"><span class="identifier">io_context</span></code></a> <a class="link" href="io_context/run.html" title="io_context::run"><code class="computeroutput"><span class="identifier">run</span><span class="special">()</span></code></a>
+        call to return as soon as possible, abandoning unfinished operations and
+        without permitting ready handlers to be dispatched.
       </p>
 <p>
         Alternatively, if the application requires that all operations and handlers
@@ -706,7 +606,7 @@
 </pre>
 <h5>
 <a name="asio.reference.io_context.h9"></a>
-        <span><a name="asio.reference.io_context.requirements"></a></span><a class="link" href="io_context.html#asio.reference.io_context.requirements">Requirements</a>
+        <span class="phrase"><a name="asio.reference.io_context.requirements"></a></span><a class="link" href="io_context.html#asio.reference.io_context.requirements">Requirements</a>
       </h5>
 <p>
         <span class="emphasis"><em>Header: </em></span><code class="literal">asio/io_context.hpp</code>
@@ -715,17 +615,15 @@
         <span class="emphasis"><em>Convenience header: </em></span><code class="literal">asio.hpp</code>
       </p>
 </div>
-<table xmlns:rev="http://www.cs.rpi.edu/~gregod/boost/tools/doc/revision" width="100%"><tr>
-<td align="left"></td>
-<td align="right"><div class="copyright-footer">Copyright © 2003-2022 Christopher M. Kohlhoff<p>
+<div class="copyright-footer">Copyright © 2003-2026 Christopher
+      M. Kohlhoff<p>
         Distributed under the Boost Software License, Version 1.0. (See accompanying
         file LICENSE_1_0.txt or copy at <a href="http://www.boost.org/LICENSE_1_0.txt" target="_top">http://www.boost.org/LICENSE_1_0.txt</a>)
       </p>
-</div></td>
-</tr></table>
+</div>
 <hr>
 <div class="spirit-nav">
-<a accesskey="p" href="invalid_service_owner/invalid_service_owner.html"><img src="../../prev.png" alt="Prev"></a><a accesskey="u" href="../reference.html"><img src="../../up.png" alt="Up"></a><a accesskey="h" href="../../index.html"><img src="../../home.png" alt="Home"></a><a accesskey="n" href="io_context/add_service.html"><img src="../../next.png" alt="Next"></a>
+<a accesskey="p" href="invalid_service_owner/invalid_service_owner.html"><img src="../../prev.png" alt="Prev"></a><a accesskey="u" href="../reference.html"><img src="../../up.png" alt="Up"></a><a accesskey="h" href="../../index.html"><img src="../../home.png" alt="Home"></a><a accesskey="n" href="io_context/count_type.html"><img src="../../next.png" alt="Next"></a>
 </div>
 </body>
 </html>

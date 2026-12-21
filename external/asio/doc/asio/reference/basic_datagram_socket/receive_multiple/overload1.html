@@ -1,0 +1,102 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>basic_datagram_socket::receive_multiple (1 of 6 overloads)</title>
+<link rel="stylesheet" href="../../../../boostbook.css" type="text/css">
+<meta name="generator" content="DocBook XSL Stylesheets Vsnapshot">
+<link rel="home" href="../../../../index.html" title="Asio">
+<link rel="up" href="../receive_multiple.html" title="basic_datagram_socket::receive_multiple">
+<link rel="prev" href="../receive_multiple.html" title="basic_datagram_socket::receive_multiple">
+<link rel="next" href="overload2.html" title="basic_datagram_socket::receive_multiple (2 of 6 overloads)">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table cellpadding="2" width="100%"><tr><td valign="top"><img alt="asio C++ library" width="250" height="60" src="../../../../asio.png"></td></tr></table>
+<hr>
+<div class="spirit-nav">
+<a accesskey="p" href="../receive_multiple.html"><img src="../../../../prev.png" alt="Prev"></a><a accesskey="u" href="../receive_multiple.html"><img src="../../../../up.png" alt="Up"></a><a accesskey="h" href="../../../../index.html"><img src="../../../../home.png" alt="Home"></a><a accesskey="n" href="overload2.html"><img src="../../../../next.png" alt="Next"></a>
+</div>
+<div class="section">
+<div class="titlepage"><div><div><h5 class="title">
+<a name="asio.reference.basic_datagram_socket.receive_multiple.overload1"></a><a class="link" href="overload1.html" title="basic_datagram_socket::receive_multiple (1 of 6 overloads)">basic_datagram_socket::receive_multiple
+          (1 of 6 overloads)</a>
+</h5></div></div></div>
+<p>
+            Receive multiple datagrams on a connected socket.
+          </p>
+<pre class="programlisting"><span class="keyword">template</span><span class="special">&lt;</span>
+    <span class="keyword">typename</span> <a class="link" href="../../MutableBufferSequences.html" title="Mutable buffer sequences requirements">MutableBufferSequences</a><span class="special">,</span>
+    <span class="keyword">typename</span> <a class="link" href="../../MutableSizeSequence.html" title="Mutable size sequence requirements">MutableSizeSequence</a><span class="special">&gt;</span>
+<span class="identifier">std</span><span class="special">::</span><span class="identifier">size_t</span> <span class="identifier">receive_multiple</span><span class="special">(</span>
+    <span class="identifier">MutableBufferSequences</span> <span class="special">&amp;&amp;</span> <span class="identifier">buffer_sequences</span><span class="special">,</span>
+    <span class="identifier">MutableSizeSequence</span> <span class="special">&amp;&amp;</span> <span class="identifier">sizes</span><span class="special">);</span>
+</pre>
+<p>
+            This function is used to receive multiple datagrams on the datagram socket.
+            The function call will block until one or more datagrams have been received
+            successfully or an error occurs. The number of datagrams transferred
+            may be less than the length of the shortest range.
+          </p>
+<h6>
+<a name="asio.reference.basic_datagram_socket.receive_multiple.overload1.h0"></a>
+            <span class="phrase"><a name="asio.reference.basic_datagram_socket.receive_multiple.overload1.parameters"></a></span><a class="link" href="overload1.html#asio.reference.basic_datagram_socket.receive_multiple.overload1.parameters">Parameters</a>
+          </h6>
+<div class="variablelist">
+<p class="title"><b></b></p>
+<dl class="variablelist">
+<dt><span class="term">buffer_sequences</span></dt>
+<dd><p>
+                  A forward range of mutable buffer sequences, one per datagram,
+                  into which the data will be received.
+                </p></dd>
+<dt><span class="term">sizes</span></dt>
+<dd><p>
+                  A forward range of <code class="computeroutput"><span class="identifier">std</span><span class="special">::</span><span class="identifier">size_t</span></code>,
+                  one per datagram, into which the number of bytes received in each
+                  datagram is written.
+                </p></dd>
+</dl>
+</div>
+<h6>
+<a name="asio.reference.basic_datagram_socket.receive_multiple.overload1.h1"></a>
+            <span class="phrase"><a name="asio.reference.basic_datagram_socket.receive_multiple.overload1.return_value"></a></span><a class="link" href="overload1.html#asio.reference.basic_datagram_socket.receive_multiple.overload1.return_value">Return
+            Value</a>
+          </h6>
+<p>
+            The number of datagrams received.
+          </p>
+<h6>
+<a name="asio.reference.basic_datagram_socket.receive_multiple.overload1.h2"></a>
+            <span class="phrase"><a name="asio.reference.basic_datagram_socket.receive_multiple.overload1.exceptions"></a></span><a class="link" href="overload1.html#asio.reference.basic_datagram_socket.receive_multiple.overload1.exceptions">Exceptions</a>
+          </h6>
+<div class="variablelist">
+<p class="title"><b></b></p>
+<dl class="variablelist">
+<dt><span class="term">asio::system_error</span></dt>
+<dd><p>
+                  Thrown on failure.
+                </p></dd>
+</dl>
+</div>
+<h6>
+<a name="asio.reference.basic_datagram_socket.receive_multiple.overload1.h3"></a>
+            <span class="phrase"><a name="asio.reference.basic_datagram_socket.receive_multiple.overload1.remarks"></a></span><a class="link" href="overload1.html#asio.reference.basic_datagram_socket.receive_multiple.overload1.remarks">Remarks</a>
+          </h6>
+<p>
+            The receive_multiple operation can only be used with a connected socket.
+            Use the receive_from_multiple function to receive data on an unconnected
+            datagram socket.
+          </p>
+</div>
+<div class="copyright-footer">Copyright © 2003-2026 Christopher
+      M. Kohlhoff<p>
+        Distributed under the Boost Software License, Version 1.0. (See accompanying
+        file LICENSE_1_0.txt or copy at <a href="http://www.boost.org/LICENSE_1_0.txt" target="_top">http://www.boost.org/LICENSE_1_0.txt</a>)
+      </p>
+</div>
+<hr>
+<div class="spirit-nav">
+<a accesskey="p" href="../receive_multiple.html"><img src="../../../../prev.png" alt="Prev"></a><a accesskey="u" href="../receive_multiple.html"><img src="../../../../up.png" alt="Up"></a><a accesskey="h" href="../../../../index.html"><img src="../../../../home.png" alt="Home"></a><a accesskey="n" href="overload2.html"><img src="../../../../next.png" alt="Next"></a>
+</div>
+</body>
+</html>

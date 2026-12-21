@@ -3,17 +3,18 @@
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <title>basic_datagram_socket</title>
 <link rel="stylesheet" href="../../boostbook.css" type="text/css">
-<meta name="generator" content="DocBook XSL Stylesheets V1.75.2">
+<meta name="generator" content="DocBook XSL Stylesheets Vsnapshot">
 <link rel="home" href="../../index.html" title="Asio">
 <link rel="up" href="../reference.html" title="Reference">
-<link rel="prev" href="bad_executor/what.html" title="bad_executor::what">
+<link rel="prev" href="basic_concurrent_channel__rebind_executor/other.html" title="basic_concurrent_channel::rebind_executor::other">
 <link rel="next" href="basic_datagram_socket/assign.html" title="basic_datagram_socket::assign">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
 <table cellpadding="2" width="100%"><tr><td valign="top"><img alt="asio C++ library" width="250" height="60" src="../../asio.png"></td></tr></table>
 <hr>
 <div class="spirit-nav">
-<a accesskey="p" href="bad_executor/what.html"><img src="../../prev.png" alt="Prev"></a><a accesskey="u" href="../reference.html"><img src="../../up.png" alt="Up"></a><a accesskey="h" href="../../index.html"><img src="../../home.png" alt="Home"></a><a accesskey="n" href="basic_datagram_socket/assign.html"><img src="../../next.png" alt="Next"></a>
+<a accesskey="p" href="basic_concurrent_channel__rebind_executor/other.html"><img src="../../prev.png" alt="Prev"></a><a accesskey="u" href="../reference.html"><img src="../../up.png" alt="Up"></a><a accesskey="h" href="../../index.html"><img src="../../home.png" alt="Home"></a><a accesskey="n" href="basic_datagram_socket/assign.html"><img src="../../next.png" alt="Next"></a>
 </div>
 <div class="section">
 <div class="titlepage"><div><div><h3 class="title">
@@ -27,13 +28,13 @@
       </p>
 <pre class="programlisting"><span class="keyword">template</span><span class="special">&lt;</span>
     <span class="keyword">typename</span> <a class="link" href="Protocol.html" title="Protocol requirements">Protocol</a><span class="special">,</span>
-    <span class="keyword">typename</span> <a class="link" href="Executor1.html" title="Executor requirements">Executor</a><span class="special">&gt;</span>
+    <span class="keyword">typename</span> <a class="link" href="Executor1.html" title="Executor requirements">Executor</a> <span class="special">=</span> <span class="identifier">any_io_executor</span><span class="special">&gt;</span>
 <span class="keyword">class</span> <span class="identifier">basic_datagram_socket</span> <span class="special">:</span>
   <span class="keyword">public</span> <span class="identifier">basic_socket</span><span class="special">&lt;</span> <span class="identifier">Protocol</span><span class="special">,</span> <span class="identifier">Executor</span> <span class="special">&gt;</span>
 </pre>
 <h5>
 <a name="asio.reference.basic_datagram_socket.h0"></a>
-        <span><a name="asio.reference.basic_datagram_socket.types"></a></span><a class="link" href="basic_datagram_socket.html#asio.reference.basic_datagram_socket.types">Types</a>
+        <span class="phrase"><a name="asio.reference.basic_datagram_socket.types"></a></span><a class="link" href="basic_datagram_socket.html#asio.reference.basic_datagram_socket.types">Types</a>
       </h5>
 <div class="informaltable"><table class="table">
 <colgroup>
@@ -99,6 +100,18 @@
 <td>
                 <p>
                   Socket option to enable socket-level debugging.
+                </p>
+              </td>
+</tr>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="basic_datagram_socket/descriptor_name.html" title="basic_datagram_socket::descriptor_name"><span class="bold"><strong>descriptor_name</strong></span></a>
+                </p>
+              </td>
+<td>
+                <p>
+                  I/O control command to name the socket for the reactor.
                 </p>
               </td>
 </tr>
@@ -304,7 +317,7 @@
               </td>
 <td>
                 <p>
-                  Different ways a socket may be shutdown.
+                  Different ways a socket may be shut down.
                 </p>
               </td>
 </tr>
@@ -324,7 +337,7 @@
 </table></div>
 <h5>
 <a name="asio.reference.basic_datagram_socket.h1"></a>
-        <span><a name="asio.reference.basic_datagram_socket.member_functions"></a></span><a class="link" href="basic_datagram_socket.html#asio.reference.basic_datagram_socket.member_functions">Member Functions</a>
+        <span class="phrase"><a name="asio.reference.basic_datagram_socket.member_functions"></a></span><a class="link" href="basic_datagram_socket.html#asio.reference.basic_datagram_socket.member_functions">Member Functions</a>
       </h5>
 <div class="informaltable"><table class="table">
 <colgroup>
@@ -395,6 +408,34 @@
 <tr>
 <td>
                 <p>
+                  <a class="link" href="basic_datagram_socket/async_receive_from_multiple.html" title="basic_datagram_socket::async_receive_from_multiple"><span class="bold"><strong>async_receive_from_multiple</strong></span></a>
+                </p>
+              </td>
+<td>
+                <p>
+                  Start an asynchronous receive of multiple datagrams with their
+                  senders. <br> <span class="silver"> —</span><br> Start an asynchronous receive of datagrams
+                  with their senders and flags.
+                </p>
+              </td>
+</tr>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="basic_datagram_socket/async_receive_multiple.html" title="basic_datagram_socket::async_receive_multiple"><span class="bold"><strong>async_receive_multiple</strong></span></a>
+                </p>
+              </td>
+<td>
+                <p>
+                  Start an asynchronous receive of multiple datagrams on a connected
+                  socket. <br> <span class="silver"> —</span><br> Start an asynchronous receive of multiple
+                  datagrams and their flags.
+                </p>
+              </td>
+</tr>
+<tr>
+<td>
+                <p>
                   <a class="link" href="basic_datagram_socket/async_send.html" title="basic_datagram_socket::async_send"><span class="bold"><strong>async_send</strong></span></a>
                 </p>
               </td>
@@ -407,12 +448,37 @@
 <tr>
 <td>
                 <p>
+                  <a class="link" href="basic_datagram_socket/async_send_multiple.html" title="basic_datagram_socket::async_send_multiple"><span class="bold"><strong>async_send_multiple</strong></span></a>
+                </p>
+              </td>
+<td>
+                <p>
+                  Start an asynchronous send of multiple datagrams on a connected
+                  socket.
+                </p>
+              </td>
+</tr>
+<tr>
+<td>
+                <p>
                   <a class="link" href="basic_datagram_socket/async_send_to.html" title="basic_datagram_socket::async_send_to"><span class="bold"><strong>async_send_to</strong></span></a>
                 </p>
               </td>
 <td>
                 <p>
                   Start an asynchronous send.
+                </p>
+              </td>
+</tr>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="basic_datagram_socket/async_send_to_multiple.html" title="basic_datagram_socket::async_send_to_multiple"><span class="bold"><strong>async_send_to_multiple</strong></span></a>
+                </p>
+              </td>
+<td>
+                <p>
+                  Start an asynchronous send of multiple datagrams to the endpoints.
                 </p>
               </td>
 </tr>
@@ -683,6 +749,33 @@
 <tr>
 <td>
                 <p>
+                  <a class="link" href="basic_datagram_socket/receive_from_multiple.html" title="basic_datagram_socket::receive_from_multiple"><span class="bold"><strong>receive_from_multiple</strong></span></a>
+                </p>
+              </td>
+<td>
+                <p>
+                  Receive multiple datagrams with the endpoints of the senders.
+                  <br> <span class="silver"> —</span><br> Receive multiple datagrams and their flags with the
+                  sender endpoints.
+                </p>
+              </td>
+</tr>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="basic_datagram_socket/receive_multiple.html" title="basic_datagram_socket::receive_multiple"><span class="bold"><strong>receive_multiple</strong></span></a>
+                </p>
+              </td>
+<td>
+                <p>
+                  Receive multiple datagrams on a connected socket. <br> <span class="silver"> —</span><br>
+                  Receive multiple datagrams and their flags on a connected socket.
+                </p>
+              </td>
+</tr>
+<tr>
+<td>
+                <p>
                   <a class="link" href="basic_datagram_socket/release.html" title="basic_datagram_socket::release"><span class="bold"><strong>release</strong></span></a>
                 </p>
               </td>
@@ -719,12 +812,36 @@
 <tr>
 <td>
                 <p>
+                  <a class="link" href="basic_datagram_socket/send_multiple.html" title="basic_datagram_socket::send_multiple"><span class="bold"><strong>send_multiple</strong></span></a>
+                </p>
+              </td>
+<td>
+                <p>
+                  Send multiple datagrams on a connected socket.
+                </p>
+              </td>
+</tr>
+<tr>
+<td>
+                <p>
                   <a class="link" href="basic_datagram_socket/send_to.html" title="basic_datagram_socket::send_to"><span class="bold"><strong>send_to</strong></span></a>
                 </p>
               </td>
 <td>
                 <p>
                   Send a datagram to the specified endpoint.
+                </p>
+              </td>
+</tr>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="basic_datagram_socket/send_to_multiple.html" title="basic_datagram_socket::send_to_multiple"><span class="bold"><strong>send_to_multiple</strong></span></a>
+                </p>
+              </td>
+<td>
+                <p>
+                  Send multiple datagrams to the specified endpoints.
                 </p>
               </td>
 </tr>
@@ -781,7 +898,7 @@
 </table></div>
 <h5>
 <a name="asio.reference.basic_datagram_socket.h2"></a>
-        <span><a name="asio.reference.basic_datagram_socket.data_members"></a></span><a class="link" href="basic_datagram_socket.html#asio.reference.basic_datagram_socket.data_members">Data
+        <span class="phrase"><a name="asio.reference.basic_datagram_socket.data_members"></a></span><a class="link" href="basic_datagram_socket.html#asio.reference.basic_datagram_socket.data_members">Data
         Members</a>
       </h5>
 <div class="informaltable"><table class="table">
@@ -802,19 +919,6 @@
               </th>
 </tr></thead>
 <tbody>
-<tr>
-<td>
-                <p>
-                  <a class="link" href="basic_datagram_socket/max_connections.html" title="basic_datagram_socket::max_connections"><span class="bold"><strong>max_connections</strong></span></a> <span class="silver">[static]</span>
-                </p>
-              </td>
-<td>
-                <p>
-                  (Deprecated: Use max_listen_connections.) The maximum length of
-                  the queue of pending incoming connections.
-                </p>
-              </td>
-</tr>
 <tr>
 <td>
                 <p>
@@ -884,7 +988,7 @@
       </p>
 <h5>
 <a name="asio.reference.basic_datagram_socket.h3"></a>
-        <span><a name="asio.reference.basic_datagram_socket.thread_safety"></a></span><a class="link" href="basic_datagram_socket.html#asio.reference.basic_datagram_socket.thread_safety">Thread
+        <span class="phrase"><a name="asio.reference.basic_datagram_socket.thread_safety"></a></span><a class="link" href="basic_datagram_socket.html#asio.reference.basic_datagram_socket.thread_safety">Thread
         Safety</a>
       </h5>
 <p>
@@ -905,7 +1009,7 @@
       </p>
 <h5>
 <a name="asio.reference.basic_datagram_socket.h4"></a>
-        <span><a name="asio.reference.basic_datagram_socket.requirements"></a></span><a class="link" href="basic_datagram_socket.html#asio.reference.basic_datagram_socket.requirements">Requirements</a>
+        <span class="phrase"><a name="asio.reference.basic_datagram_socket.requirements"></a></span><a class="link" href="basic_datagram_socket.html#asio.reference.basic_datagram_socket.requirements">Requirements</a>
       </h5>
 <p>
         <span class="emphasis"><em>Header: </em></span><code class="literal">asio/basic_datagram_socket.hpp</code>
@@ -914,17 +1018,15 @@
         <span class="emphasis"><em>Convenience header: </em></span><code class="literal">asio.hpp</code>
       </p>
 </div>
-<table xmlns:rev="http://www.cs.rpi.edu/~gregod/boost/tools/doc/revision" width="100%"><tr>
-<td align="left"></td>
-<td align="right"><div class="copyright-footer">Copyright © 2003-2022 Christopher M. Kohlhoff<p>
+<div class="copyright-footer">Copyright © 2003-2026 Christopher
+      M. Kohlhoff<p>
         Distributed under the Boost Software License, Version 1.0. (See accompanying
         file LICENSE_1_0.txt or copy at <a href="http://www.boost.org/LICENSE_1_0.txt" target="_top">http://www.boost.org/LICENSE_1_0.txt</a>)
       </p>
-</div></td>
-</tr></table>
+</div>
 <hr>
 <div class="spirit-nav">
-<a accesskey="p" href="bad_executor/what.html"><img src="../../prev.png" alt="Prev"></a><a accesskey="u" href="../reference.html"><img src="../../up.png" alt="Up"></a><a accesskey="h" href="../../index.html"><img src="../../home.png" alt="Home"></a><a accesskey="n" href="basic_datagram_socket/assign.html"><img src="../../next.png" alt="Next"></a>
+<a accesskey="p" href="basic_concurrent_channel__rebind_executor/other.html"><img src="../../prev.png" alt="Prev"></a><a accesskey="u" href="../reference.html"><img src="../../up.png" alt="Up"></a><a accesskey="h" href="../../index.html"><img src="../../home.png" alt="Home"></a><a accesskey="n" href="basic_datagram_socket/assign.html"><img src="../../next.png" alt="Next"></a>
 </div>
 </body>
 </html>

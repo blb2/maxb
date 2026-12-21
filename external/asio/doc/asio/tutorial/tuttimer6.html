@@ -1,0 +1,128 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Timer.6 - Using completion tokens</title>
+<link rel="stylesheet" href="../../boostbook.css" type="text/css">
+<meta name="generator" content="DocBook XSL Stylesheets Vsnapshot">
+<link rel="home" href="../../index.html" title="Asio">
+<link rel="up" href="../tutorial.html" title="Tutorial">
+<link rel="prev" href="tuttimer5/src.html" title="Source listing for Timer.5">
+<link rel="next" href="tuttimer6/src.html" title="Source listing for Timer.6">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table cellpadding="2" width="100%"><tr><td valign="top"><img alt="asio C++ library" width="250" height="60" src="../../asio.png"></td></tr></table>
+<hr>
+<div class="spirit-nav">
+<a accesskey="p" href="tuttimer5/src.html"><img src="../../prev.png" alt="Prev"></a><a accesskey="u" href="../tutorial.html"><img src="../../up.png" alt="Up"></a><a accesskey="h" href="../../index.html"><img src="../../home.png" alt="Home"></a><a accesskey="n" href="tuttimer6/src.html"><img src="../../next.png" alt="Next"></a>
+</div>
+<div class="section">
+<div class="titlepage"><div><div><h3 class="title">
+<a name="asio.tutorial.tuttimer6"></a><a class="link" href="tuttimer6.html" title="Timer.6 - Using completion tokens">Timer.6 - Using completion tokens</a>
+</h3></div></div></div>
+<p>
+        This tutorial program returns to the asynchronous wait from tutorial Timer.2,
+        to show that a completion handler is only one of the ways in which the result
+        of an asynchronous operation may be delivered. The program should execute
+        identically to the tutorial program from tutorial Timer.2.
+      </p>
+<pre class="programlisting"><span class="special">#</span><span class="identifier">include</span> <span class="special">&lt;</span><span class="identifier">iostream</span><span class="special">&gt;</span>
+<span class="special">#</span><span class="identifier">include</span> <span class="special">&lt;</span><span class="identifier">asio</span><span class="special">.</span><span class="identifier">hpp</span><span class="special">&gt;</span>
+</pre>
+<p>
+        As in tutorial Timer.2, we define a function called <code class="computeroutput"><span class="identifier">print</span></code>
+        to be called when the asynchronous wait finishes.
+      </p>
+<pre class="programlisting"><span class="keyword">void</span> <span class="identifier">print</span><span class="special">(</span><span class="keyword">const</span> <span class="identifier">std</span><span class="special">::</span><span class="identifier">error_code</span><span class="special">&amp;</span> <span class="comment">/*e*/</span><span class="special">)</span>
+<span class="special">{</span>
+  <span class="identifier">std</span><span class="special">::</span><span class="identifier">cout</span> <span class="special">&lt;&lt;</span> <span class="string">"Hello, world!"</span> <span class="special">&lt;&lt;</span> <span class="identifier">std</span><span class="special">::</span><span class="identifier">endl</span><span class="special">;</span>
+<span class="special">}</span>
+
+<span class="keyword">int</span> <span class="identifier">main</span><span class="special">()</span>
+<span class="special">{</span>
+  <span class="identifier">asio</span><span class="special">::</span><span class="identifier">io_context</span> <span class="identifier">io</span><span class="special">;</span>
+
+  <span class="identifier">asio</span><span class="special">::</span><span class="identifier">steady_timer</span> <span class="identifier">t</span><span class="special">(</span><span class="identifier">io</span><span class="special">,</span> <span class="identifier">asio</span><span class="special">::</span><span class="identifier">chrono</span><span class="special">::</span><span class="identifier">seconds</span><span class="special">(</span><span class="number">5</span><span class="special">));</span>
+</pre>
+<p>
+        In tutorial Timer.2 we learnt that using asio's asynchronous functionality
+        means supplying a <a class="link" href="../overview/model/completion_tokens.html" title="Completion Tokens">completion
+        token</a>. The completion token is always the final argument to the initiating
+        function, and it determines both how the result is delivered and what the
+        initiating function returns. When we passed the <code class="computeroutput"><span class="identifier">print</span></code>
+        function to <a class="link" href="../reference/basic_waitable_timer/async_wait.html" title="basic_waitable_timer::async_wait">steady_timer::async_wait()</a>,
+        the completion token was the completion handler itself.
+      </p>
+<p>
+        In this program we pass the asio::eager completion token instead. The wait
+        is still started immediately, but <a class="link" href="../reference/basic_waitable_timer/async_wait.html" title="basic_waitable_timer::async_wait">steady_timer::async_wait()</a>
+        now returns an object that represents the wait in progress. The result of
+        the wait is held until we supply a completion handler.
+      </p>
+<pre class="programlisting">  <span class="keyword">auto</span> <span class="identifier">op</span> <span class="special">=</span> <span class="identifier">t</span><span class="special">.</span><span class="identifier">async_wait</span><span class="special">(</span><span class="identifier">asio</span><span class="special">::</span><span class="identifier">eager</span><span class="special">);</span>
+</pre>
+<p>
+        Next we invoke the returned object with the same <code class="computeroutput"><span class="identifier">print</span></code>
+        function. The object may only be invoked once, and it must be invoked as
+        an rvalue, so we use <code class="computeroutput"><span class="identifier">std</span><span class="special">::</span><span class="identifier">move</span></code>.
+        Nothing happens between the two calls in this program, but other work could
+        be done there while the wait is in progress.
+      </p>
+<pre class="programlisting">  <span class="identifier">std</span><span class="special">::</span><span class="identifier">move</span><span class="special">(</span><span class="identifier">op</span><span class="special">)(&amp;</span><span class="identifier">print</span><span class="special">);</span>
+</pre>
+<p>
+        Had we passed asio::deferred instead, the call to <a class="link" href="../reference/basic_waitable_timer/async_wait.html" title="basic_waitable_timer::async_wait">steady_timer::async_wait()</a>
+        would not have started the wait. It would instead return an object that starts
+        the wait when it is invoked with a completion token.
+      </p>
+<p>
+        There are many other kinds of <a class="link" href="../overview/model/completion_tokens.html" title="Completion Tokens">completion
+        token</a>, allowing the result to be delivered to a <a class="link" href="../reference/use_future.html" title="use_future">future</a>,
+        or to be waited for by a <a class="link" href="../reference/co_spawn.html" title="co_spawn">coroutine</a>,
+        for example. There are also <a class="link" href="../overview/composition/token_adapters.html" title="Completion Token Adapters">completion
+        token adapters</a>, which wrap another completion token to modify its
+        behaviour, such as to deliver an error into a <code class="computeroutput"><span class="identifier">std</span><span class="special">::</span><span class="identifier">error_code</span></code>
+        variable instead of throwing an exception, or to add a timeout to the operation.
+      </p>
+<p>
+        Most asynchronous operations in asio have a default completion token, which
+        is used when the completion token argument is omitted. This is normally asio::deferred,
+        so a call written as <code class="computeroutput"><span class="identifier">t</span><span class="special">.</span><span class="identifier">async_wait</span><span class="special">()</span></code>
+        returns a deferred operation. In tutorial Timer.7 you will see that a coroutine
+        is able to wait for such an operation directly.
+      </p>
+<p>
+        Finally, we call the asio::io_context::run() member function.
+      </p>
+<pre class="programlisting">  <span class="identifier">io</span><span class="special">.</span><span class="identifier">run</span><span class="special">();</span>
+
+  <span class="keyword">return</span> <span class="number">0</span><span class="special">;</span>
+<span class="special">}</span>
+</pre>
+<p>
+        See the <a class="link" href="tuttimer6/src.html" title="Source listing for Timer.6">full source listing</a>
+      </p>
+<p>
+        Return to the <a class="link" href="../tutorial.html" title="Tutorial">tutorial index</a>
+      </p>
+<p>
+        Previous: <a class="link" href="tuttimer5.html" title="Timer.5 - Synchronising completion handlers in multithreaded programs">Timer.5 - Synchronising
+        completion handlers in multithreaded programs</a>
+      </p>
+<p>
+        Next: <a class="link" href="tuttimer7.html" title="Timer.7 - Using a coroutine to implement a repeating timer">Timer.7 - Using a coroutine
+        to implement a repeating timer</a>
+      </p>
+</div>
+<div class="copyright-footer">Copyright © 2003-2026 Christopher
+      M. Kohlhoff<p>
+        Distributed under the Boost Software License, Version 1.0. (See accompanying
+        file LICENSE_1_0.txt or copy at <a href="http://www.boost.org/LICENSE_1_0.txt" target="_top">http://www.boost.org/LICENSE_1_0.txt</a>)
+      </p>
+</div>
+<hr>
+<div class="spirit-nav">
+<a accesskey="p" href="tuttimer5/src.html"><img src="../../prev.png" alt="Prev"></a><a accesskey="u" href="../tutorial.html"><img src="../../up.png" alt="Up"></a><a accesskey="h" href="../../index.html"><img src="../../home.png" alt="Home"></a><a accesskey="n" href="tuttimer6/src.html"><img src="../../next.png" alt="Next"></a>
+</div>
+</body>
+</html>

@@ -3,17 +3,18 @@
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <title>signal_set</title>
 <link rel="stylesheet" href="../../boostbook.css" type="text/css">
-<meta name="generator" content="DocBook XSL Stylesheets V1.75.2">
+<meta name="generator" content="DocBook XSL Stylesheets Vsnapshot">
 <link rel="home" href="../../index.html" title="Asio">
 <link rel="up" href="../reference.html" title="Reference">
 <link rel="prev" href="service_already_exists/service_already_exists.html" title="service_already_exists::service_already_exists">
-<link rel="next" href="socket_base.html" title="socket_base">
+<link rel="next" href="signal_set_base.html" title="signal_set_base">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
 <table cellpadding="2" width="100%"><tr><td valign="top"><img alt="asio C++ library" width="250" height="60" src="../../asio.png"></td></tr></table>
 <hr>
 <div class="spirit-nav">
-<a accesskey="p" href="service_already_exists/service_already_exists.html"><img src="../../prev.png" alt="Prev"></a><a accesskey="u" href="../reference.html"><img src="../../up.png" alt="Up"></a><a accesskey="h" href="../../index.html"><img src="../../home.png" alt="Home"></a><a accesskey="n" href="socket_base.html"><img src="../../next.png" alt="Next"></a>
+<a accesskey="p" href="service_already_exists/service_already_exists.html"><img src="../../prev.png" alt="Prev"></a><a accesskey="u" href="../reference.html"><img src="../../up.png" alt="Up"></a><a accesskey="h" href="../../index.html"><img src="../../home.png" alt="Home"></a><a accesskey="n" href="signal_set_base.html"><img src="../../next.png" alt="Next"></a>
 </div>
 <div class="section">
 <div class="titlepage"><div><div><h3 class="title">
@@ -29,7 +30,7 @@
 </pre>
 <h5>
 <a name="asio.reference.signal_set.h0"></a>
-        <span><a name="asio.reference.signal_set.types"></a></span><a class="link" href="signal_set.html#asio.reference.signal_set.types">Types</a>
+        <span class="phrase"><a name="asio.reference.signal_set.types"></a></span><a class="link" href="signal_set.html#asio.reference.signal_set.types">Types</a>
       </h5>
 <div class="informaltable"><table class="table">
 <colgroup>
@@ -73,11 +74,36 @@
                 </p>
               </td>
 </tr>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="basic_signal_set/flags.html" title="basic_signal_set::flags"><span class="bold"><strong>flags</strong></span></a>
+                </p>
+              </td>
+<td>
+                <p>
+                  Enumeration representing the different types of flags that may
+                  be specified when adding a signal to a set.
+                </p>
+              </td>
+</tr>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="basic_signal_set/flags_t.html" title="basic_signal_set::flags_t"><span class="bold"><strong>flags_t</strong></span></a>
+                </p>
+              </td>
+<td>
+                <p>
+                  Portability typedef.
+                </p>
+              </td>
+</tr>
 </tbody>
 </table></div>
 <h5>
 <a name="asio.reference.signal_set.h1"></a>
-        <span><a name="asio.reference.signal_set.member_functions"></a></span><a class="link" href="signal_set.html#asio.reference.signal_set.member_functions">Member
+        <span class="phrase"><a name="asio.reference.signal_set.member_functions"></a></span><a class="link" href="signal_set.html#asio.reference.signal_set.member_functions">Member
         Functions</a>
       </h5>
 <div class="informaltable"><table class="table">
@@ -106,7 +132,8 @@
               </td>
 <td>
                 <p>
-                  Add a signal to a signal_set.
+                  Add a signal to a signal_set. <br> <span class="silver"> —</span><br> Add a signal to a signal_set
+                  with the specified flags.
                 </p>
               </td>
 </tr>
@@ -206,7 +233,7 @@
       </p>
 <h5>
 <a name="asio.reference.signal_set.h2"></a>
-        <span><a name="asio.reference.signal_set.thread_safety"></a></span><a class="link" href="signal_set.html#asio.reference.signal_set.thread_safety">Thread
+        <span class="phrase"><a name="asio.reference.signal_set.thread_safety"></a></span><a class="link" href="signal_set.html#asio.reference.signal_set.thread_safety">Thread
         Safety</a>
       </h5>
 <p>
@@ -217,7 +244,7 @@
       </p>
 <h5>
 <a name="asio.reference.signal_set.h3"></a>
-        <span><a name="asio.reference.signal_set.example"></a></span><a class="link" href="signal_set.html#asio.reference.signal_set.example">Example</a>
+        <span class="phrase"><a name="asio.reference.signal_set.example"></a></span><a class="link" href="signal_set.html#asio.reference.signal_set.example">Example</a>
       </h5>
 <p>
         Performing an asynchronous wait:
@@ -242,7 +269,7 @@
 </pre>
 <h5>
 <a name="asio.reference.signal_set.h4"></a>
-        <span><a name="asio.reference.signal_set.queueing_of_signal_notifications"></a></span><a class="link" href="signal_set.html#asio.reference.signal_set.queueing_of_signal_notifications">Queueing
+        <span class="phrase"><a name="asio.reference.signal_set.queueing_of_signal_notifications"></a></span><a class="link" href="signal_set.html#asio.reference.signal_set.queueing_of_signal_notifications">Queueing
         of signal notifications</a>
       </h5>
 <p>
@@ -259,7 +286,7 @@
       </p>
 <h5>
 <a name="asio.reference.signal_set.h5"></a>
-        <span><a name="asio.reference.signal_set.multiple_registration_of_signals"></a></span><a class="link" href="signal_set.html#asio.reference.signal_set.multiple_registration_of_signals">Multiple
+        <span class="phrase"><a name="asio.reference.signal_set.multiple_registration_of_signals"></a></span><a class="link" href="signal_set.html#asio.reference.signal_set.multiple_registration_of_signals">Multiple
         registration of signals</a>
       </h5>
 <p>
@@ -273,7 +300,7 @@
       </p>
 <h5>
 <a name="asio.reference.signal_set.h6"></a>
-        <span><a name="asio.reference.signal_set.signal_masking_on_posix_platforms"></a></span><a class="link" href="signal_set.html#asio.reference.signal_set.signal_masking_on_posix_platforms">Signal
+        <span class="phrase"><a name="asio.reference.signal_set.signal_masking_on_posix_platforms"></a></span><a class="link" href="signal_set.html#asio.reference.signal_set.signal_masking_on_posix_platforms">Signal
         masking on POSIX platforms</a>
       </h5>
 <p>
@@ -284,7 +311,15 @@
       </p>
 <h5>
 <a name="asio.reference.signal_set.h7"></a>
-        <span><a name="asio.reference.signal_set.requirements"></a></span><a class="link" href="signal_set.html#asio.reference.signal_set.requirements">Requirements</a>
+        <span class="phrase"><a name="asio.reference.signal_set.see_also"></a></span><a class="link" href="signal_set.html#asio.reference.signal_set.see_also">See
+        Also</a>
+      </h5>
+<p>
+        <a class="link" href="../overview/signals.html" title="Signal Handling">Signal handling</a>
+      </p>
+<h5>
+<a name="asio.reference.signal_set.h8"></a>
+        <span class="phrase"><a name="asio.reference.signal_set.requirements"></a></span><a class="link" href="signal_set.html#asio.reference.signal_set.requirements">Requirements</a>
       </h5>
 <p>
         <span class="emphasis"><em>Header: </em></span><code class="literal">asio/signal_set.hpp</code>
@@ -293,17 +328,15 @@
         <span class="emphasis"><em>Convenience header: </em></span><code class="literal">asio.hpp</code>
       </p>
 </div>
-<table xmlns:rev="http://www.cs.rpi.edu/~gregod/boost/tools/doc/revision" width="100%"><tr>
-<td align="left"></td>
-<td align="right"><div class="copyright-footer">Copyright © 2003-2022 Christopher M. Kohlhoff<p>
+<div class="copyright-footer">Copyright © 2003-2026 Christopher
+      M. Kohlhoff<p>
         Distributed under the Boost Software License, Version 1.0. (See accompanying
         file LICENSE_1_0.txt or copy at <a href="http://www.boost.org/LICENSE_1_0.txt" target="_top">http://www.boost.org/LICENSE_1_0.txt</a>)
       </p>
-</div></td>
-</tr></table>
+</div>
 <hr>
 <div class="spirit-nav">
-<a accesskey="p" href="service_already_exists/service_already_exists.html"><img src="../../prev.png" alt="Prev"></a><a accesskey="u" href="../reference.html"><img src="../../up.png" alt="Up"></a><a accesskey="h" href="../../index.html"><img src="../../home.png" alt="Home"></a><a accesskey="n" href="socket_base.html"><img src="../../next.png" alt="Next"></a>
+<a accesskey="p" href="service_already_exists/service_already_exists.html"><img src="../../prev.png" alt="Prev"></a><a accesskey="u" href="../reference.html"><img src="../../up.png" alt="Up"></a><a accesskey="h" href="../../index.html"><img src="../../home.png" alt="Home"></a><a accesskey="n" href="signal_set_base.html"><img src="../../next.png" alt="Next"></a>
 </div>
 </body>
 </html>

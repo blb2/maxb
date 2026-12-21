@@ -3,11 +3,12 @@
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <title>coroutine</title>
 <link rel="stylesheet" href="../../boostbook.css" type="text/css">
-<meta name="generator" content="DocBook XSL Stylesheets V1.75.2">
+<meta name="generator" content="DocBook XSL Stylesheets Vsnapshot">
 <link rel="home" href="../../index.html" title="Asio">
 <link rel="up" href="../reference.html" title="Reference">
 <link rel="prev" href="const_registered_buffer/size.html" title="const_registered_buffer::size">
 <link rel="next" href="coroutine/coroutine.html" title="coroutine::coroutine">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
 <table cellpadding="2" width="100%"><tr><td valign="top"><img alt="asio C++ library" width="250" height="60" src="../../asio.png"></td></tr></table>
@@ -29,7 +30,7 @@
 </pre>
 <h5>
 <a name="asio.reference.coroutine.h0"></a>
-        <span><a name="asio.reference.coroutine.member_functions"></a></span><a class="link" href="coroutine.html#asio.reference.coroutine.member_functions">Member
+        <span class="phrase"><a name="asio.reference.coroutine.member_functions"></a></span><a class="link" href="coroutine.html#asio.reference.coroutine.member_functions">Member
         Functions</a>
       </h5>
 <div class="informaltable"><table class="table">
@@ -125,13 +126,13 @@
 <span class="special">};</span>
 </pre>
 <p>
-        or even bound in as a function argument using lambdas or <code class="computeroutput"><span class="identifier">bind</span><span class="special">()</span></code>. The important thing is that as the application
+        or even bound in as a function argument using lambdas or <code class="computeroutput"><span class="identifier">bind</span><span class="special">()</span></code>. The important thing is that the application
         maintains a copy of the object for as long as the coroutine must be kept
         alive.
       </p>
 <h5>
 <a name="asio.reference.coroutine.h1"></a>
-        <span><a name="asio.reference.coroutine.pseudo_keywords"></a></span><a class="link" href="coroutine.html#asio.reference.coroutine.pseudo_keywords">Pseudo-keywords</a>
+        <span class="phrase"><a name="asio.reference.coroutine.pseudo_keywords"></a></span><a class="link" href="coroutine.html#asio.reference.coroutine.pseudo_keywords">Pseudo-keywords</a>
       </h5>
 <p>
         A coroutine is used in conjunction with certain "pseudo-keywords",
@@ -198,7 +199,7 @@
 <p>
         This divides into four logical steps:
       </p>
-<div class="itemizedlist"><ul class="itemizedlist" type="disc">
+<div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; ">
 <li class="listitem">
             <code class="computeroutput"><span class="identifier">yield</span></code> saves the current
             state of the coroutine.
@@ -227,7 +228,7 @@
       </p>
 <pre class="programlisting"><span class="identifier">yield</span>
 <span class="special">{</span>
-  <span class="identifier">mutable_buffers_1</span> <span class="identifier">b</span> <span class="special">=</span> <span class="identifier">buffer</span><span class="special">(*</span><span class="identifier">buffer_</span><span class="special">);</span>
+  <span class="identifier">mutable_buffer</span> <span class="identifier">b</span> <span class="special">=</span> <span class="identifier">buffer</span><span class="special">(*</span><span class="identifier">buffer_</span><span class="special">);</span>
   <span class="identifier">socket_</span><span class="special">-&gt;</span><span class="identifier">async_read_some</span><span class="special">(</span><span class="identifier">b</span><span class="special">,</span> <span class="special">*</span><span class="keyword">this</span><span class="special">);</span>
 <span class="special">}</span>
 </pre>
@@ -261,7 +262,7 @@
         This type of <code class="computeroutput"><span class="identifier">yield</span></code> divides
         into three logical steps:
       </p>
-<div class="itemizedlist"><ul class="itemizedlist" type="disc">
+<div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; ">
 <li class="listitem">
             <code class="computeroutput"><span class="identifier">yield</span></code> saves the current
             state of the coroutine.
@@ -280,7 +281,7 @@
         This form of <code class="computeroutput"><span class="identifier">yield</span></code> is equivalent
         to the following steps:
       </p>
-<div class="itemizedlist"><ul class="itemizedlist" type="disc">
+<div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; ">
 <li class="listitem">
             <code class="computeroutput"><span class="identifier">yield</span></code> saves the current
             state of the coroutine.
@@ -330,7 +331,7 @@
         used to explicitly terminate the coroutine. This form is comprised of two
         steps:
       </p>
-<div class="itemizedlist"><ul class="itemizedlist" type="disc">
+<div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; ">
 <li class="listitem">
             <code class="computeroutput"><span class="identifier">yield</span></code> sets the coroutine
             state to indicate termination.
@@ -340,8 +341,8 @@
           </li>
 </ul></div>
 <p>
-        Once terminated, calls to <code class="computeroutput"><span class="identifier">is_complete</span><span class="special">()</span></code> return true and the coroutine cannot be
-        reentered.
+        Once terminated, calls to <a class="link" href="coroutine/is_complete.html" title="coroutine::is_complete"><code class="computeroutput"><span class="identifier">is_complete</span><span class="special">()</span></code></a>
+        return true and the coroutine cannot be reentered.
       </p>
 <p>
         Note that a coroutine may also be implicitly terminated if the coroutine
@@ -372,7 +373,7 @@
         The logical steps involved in a <code class="computeroutput"><span class="identifier">fork</span></code>
         are:
       </p>
-<div class="itemizedlist"><ul class="itemizedlist" type="disc">
+<div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; ">
 <li class="listitem">
             <code class="computeroutput"><span class="identifier">fork</span></code> saves the current
             state of the coroutine.
@@ -390,10 +391,10 @@
           </li>
 </ul></div>
 <p>
-        The functions <code class="computeroutput"><span class="identifier">is_parent</span><span class="special">()</span></code>
-        and <code class="computeroutput"><span class="identifier">is_child</span><span class="special">()</span></code>
-        can be used to differentiate between parent and child. You would use these
-        functions to alter subsequent control flow.
+        The functions <a class="link" href="coroutine/is_parent.html" title="coroutine::is_parent"><code class="computeroutput"><span class="identifier">is_parent</span><span class="special">()</span></code></a>
+        and <a class="link" href="coroutine/is_child.html" title="coroutine::is_child"><code class="computeroutput"><span class="identifier">is_child</span><span class="special">()</span></code></a> can be used to differentiate between
+        parent and child. You would use these functions to alter subsequent control
+        flow.
       </p>
 <p>
         Note that <code class="computeroutput"><span class="identifier">fork</span></code> doesn't do
@@ -403,14 +404,14 @@
       </p>
 <h5>
 <a name="asio.reference.coroutine.h2"></a>
-        <span><a name="asio.reference.coroutine.alternate_macro_names"></a></span><a class="link" href="coroutine.html#asio.reference.coroutine.alternate_macro_names">Alternate
+        <span class="phrase"><a name="asio.reference.coroutine.alternate_macro_names"></a></span><a class="link" href="coroutine.html#asio.reference.coroutine.alternate_macro_names">Alternate
         macro names</a>
       </h5>
 <p>
         If preferred, an application can use macro names that follow a more typical
         naming convention, rather than the pseudo-keywords. These are:
       </p>
-<div class="itemizedlist"><ul class="itemizedlist" type="disc">
+<div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; ">
 <li class="listitem">
             <code class="computeroutput"><span class="identifier">ASIO_CORO_REENTER</span></code> instead
             of <code class="computeroutput"><span class="identifier">reenter</span></code>
@@ -426,7 +427,15 @@
 </ul></div>
 <h5>
 <a name="asio.reference.coroutine.h3"></a>
-        <span><a name="asio.reference.coroutine.requirements"></a></span><a class="link" href="coroutine.html#asio.reference.coroutine.requirements">Requirements</a>
+        <span class="phrase"><a name="asio.reference.coroutine.see_also"></a></span><a class="link" href="coroutine.html#asio.reference.coroutine.see_also">See
+        Also</a>
+      </h5>
+<p>
+        <a class="link" href="../overview/composition/coroutine.html" title="Stackless Coroutines">Stackless coroutines</a>
+      </p>
+<h5>
+<a name="asio.reference.coroutine.h4"></a>
+        <span class="phrase"><a name="asio.reference.coroutine.requirements"></a></span><a class="link" href="coroutine.html#asio.reference.coroutine.requirements">Requirements</a>
       </h5>
 <p>
         <span class="emphasis"><em>Header: </em></span><code class="literal">asio/coroutine.hpp</code>
@@ -435,14 +444,12 @@
         <span class="emphasis"><em>Convenience header: </em></span><code class="literal">asio.hpp</code>
       </p>
 </div>
-<table xmlns:rev="http://www.cs.rpi.edu/~gregod/boost/tools/doc/revision" width="100%"><tr>
-<td align="left"></td>
-<td align="right"><div class="copyright-footer">Copyright © 2003-2022 Christopher M. Kohlhoff<p>
+<div class="copyright-footer">Copyright © 2003-2026 Christopher
+      M. Kohlhoff<p>
         Distributed under the Boost Software License, Version 1.0. (See accompanying
         file LICENSE_1_0.txt or copy at <a href="http://www.boost.org/LICENSE_1_0.txt" target="_top">http://www.boost.org/LICENSE_1_0.txt</a>)
       </p>
-</div></td>
-</tr></table>
+</div>
 <hr>
 <div class="spirit-nav">
 <a accesskey="p" href="const_registered_buffer/size.html"><img src="../../prev.png" alt="Prev"></a><a accesskey="u" href="../reference.html"><img src="../../up.png" alt="Up"></a><a accesskey="h" href="../../index.html"><img src="../../home.png" alt="Home"></a><a accesskey="n" href="coroutine/coroutine.html"><img src="../../next.png" alt="Next"></a>

@@ -1,0 +1,242 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>eager_t</title>
+<link rel="stylesheet" href="../../boostbook.css" type="text/css">
+<meta name="generator" content="DocBook XSL Stylesheets Vsnapshot">
+<link rel="home" href="../../index.html" title="Asio">
+<link rel="up" href="../reference.html" title="Reference">
+<link rel="prev" href="eager_async_operation.html" title="eager_async_operation">
+<link rel="next" href="eager_t/allocator_type.html" title="eager_t::allocator_type">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table cellpadding="2" width="100%"><tr><td valign="top"><img alt="asio C++ library" width="250" height="60" src="../../asio.png"></td></tr></table>
+<hr>
+<div class="spirit-nav">
+<a accesskey="p" href="eager_async_operation.html"><img src="../../prev.png" alt="Prev"></a><a accesskey="u" href="../reference.html"><img src="../../up.png" alt="Up"></a><a accesskey="h" href="../../index.html"><img src="../../home.png" alt="Home"></a><a accesskey="n" href="eager_t/allocator_type.html"><img src="../../next.png" alt="Next"></a>
+</div>
+<div class="section">
+<div class="titlepage"><div><div><h3 class="title">
+<a name="asio.reference.eager_t"></a><a class="link" href="eager_t.html" title="eager_t">eager_t</a>
+</h3></div></div></div>
+<p>
+        <a class="indexterm" name="asio.indexterm.eager_t"></a>
+      </p>
+<p>
+        A <a class="link" href="../overview/model/completion_tokens.html" title="Completion Tokens">completion token</a>
+        that eagerly initiates an asynchronous operation and yields a <a class="link" href="basic_eager_async_operation.html" title="basic_eager_async_operation"><code class="computeroutput"><span class="identifier">basic_eager_async_operation</span></code></a> handle
+        to await its result later.
+      </p>
+<pre class="programlisting"><span class="keyword">template</span><span class="special">&lt;</span>
+    <span class="keyword">typename</span> <span class="identifier">Allocator</span> <span class="special">=</span> <span class="identifier">std</span><span class="special">::</span><span class="identifier">allocator</span><span class="special">&lt;</span><span class="keyword">void</span><span class="special">&gt;&gt;</span>
+<span class="keyword">struct</span> <span class="identifier">eager_t</span>
+</pre>
+<h5>
+<a name="asio.reference.eager_t.h0"></a>
+        <span class="phrase"><a name="asio.reference.eager_t.types"></a></span><a class="link" href="eager_t.html#asio.reference.eager_t.types">Types</a>
+      </h5>
+<div class="informaltable"><table class="table">
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead><tr>
+<th>
+                <p>
+                  Name
+                </p>
+              </th>
+<th>
+                <p>
+                  Description
+                </p>
+              </th>
+</tr></thead>
+<tbody>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="eager_t/allocator_type.html" title="eager_t::allocator_type"><span class="bold"><strong>allocator_type</strong></span></a>
+                </p>
+              </td>
+<td>
+                <p>
+                  The allocator type. The allocator is used when constructing the
+                  shared state for a given asynchronous operation.
+                </p>
+              </td>
+</tr>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="eager_t/as_default_on_t.html" title="eager_t::as_default_on_t"><span class="bold"><strong>as_default_on_t</strong></span></a>
+                </p>
+              </td>
+<td>
+                <p>
+                  Type alias to adapt an I/O object to use eager_t as its default
+                  completion token type.
+                </p>
+              </td>
+</tr>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="eager_t__executor_with_default.html" title="eager_t::executor_with_default"><span class="bold"><strong>executor_with_default</strong></span></a>
+                </p>
+              </td>
+<td>
+                <p>
+                  Adapts an executor to add the eager_t completion token as the default.
+                </p>
+              </td>
+</tr>
+</tbody>
+</table></div>
+<h5>
+<a name="asio.reference.eager_t.h1"></a>
+        <span class="phrase"><a name="asio.reference.eager_t.member_functions"></a></span><a class="link" href="eager_t.html#asio.reference.eager_t.member_functions">Member
+        Functions</a>
+      </h5>
+<div class="informaltable"><table class="table">
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead><tr>
+<th>
+                <p>
+                  Name
+                </p>
+              </th>
+<th>
+                <p>
+                  Description
+                </p>
+              </th>
+</tr></thead>
+<tbody>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="eager_t/as_default_on.html" title="eager_t::as_default_on"><span class="bold"><strong>as_default_on</strong></span></a> <span class="silver">[static]</span>
+                </p>
+              </td>
+<td>
+                <p>
+                  Function helper to adapt an I/O object to use eager_t as its default
+                  completion token type.
+                </p>
+              </td>
+</tr>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="eager_t/eager_t.html" title="eager_t::eager_t"><span class="bold"><strong>eager_t</strong></span></a>
+                  <span class="silver">[constructor]</span>
+                </p>
+              </td>
+<td>
+                <p>
+                  Construct using default-constructed allocator. <br> <span class="silver"> —</span><br> Construct
+                  using specified allocator.
+                </p>
+              </td>
+</tr>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="eager_t/get_allocator.html" title="eager_t::get_allocator"><span class="bold"><strong>get_allocator</strong></span></a>
+                </p>
+              </td>
+<td>
+                <p>
+                  Obtain allocator.
+                </p>
+              </td>
+</tr>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="eager_t/rebind.html" title="eager_t::rebind"><span class="bold"><strong>rebind</strong></span></a>
+                </p>
+              </td>
+<td>
+                <p>
+                  Specify an alternate allocator.
+                </p>
+              </td>
+</tr>
+</tbody>
+</table></div>
+<p>
+        The <a class="link" href="eager.html" title="eager"><code class="computeroutput"><span class="identifier">eager</span></code></a>
+        object may be passed as the completion token to an asynchronous operation
+        that has an associated I/O executor. The operation is started immediately,
+        and the call returns an eager operation that may be waited on later. For
+        example:
+      </p>
+<pre class="programlisting"><span class="keyword">auto</span> <span class="identifier">op</span> <span class="special">=</span> <span class="identifier">socket</span><span class="special">.</span><span class="identifier">async_read_some</span><span class="special">(</span><span class="identifier">buffer</span><span class="special">,</span> <span class="identifier">asio</span><span class="special">::</span><span class="identifier">eager</span><span class="special">);</span>
+
+<span class="comment">// ... do other work while the read runs ...</span>
+
+<span class="identifier">std</span><span class="special">::</span><span class="identifier">move</span><span class="special">(</span><span class="identifier">op</span><span class="special">)([](</span><span class="identifier">asio</span><span class="special">::</span><span class="identifier">error_code</span> <span class="identifier">e</span><span class="special">,</span> <span class="identifier">std</span><span class="special">::</span><span class="identifier">size_t</span> <span class="identifier">n</span><span class="special">)</span> <span class="special">{</span> <span class="special">...</span> <span class="special">});</span>
+</pre>
+<p>
+        An operation with no associated executor, such as one produced by asio::deferred::values,
+        cannot be used with this token, as there would be nowhere to deliver the
+        result of the wait.
+      </p>
+<p>
+        Discarding the returned handle without waiting on it detaches from the operation.
+        See <a class="link" href="basic_eager_async_operation.html" title="basic_eager_async_operation"><code class="computeroutput"><span class="identifier">basic_eager_async_operation</span></code></a> for
+        the requirements this places on the caller.
+      </p>
+<p>
+        The optional <code class="computeroutput"><span class="identifier">Allocator</span></code> is
+        used to allocate the operation's shared state. It is also associated with
+        the handler given to the underlying operation, and so is used for that operation's
+        state as well.
+      </p>
+<p>
+        Before C++17, where <code class="computeroutput"><span class="identifier">std</span><span class="special">::</span><span class="identifier">variant</span></code> is unavailable, this token supports
+        an operation with at most two completion signatures.
+      </p>
+<p>
+        The token is idempotent. Applying it to an operation that has already been
+        eagerly initiated yields that same operation, without creating a further
+        shared state, and an allocator specified on the subsequent application is
+        unused.
+      </p>
+<h5>
+<a name="asio.reference.eager_t.h2"></a>
+        <span class="phrase"><a name="asio.reference.eager_t.see_also"></a></span><a class="link" href="eager_t.html#asio.reference.eager_t.see_also">See
+        Also</a>
+      </h5>
+<p>
+        <a class="link" href="../overview/composition/eager.html" title="Eager Operations">Eager operations</a>
+      </p>
+<h5>
+<a name="asio.reference.eager_t.h3"></a>
+        <span class="phrase"><a name="asio.reference.eager_t.requirements"></a></span><a class="link" href="eager_t.html#asio.reference.eager_t.requirements">Requirements</a>
+      </h5>
+<p>
+        <span class="emphasis"><em>Header: </em></span><code class="literal">asio/eager.hpp</code>
+      </p>
+<p>
+        <span class="emphasis"><em>Convenience header: </em></span><code class="literal">asio.hpp</code>
+      </p>
+</div>
+<div class="copyright-footer">Copyright © 2003-2026 Christopher
+      M. Kohlhoff<p>
+        Distributed under the Boost Software License, Version 1.0. (See accompanying
+        file LICENSE_1_0.txt or copy at <a href="http://www.boost.org/LICENSE_1_0.txt" target="_top">http://www.boost.org/LICENSE_1_0.txt</a>)
+      </p>
+</div>
+<hr>
+<div class="spirit-nav">
+<a accesskey="p" href="eager_async_operation.html"><img src="../../prev.png" alt="Prev"></a><a accesskey="u" href="../reference.html"><img src="../../up.png" alt="Up"></a><a accesskey="h" href="../../index.html"><img src="../../home.png" alt="Home"></a><a accesskey="n" href="eager_t/allocator_type.html"><img src="../../next.png" alt="Next"></a>
+</div>
+</body>
+</html>

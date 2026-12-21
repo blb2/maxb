@@ -3,11 +3,12 @@
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <title>ssl::verify_mode</title>
 <link rel="stylesheet" href="../../boostbook.css" type="text/css">
-<meta name="generator" content="DocBook XSL Stylesheets V1.75.2">
+<meta name="generator" content="DocBook XSL Stylesheets Vsnapshot">
 <link rel="home" href="../../index.html" title="Asio">
 <link rel="up" href="../reference.html" title="Reference">
 <link rel="prev" href="ssl__verify_fail_if_no_peer_cert.html" title="ssl::verify_fail_if_no_peer_cert">
 <link rel="next" href="ssl__verify_none.html" title="ssl::verify_none">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
 <table cellpadding="2" width="100%"><tr><td valign="top"><img alt="asio C++ library" width="250" height="60" src="../../asio.png"></td></tr></table>
@@ -27,10 +28,131 @@
       </p>
 <pre class="programlisting"><span class="keyword">typedef</span> <span class="keyword">int</span> <span class="identifier">verify_mode</span><span class="special">;</span>
 </pre>
+<h5>
+<a name="asio.reference.ssl__verify_mode.h0"></a>
+        <span class="phrase"><a name="asio.reference.ssl__verify_mode.types"></a></span><a class="link" href="ssl__verify_mode.html#asio.reference.ssl__verify_mode.types">Types</a>
+      </h5>
+<div class="informaltable"><table class="table">
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead><tr>
+<th>
+                <p>
+                  Name
+                </p>
+              </th>
+<th>
+                <p>
+                  Description
+                </p>
+              </th>
+</tr></thead>
+<tbody>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="channel_traits__container.html" title="channel_traits::container"><span class="bold"><strong>container</strong></span></a>
+                </p>
+              </td>
+<td>
+                <p>
+                  Determine the container for the specified elements.
+                </p>
+              </td>
+</tr>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="channel_traits__rebind.html" title="channel_traits::rebind"><span class="bold"><strong>rebind</strong></span></a>
+                </p>
+              </td>
+<td>
+                <p>
+                  Rebind the traits to a new set of signatures.
+                </p>
+              </td>
+</tr>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="channel_traits/receive_cancelled_signature.html" title="channel_traits::receive_cancelled_signature"><span class="bold"><strong>receive_cancelled_signature</strong></span></a>
+                </p>
+              </td>
+<td>
+                <p>
+                  The signature of a channel cancellation notification.
+                </p>
+              </td>
+</tr>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="channel_traits/receive_closed_signature.html" title="channel_traits::receive_closed_signature"><span class="bold"><strong>receive_closed_signature</strong></span></a>
+                </p>
+              </td>
+<td>
+                <p>
+                  The signature of a channel closed notification.
+                </p>
+              </td>
+</tr>
+</tbody>
+</table></div>
+<h5>
+<a name="asio.reference.ssl__verify_mode.h1"></a>
+        <span class="phrase"><a name="asio.reference.ssl__verify_mode.member_functions"></a></span><a class="link" href="ssl__verify_mode.html#asio.reference.ssl__verify_mode.member_functions">Member
+        Functions</a>
+      </h5>
+<div class="informaltable"><table class="table">
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead><tr>
+<th>
+                <p>
+                  Name
+                </p>
+              </th>
+<th>
+                <p>
+                  Description
+                </p>
+              </th>
+</tr></thead>
+<tbody>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="channel_traits/invoke_receive_cancelled.html" title="channel_traits::invoke_receive_cancelled"><span class="bold"><strong>invoke_receive_cancelled</strong></span></a> <span class="silver">[static]</span>
+                </p>
+              </td>
+<td>
+                <p>
+                  Invoke the specified handler with a cancellation notification.
+                </p>
+              </td>
+</tr>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="channel_traits/invoke_receive_closed.html" title="channel_traits::invoke_receive_closed"><span class="bold"><strong>invoke_receive_closed</strong></span></a> <span class="silver">[static]</span>
+                </p>
+              </td>
+<td>
+                <p>
+                  Invoke the specified handler with a closed notification.
+                </p>
+              </td>
+</tr>
+</tbody>
+</table></div>
 <p>
         Possible values are:
       </p>
-<div class="itemizedlist"><ul class="itemizedlist" type="disc">
+<div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; ">
 <li class="listitem">
             <a class="link" href="ssl__verify_none.html" title="ssl::verify_none"><code class="computeroutput"><span class="identifier">ssl</span><span class="special">::</span><span class="identifier">verify_none</span></code></a>
           </li>
@@ -45,8 +167,8 @@
           </li>
 </ul></div>
 <h5>
-<a name="asio.reference.ssl__verify_mode.h0"></a>
-        <span><a name="asio.reference.ssl__verify_mode.requirements"></a></span><a class="link" href="ssl__verify_mode.html#asio.reference.ssl__verify_mode.requirements">Requirements</a>
+<a name="asio.reference.ssl__verify_mode.h2"></a>
+        <span class="phrase"><a name="asio.reference.ssl__verify_mode.requirements"></a></span><a class="link" href="ssl__verify_mode.html#asio.reference.ssl__verify_mode.requirements">Requirements</a>
       </h5>
 <p>
         <span class="emphasis"><em>Header: </em></span><code class="literal">asio/ssl/verify_mode.hpp</code>
@@ -55,14 +177,12 @@
         <span class="emphasis"><em>Convenience header: </em></span><code class="literal">asio/ssl.hpp</code>
       </p>
 </div>
-<table xmlns:rev="http://www.cs.rpi.edu/~gregod/boost/tools/doc/revision" width="100%"><tr>
-<td align="left"></td>
-<td align="right"><div class="copyright-footer">Copyright © 2003-2022 Christopher M. Kohlhoff<p>
+<div class="copyright-footer">Copyright © 2003-2026 Christopher
+      M. Kohlhoff<p>
         Distributed under the Boost Software License, Version 1.0. (See accompanying
         file LICENSE_1_0.txt or copy at <a href="http://www.boost.org/LICENSE_1_0.txt" target="_top">http://www.boost.org/LICENSE_1_0.txt</a>)
       </p>
-</div></td>
-</tr></table>
+</div>
 <hr>
 <div class="spirit-nav">
 <a accesskey="p" href="ssl__verify_fail_if_no_peer_cert.html"><img src="../../prev.png" alt="Prev"></a><a accesskey="u" href="../reference.html"><img src="../../up.png" alt="Up"></a><a accesskey="h" href="../../index.html"><img src="../../home.png" alt="Home"></a><a accesskey="n" href="ssl__verify_none.html"><img src="../../next.png" alt="Next"></a>

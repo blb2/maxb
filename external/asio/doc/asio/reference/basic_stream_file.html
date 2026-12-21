@@ -3,11 +3,12 @@
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <title>basic_stream_file</title>
 <link rel="stylesheet" href="../../boostbook.css" type="text/css">
-<meta name="generator" content="DocBook XSL Stylesheets V1.75.2">
+<meta name="generator" content="DocBook XSL Stylesheets Vsnapshot">
 <link rel="home" href="../../index.html" title="Asio">
 <link rel="up" href="../reference.html" title="Reference">
 <link rel="prev" href="basic_socket_streambuf/_basic_socket_streambuf.html" title="basic_socket_streambuf::~basic_socket_streambuf">
 <link rel="next" href="basic_stream_file/append.html" title="basic_stream_file::append">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
 <table cellpadding="2" width="100%"><tr><td valign="top"><img alt="asio C++ library" width="250" height="60" src="../../asio.png"></td></tr></table>
@@ -26,13 +27,13 @@
         Provides stream-oriented file functionality.
       </p>
 <pre class="programlisting"><span class="keyword">template</span><span class="special">&lt;</span>
-    <span class="keyword">typename</span> <a class="link" href="Executor1.html" title="Executor requirements">Executor</a><span class="special">&gt;</span>
+    <span class="keyword">typename</span> <a class="link" href="Executor1.html" title="Executor requirements">Executor</a> <span class="special">=</span> <span class="identifier">any_io_executor</span><span class="special">&gt;</span>
 <span class="keyword">class</span> <span class="identifier">basic_stream_file</span> <span class="special">:</span>
   <span class="keyword">public</span> <span class="identifier">basic_file</span><span class="special">&lt;</span> <span class="identifier">Executor</span> <span class="special">&gt;</span>
 </pre>
 <h5>
 <a name="asio.reference.basic_stream_file.h0"></a>
-        <span><a name="asio.reference.basic_stream_file.types"></a></span><a class="link" href="basic_stream_file.html#asio.reference.basic_stream_file.types">Types</a>
+        <span class="phrase"><a name="asio.reference.basic_stream_file.types"></a></span><a class="link" href="basic_stream_file.html#asio.reference.basic_stream_file.types">Types</a>
       </h5>
 <div class="informaltable"><table class="table">
 <colgroup>
@@ -116,7 +117,7 @@
 </table></div>
 <h5>
 <a name="asio.reference.basic_stream_file.h1"></a>
-        <span><a name="asio.reference.basic_stream_file.member_functions"></a></span><a class="link" href="basic_stream_file.html#asio.reference.basic_stream_file.member_functions">Member
+        <span class="phrase"><a name="asio.reference.basic_stream_file.member_functions"></a></span><a class="link" href="basic_stream_file.html#asio.reference.basic_stream_file.member_functions">Member
         Functions</a>
       </h5>
 <div class="informaltable"><table class="table">
@@ -386,7 +387,7 @@
 </table></div>
 <h5>
 <a name="asio.reference.basic_stream_file.h2"></a>
-        <span><a name="asio.reference.basic_stream_file.data_members"></a></span><a class="link" href="basic_stream_file.html#asio.reference.basic_stream_file.data_members">Data
+        <span class="phrase"><a name="asio.reference.basic_stream_file.data_members"></a></span><a class="link" href="basic_stream_file.html#asio.reference.basic_stream_file.data_members">Data
         Members</a>
       </h5>
 <div class="informaltable"><table class="table">
@@ -512,7 +513,7 @@
       </p>
 <h5>
 <a name="asio.reference.basic_stream_file.h3"></a>
-        <span><a name="asio.reference.basic_stream_file.thread_safety"></a></span><a class="link" href="basic_stream_file.html#asio.reference.basic_stream_file.thread_safety">Thread
+        <span class="phrase"><a name="asio.reference.basic_stream_file.thread_safety"></a></span><a class="link" href="basic_stream_file.html#asio.reference.basic_stream_file.thread_safety">Thread
         Safety</a>
       </h5>
 <p>
@@ -523,7 +524,15 @@
       </p>
 <h5>
 <a name="asio.reference.basic_stream_file.h4"></a>
-        <span><a name="asio.reference.basic_stream_file.requirements"></a></span><a class="link" href="basic_stream_file.html#asio.reference.basic_stream_file.requirements">Requirements</a>
+        <span class="phrase"><a name="asio.reference.basic_stream_file.see_also"></a></span><a class="link" href="basic_stream_file.html#asio.reference.basic_stream_file.see_also">See
+        Also</a>
+      </h5>
+<p>
+        <a class="link" href="../overview/files.html" title="Files">Files</a>
+      </p>
+<h5>
+<a name="asio.reference.basic_stream_file.h5"></a>
+        <span class="phrase"><a name="asio.reference.basic_stream_file.requirements"></a></span><a class="link" href="basic_stream_file.html#asio.reference.basic_stream_file.requirements">Requirements</a>
       </h5>
 <p>
         <span class="emphasis"><em>Header: </em></span><code class="literal">asio/basic_stream_file.hpp</code>
@@ -532,14 +541,12 @@
         <span class="emphasis"><em>Convenience header: </em></span><code class="literal">asio.hpp</code>
       </p>
 </div>
-<table xmlns:rev="http://www.cs.rpi.edu/~gregod/boost/tools/doc/revision" width="100%"><tr>
-<td align="left"></td>
-<td align="right"><div class="copyright-footer">Copyright © 2003-2022 Christopher M. Kohlhoff<p>
+<div class="copyright-footer">Copyright © 2003-2026 Christopher
+      M. Kohlhoff<p>
         Distributed under the Boost Software License, Version 1.0. (See accompanying
         file LICENSE_1_0.txt or copy at <a href="http://www.boost.org/LICENSE_1_0.txt" target="_top">http://www.boost.org/LICENSE_1_0.txt</a>)
       </p>
-</div></td>
-</tr></table>
+</div>
 <hr>
 <div class="spirit-nav">
 <a accesskey="p" href="basic_socket_streambuf/_basic_socket_streambuf.html"><img src="../../prev.png" alt="Prev"></a><a accesskey="u" href="../reference.html"><img src="../../up.png" alt="Up"></a><a accesskey="h" href="../../index.html"><img src="../../home.png" alt="Home"></a><a accesskey="n" href="basic_stream_file/append.html"><img src="../../next.png" alt="Next"></a>

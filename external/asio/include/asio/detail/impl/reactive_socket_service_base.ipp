@@ -1,8 +1,8 @@
 //
-// detail/reactive_socket_service_base.ipp
-// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+// detail/impl/reactive_socket_service_base.ipp
+// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 //
-// Copyright (c) 2003-2022 Christopher M. Kohlhoff (chris at kohlhoff dot com)
+// Copyright (c) 2003-2026 Christopher M. Kohlhoff (chris at kohlhoff dot com)
 //
 // Distributed under the Boost Software License, Version 1.0. (See accompanying
 // file LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)
@@ -21,16 +21,23 @@
   && !defined(ASIO_WINDOWS_RUNTIME) \
   && !defined(ASIO_HAS_IO_URING_AS_DEFAULT)
 
+#include "asio/config.hpp"
 #include "asio/detail/reactive_socket_service_base.hpp"
+#include "asio/error.hpp"
 
 #include "asio/detail/push_options.hpp"
 
 namespace asio {
+ASIO_INLINE_NAMESPACE_BEGIN
 namespace detail {
 
 reactive_socket_service_base::reactive_socket_service_base(
     execution_context& context)
-  : reactor_(use_service<reactor>(context))
+  : reactor_(use_service<reactor>(context)),
+    extra_state_(
+        asio::config(context).get(
+          "reactor", "reset_edge_on_partial_read", 0)
+        ? socket_ops::reset_edge_on_partial_read : 0)
 {
   reactor_.init_task();
 }
@@ -50,7 +57,7 @@ void reactive_socket_service_base::construct(
 void reactive_socket_service_base::base_move_construct(
     reactive_socket_service_base::base_implementation_type& impl,
     reactive_socket_service_base::base_implementation_type& other_impl)
-  ASIO_NOEXCEPT
+  noexcept
 {
   impl.socket_ = other_impl.socket_;
   other_impl.socket_ = invalid_socket;
@@ -115,7 +122,7 @@ asio::error_code reactive_socket_service_base::close(
   }
   else
   {
-    ec = asio::error_code();
+    asio::error::clear(ec);
   }
 
   // The descriptor is closed by the OS even if close() returns an error.
@@ -148,7 +155,7 @@ socket_type reactive_socket_service_base::release(
   reactor_.cleanup_descriptor_data(impl.reactor_data_);
   socket_type sock = impl.socket_;
   construct(impl);
-  ec = asio::error_code();
+  asio::error::clear(ec);
   return sock;
 }
 
@@ -166,7 +173,7 @@ asio::error_code reactive_socket_service_base::cancel(
         "socket", &impl, impl.socket_, "cancel"));
 
   reactor_.cancel_ops(impl.socket_, impl.reactor_data_);
-  ec = asio::error_code();
+  asio::error::clear(ec);
   return ec;
 }
 
@@ -194,11 +201,17 @@ asio::error_code reactive_socket_service_base::do_open(
   impl.socket_ = sock.release();
   switch (type)
   {
-  case SOCK_STREAM: impl.state_ = socket_ops::stream_oriented; break;
-  case SOCK_DGRAM: impl.state_ = socket_ops::datagram_oriented; break;
-  default: impl.state_ = 0; break;
+  case SOCK_STREAM:
+    impl.state_ = socket_ops::stream_oriented | extra_state_;
+    break;
+  case SOCK_DGRAM:
+    impl.state_ = socket_ops::datagram_oriented | extra_state_;
+    break;
+  default:
+    impl.state_ = 0;
+    break;
   }
-  ec = asio::error_code();
+  asio::error::clear(ec);
   return ec;
 }
 
@@ -224,51 +237,30 @@ asio::error_code reactive_socket_service_base::do_assign(
   impl.socket_ = native_socket;
   switch (type)
   {
-  case SOCK_STREAM: impl.state_ = socket_ops::stream_oriented; break;
-  case SOCK_DGRAM: impl.state_ = socket_ops::datagram_oriented; break;
-  default: impl.state_ = 0; break;
+  case SOCK_STREAM:
+    impl.state_ = socket_ops::stream_oriented | extra_state_;
+    break;
+  case SOCK_DGRAM:
+    impl.state_ = socket_ops::datagram_oriented | extra_state_;
+    break;
+  default:
+    impl.state_ = 0;
+    break;
   }
   impl.state_ |= socket_ops::possible_dup;
-  ec = asio::error_code();
+  asio::error::clear(ec);
   return ec;
 }
 
-void reactive_socket_service_base::start_op(
-    reactive_socket_service_base::base_implementation_type& impl,
-    int op_type, reactor_op* op, bool is_continuation,
-    bool is_non_blocking, bool noop)
+bool reactive_socket_service_base::start_already_open_op(reactor_op* op)
 {
-  if (!noop)
-  {
-    if ((impl.state_ & socket_ops::non_blocking)
-        || socket_ops::set_internal_non_blocking(
-          impl.socket_, impl.state_, true, op->ec_))
-    {
-      reactor_.start_op(op_type, impl.socket_,
-          impl.reactor_data_, op, is_continuation, is_non_blocking);
-      return;
-    }
-  }
-
-  reactor_.post_immediate_completion(op, is_continuation);
+  op->ec_ = asio::error::already_open;
+  return true;
 }
 
-void reactive_socket_service_base::start_accept_op(
+bool reactive_socket_service_base::do_connect(
     reactive_socket_service_base::base_implementation_type& impl,
-    reactor_op* op, bool is_continuation, bool peer_is_open)
-{
-  if (!peer_is_open)
-    start_op(impl, reactor::read_op, op, is_continuation, true, false);
-  else
-  {
-    op->ec_ = asio::error::already_open;
-    reactor_.post_immediate_completion(op, is_continuation);
-  }
-}
-
-void reactive_socket_service_base::start_connect_op(
-    reactive_socket_service_base::base_implementation_type& impl,
-    reactor_op* op, bool is_continuation, const void* addr, size_t addrlen)
+    reactor_op* op, const void* addr, size_t addrlen)
 {
   if ((impl.state_ & socket_ops::non_blocking)
       || socket_ops::set_internal_non_blocking(
@@ -279,18 +271,17 @@ void reactive_socket_service_base::start_connect_op(
       if (op->ec_ == asio::error::in_progress
           || op->ec_ == asio::error::would_block)
       {
-        op->ec_ = asio::error_code();
-        reactor_.start_op(reactor::connect_op, impl.socket_,
-            impl.reactor_data_, op, is_continuation, false);
-        return;
+        asio::error::clear(op->ec_);
+        return false;
       }
     }
   }
 
-  reactor_.post_immediate_completion(op, is_continuation);
+  return true;
 }
 
 } // namespace detail
+ASIO_INLINE_NAMESPACE_END
 } // namespace asio
 
 #include "asio/detail/pop_options.hpp"

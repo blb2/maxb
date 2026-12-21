@@ -1,8 +1,8 @@
 //
-// experimental/detail/coro_traits.hpp
-// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+// experimental/coro_traits.hpp
+// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 //
-// Copyright (c) 2021-2022 Klemens D. Morgenstern
+// Copyright (c) 2021-2023 Klemens D. Morgenstern
 //                         (klemens dot morgenstern at gmx dot net)
 //
 // Distributed under the Boost Software License, Version 1.0. (See accompanying
@@ -22,6 +22,7 @@
 #include "asio/any_io_executor.hpp"
 
 namespace asio {
+ASIO_INLINE_NAMESPACE_BEGIN
 namespace experimental {
 namespace detail {
 
@@ -113,7 +114,7 @@ using coro_handler_t = typename coro_handler<Result, IsNoexcept>::type;
 template <typename Yield, typename Return, typename Executor>
 struct coro_traits
 {
-  /// The value that can be passed into a symmetrical cororoutine. @c void if
+  /// The value that can be passed into a symmetrical coroutine. @c void if
   /// asymmetrical.
   using input_type = argument_dependent;
 
@@ -223,6 +224,7 @@ struct coro_traits<void() noexcept, void, Executor>
 #endif // defined(GENERATING_DOCUMENTATION)
 
 } // namespace experimental
+ASIO_INLINE_NAMESPACE_END
 } // namespace asio
 
 #endif // ASIO_EXPERIMENTAL_DETAIL_CORO_TRAITS_HPP

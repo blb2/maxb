@@ -2,7 +2,7 @@
 // detail/descriptor_ops.hpp
 // ~~~~~~~~~~~~~~~~~~~~~~~~~
 //
-// Copyright (c) 2003-2022 Christopher M. Kohlhoff (chris at kohlhoff dot com)
+// Copyright (c) 2003-2026 Christopher M. Kohlhoff (chris at kohlhoff dot com)
 //
 // Distributed under the Boost Software License, Version 1.0. (See accompanying
 // file LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)
@@ -19,7 +19,7 @@
 
 #if !defined(ASIO_WINDOWS) \
   && !defined(ASIO_WINDOWS_RUNTIME) \
-  && !defined(__CYGWIN__)
+  && !defined(ASIO_CYGWIN_W32_SOCKETS)
 
 #include <cstddef>
 #include "asio/error.hpp"
@@ -30,6 +30,7 @@
 #include "asio/detail/push_options.hpp"
 
 namespace asio {
+ASIO_INLINE_NAMESPACE_BEGIN
 namespace detail {
 namespace descriptor_ops {
 
@@ -63,6 +64,23 @@ inline void get_last_error(
     ec = asio::error_code(errno,
         asio::error::get_system_category());
   }
+}
+
+inline int get_last_sys_error(bool is_error_condition)
+{
+  if (!is_error_condition)
+    return 0;
+
+  return errno;
+}
+
+inline void assign_sys_error(asio::error_code& ec, int err)
+{
+  if (err == 0)
+    asio::error::clear(ec);
+  else
+    ec = asio::error_code(err,
+        asio::error::get_system_category());
 }
 
 ASIO_DECL int open(const char* path, int flags,
@@ -164,6 +182,7 @@ ASIO_DECL int poll_error(int d,
 
 } // namespace descriptor_ops
 } // namespace detail
+ASIO_INLINE_NAMESPACE_END
 } // namespace asio
 
 #include "asio/detail/pop_options.hpp"
@@ -174,6 +193,6 @@ ASIO_DECL int poll_error(int d,
 
 #endif // !defined(ASIO_WINDOWS)
        //   && !defined(ASIO_WINDOWS_RUNTIME)
-       //   && !defined(__CYGWIN__)
+       //   && !defined(ASIO_CYGWIN_W32_SOCKETS)
 
 #endif // ASIO_DETAIL_DESCRIPTOR_OPS_HPP

@@ -1,4 +1,7 @@
-asio version 1.24.0
-Released Saturday, 13 August 2022.
+asio version 1.40.0
+Released Sunday, 20 December 2026.
 
-See doc/index.html for API documentation and a tutorial.
+This is a stable release.
+
+Visit https://think-async.com/ or see packaged doc/index.html for API
+documentation and a tutorial.

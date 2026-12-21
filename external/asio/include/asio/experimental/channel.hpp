@@ -2,7 +2,7 @@
 // experimental/channel.hpp
 // ~~~~~~~~~~~~~~~~~~~~~~~~
 //
-// Copyright (c) 2003-2022 Christopher M. Kohlhoff (chris at kohlhoff dot com)
+// Copyright (c) 2003-2026 Christopher M. Kohlhoff (chris at kohlhoff dot com)
 //
 // Distributed under the Boost Software License, Version 1.0. (See accompanying
 // file LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)
@@ -15,54 +15,21 @@
 # pragma once
 #endif // defined(_MSC_VER) && (_MSC_VER >= 1200)
 
-#include "asio/detail/config.hpp"
-#include "asio/any_io_executor.hpp"
-#include "asio/detail/type_traits.hpp"
-#include "asio/execution/executor.hpp"
-#include "asio/is_executor.hpp"
-#include "asio/experimental/basic_channel.hpp"
+#include "asio/channel.hpp"
+#include "asio/experimental/channel_error.hpp"
 #include "asio/experimental/channel_traits.hpp"
 
 #include "asio/detail/push_options.hpp"
 
 namespace asio {
+ASIO_INLINE_NAMESPACE_BEGIN
 namespace experimental {
-namespace detail {
 
-template <typename ExecutorOrSignature, typename = void>
-struct channel_type
-{
-  template <typename... Signatures>
-  struct inner
-  {
-    typedef basic_channel<any_io_executor, channel_traits<>,
-        ExecutorOrSignature, Signatures...> type;
-  };
-};
-
-template <typename ExecutorOrSignature>
-struct channel_type<ExecutorOrSignature,
-    typename enable_if<
-      is_executor<ExecutorOrSignature>::value
-        || execution::is_executor<ExecutorOrSignature>::value
-    >::type>
-{
-  template <typename... Signatures>
-  struct inner
-  {
-    typedef basic_channel<ExecutorOrSignature,
-        channel_traits<>, Signatures...> type;
-  };
-};
-
-} // namespace detail
-
-/// Template type alias for common use of channel.
 template <typename ExecutorOrSignature, typename... Signatures>
-using channel = typename detail::channel_type<
-    ExecutorOrSignature>::template inner<Signatures...>::type;
+using channel = asio::channel<ExecutorOrSignature, Signatures...>;
 
 } // namespace experimental
+ASIO_INLINE_NAMESPACE_END
 } // namespace asio
 
 #include "asio/detail/pop_options.hpp"

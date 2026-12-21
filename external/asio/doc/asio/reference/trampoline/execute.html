@@ -1,0 +1,86 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>trampoline::execute</title>
+<link rel="stylesheet" href="../../../boostbook.css" type="text/css">
+<meta name="generator" content="DocBook XSL Stylesheets Vsnapshot">
+<link rel="home" href="../../../index.html" title="Asio">
+<link rel="up" href="../trampoline.html" title="trampoline">
+<link rel="prev" href="dispatch.html" title="trampoline::dispatch">
+<link rel="next" href="get_inner_executor.html" title="trampoline::get_inner_executor">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table cellpadding="2" width="100%"><tr><td valign="top"><img alt="asio C++ library" width="250" height="60" src="../../../asio.png"></td></tr></table>
+<hr>
+<div class="spirit-nav">
+<a accesskey="p" href="dispatch.html"><img src="../../../prev.png" alt="Prev"></a><a accesskey="u" href="../trampoline.html"><img src="../../../up.png" alt="Up"></a><a accesskey="h" href="../../../index.html"><img src="../../../home.png" alt="Home"></a><a accesskey="n" href="get_inner_executor.html"><img src="../../../next.png" alt="Next"></a>
+</div>
+<div class="section">
+<div class="titlepage"><div><div><h4 class="title">
+<a name="asio.reference.trampoline.execute"></a><a class="link" href="execute.html" title="trampoline::execute">trampoline::execute</a>
+</h4></div></div></div>
+<p>
+          <a class="indexterm" name="asio.indexterm.trampoline.execute"></a> 
+Request the executor
+          to invoke the given function object.
+        </p>
+<pre class="programlisting"><span class="keyword">template</span><span class="special">&lt;</span>
+    <span class="keyword">typename</span> <span class="identifier">Function</span><span class="special">&gt;</span>
+<span class="identifier">constraint_t</span><span class="special">&lt;</span> <span class="identifier">traits</span><span class="special">::</span><span class="identifier">execute_member</span><span class="special">&lt;</span> <span class="keyword">const</span> <span class="identifier">Executor</span> <span class="special">&amp;,</span> <span class="identifier">Function</span> <span class="special">&gt;::</span><span class="identifier">is_valid</span><span class="special">,</span> <span class="keyword">void</span> <span class="special">&gt;</span> <span class="identifier">execute</span><span class="special">(</span>
+    <span class="identifier">Function</span> <span class="special">&amp;&amp;</span> <span class="identifier">f</span><span class="special">)</span> <span class="keyword">const</span><span class="special">;</span>
+</pre>
+<p>
+          If there is a trampoline with this executor's identity installed on the
+          current thread, and it has sufficient capacity, the function object is
+          queued on it and invoked as the trampoline is drained. If the trampoline
+          has no more capacity, or has a different identity, the function object
+          is wrapped and submitted to the target executor, so that a trampoline is
+          installed within the target executor's context.
+        </p>
+<p>
+          If there is no trampoline, the function object wrapper is submitted using
+          the <code class="computeroutput"><span class="identifier">blocking</span><span class="special">.</span><span class="identifier">never</span></code> property when this executor's blocking
+          property is <code class="computeroutput"><span class="identifier">blocking</span><span class="special">.</span><span class="identifier">never</span></code>, and is otherwise handed to the
+          target executor as it is, which establishes the trampoline from within
+          the target's own execution.
+        </p>
+<p>
+          The trampoline's <code class="computeroutput"><span class="identifier">inline_exception_handling</span></code>
+          property governs an exception from every function object submitted through
+          this function, including one that the trampoline chooses to run immediately
+          under <code class="computeroutput"><span class="identifier">max_inline_depth</span></code>.
+          Whether a submitted function is queued or run immediately is an optimisation
+          that the caller cannot observe, and it does not alter the handling of an
+          exception that function throws.
+        </p>
+<h6>
+<a name="asio.reference.trampoline.execute.h0"></a>
+          <span class="phrase"><a name="asio.reference.trampoline.execute.parameters"></a></span><a class="link" href="execute.html#asio.reference.trampoline.execute.parameters">Parameters</a>
+        </h6>
+<div class="variablelist">
+<p class="title"><b></b></p>
+<dl class="variablelist">
+<dt><span class="term">f</span></dt>
+<dd>
+<p>
+                The function object to be called. The function signature must be:
+              </p>
+<pre class="programlisting"><span class="keyword">void</span> <span class="identifier">function</span><span class="special">();</span>
+</pre>
+</dd>
+</dl>
+</div>
+</div>
+<div class="copyright-footer">Copyright © 2003-2026 Christopher
+      M. Kohlhoff<p>
+        Distributed under the Boost Software License, Version 1.0. (See accompanying
+        file LICENSE_1_0.txt or copy at <a href="http://www.boost.org/LICENSE_1_0.txt" target="_top">http://www.boost.org/LICENSE_1_0.txt</a>)
+      </p>
+</div>
+<hr>
+<div class="spirit-nav">
+<a accesskey="p" href="dispatch.html"><img src="../../../prev.png" alt="Prev"></a><a accesskey="u" href="../trampoline.html"><img src="../../../up.png" alt="Up"></a><a accesskey="h" href="../../../index.html"><img src="../../../home.png" alt="Home"></a><a accesskey="n" href="get_inner_executor.html"><img src="../../../next.png" alt="Next"></a>
+</div>
+</body>
+</html>

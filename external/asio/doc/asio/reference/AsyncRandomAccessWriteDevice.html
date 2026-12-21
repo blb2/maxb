@@ -3,11 +3,12 @@
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <title>Buffer-oriented asynchronous random-access write device requirements</title>
 <link rel="stylesheet" href="../../boostbook.css" type="text/css">
-<meta name="generator" content="DocBook XSL Stylesheets V1.75.2">
+<meta name="generator" content="DocBook XSL Stylesheets Vsnapshot">
 <link rel="home" href="../../index.html" title="Asio">
 <link rel="up" href="../reference.html" title="Reference">
 <link rel="prev" href="AsyncRandomAccessReadDevice.html" title="Buffer-oriented asynchronous random-access read device requirements">
 <link rel="next" href="AsyncReadStream.html" title="Buffer-oriented asynchronous read stream requirements">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
 <table cellpadding="2" width="100%"><tr><td valign="top"><img alt="asio C++ library" width="250" height="60" src="../../asio.png"></td></tr></table>
@@ -22,7 +23,7 @@
 </h3></div></div></div>
 <p>
         In the table below, <code class="computeroutput"><span class="identifier">a</span></code> denotes
-        an asynchronous write stream object, <code class="computeroutput"><span class="identifier">o</span></code>
+        an asynchronous random-access write device object, <code class="computeroutput"><span class="identifier">o</span></code>
         denotes an offset of type <code class="computeroutput"><span class="identifier">boost</span><span class="special">::</span><span class="identifier">uint64_t</span></code>,
         <code class="computeroutput"><span class="identifier">cb</span></code> denotes an object satisfying
         <a class="link" href="ConstBufferSequence.html" title="Constant buffer sequence requirements">constant buffer sequence</a>
@@ -92,15 +93,12 @@
                   Initiates an asynchronous operation to write one or more bytes
                   of data to the device <code class="computeroutput"><span class="identifier">a</span></code>
                   at offset <code class="computeroutput"><span class="identifier">o</span></code>. The
-                  operation is performed via the <code class="computeroutput"><span class="identifier">io_service</span></code>
-                  object <code class="computeroutput"><span class="identifier">a</span><span class="special">.</span><span class="identifier">get_io_service</span><span class="special">()</span></code>
-                  and behaves according to <a class="link" href="asynchronous_operations.html" title="Requirements on asynchronous operations">asynchronous
-                  operation</a> requirements.<br> <br> The constant buffer
-                  sequence <code class="computeroutput"><span class="identifier">cb</span></code> specifies
-                  memory where the data to be written is located. The <code class="computeroutput"><span class="identifier">async_write_some_at</span></code> operation
-                  shall always write a buffer in the sequence completely before proceeding
-                  to the next.<br> <br> The implementation shall maintain one
-                  or more copies of <code class="computeroutput"><span class="identifier">cb</span></code>
+                  operation is performed via the I/O executor <code class="computeroutput"><span class="identifier">a</span><span class="special">.</span><span class="identifier">get_executor</span><span class="special">()</span></code> and behaves according to <a class="link" href="asynchronous_operations.html" title="Requirements on asynchronous operations">asynchronous operation</a>
+                  requirements.<br> <br> The constant buffer sequence <code class="computeroutput"><span class="identifier">cb</span></code> specifies memory where the
+                  data to be written is located. The <code class="computeroutput"><span class="identifier">async_write_some_at</span></code>
+                  operation shall always write a buffer in the sequence completely
+                  before proceeding to the next.<br> <br> The implementation
+                  shall maintain one or more copies of <code class="computeroutput"><span class="identifier">cb</span></code>
                   until such time as the write operation no longer requires access
                   to the memory specified by the buffers in the sequence. The program
                   must ensure the memory is valid until:<br> <br> — the last copy
@@ -119,14 +117,12 @@
 </div>
 <br class="table-break">
 </div>
-<table xmlns:rev="http://www.cs.rpi.edu/~gregod/boost/tools/doc/revision" width="100%"><tr>
-<td align="left"></td>
-<td align="right"><div class="copyright-footer">Copyright © 2003-2022 Christopher M. Kohlhoff<p>
+<div class="copyright-footer">Copyright © 2003-2026 Christopher
+      M. Kohlhoff<p>
         Distributed under the Boost Software License, Version 1.0. (See accompanying
         file LICENSE_1_0.txt or copy at <a href="http://www.boost.org/LICENSE_1_0.txt" target="_top">http://www.boost.org/LICENSE_1_0.txt</a>)
       </p>
-</div></td>
-</tr></table>
+</div>
 <hr>
 <div class="spirit-nav">
 <a accesskey="p" href="AsyncRandomAccessReadDevice.html"><img src="../../prev.png" alt="Prev"></a><a accesskey="u" href="../reference.html"><img src="../../up.png" alt="Up"></a><a accesskey="h" href="../../index.html"><img src="../../home.png" alt="Home"></a><a accesskey="n" href="AsyncReadStream.html"><img src="../../next.png" alt="Next"></a>

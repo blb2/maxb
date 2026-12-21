@@ -2,7 +2,7 @@
 // detail/impl/dev_poll_reactor.ipp
 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 //
-// Copyright (c) 2003-2022 Christopher M. Kohlhoff (chris at kohlhoff dot com)
+// Copyright (c) 2003-2026 Christopher M. Kohlhoff (chris at kohlhoff dot com)
 //
 // Distributed under the Boost Software License, Version 1.0. (See accompanying
 // file LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)
@@ -28,6 +28,7 @@
 #include "asio/detail/push_options.hpp"
 
 namespace asio {
+ASIO_INLINE_NAMESPACE_BEGIN
 namespace detail {
 
 dev_poll_reactor::dev_poll_reactor(asio::execution_context& ctx)
@@ -66,7 +67,7 @@ void dev_poll_reactor::shutdown()
   timer_queues_.get_all_timers(ops);
 
   scheduler_.abandon_operations(ops);
-} 
+}
 
 void dev_poll_reactor::notify_fork(
     asio::execution_context::fork_event fork_ev)
@@ -148,32 +149,22 @@ void dev_poll_reactor::move_descriptor(socket_type,
 {
 }
 
-void dev_poll_reactor::start_op(int op_type, socket_type descriptor,
-    dev_poll_reactor::per_descriptor_data&, reactor_op* op,
-    bool is_continuation, bool allow_speculative)
+void dev_poll_reactor::call_post_immediate_completion(
+    operation* op, bool is_continuation, const void* self)
 {
-  asio::detail::mutex::scoped_lock lock(mutex_);
+  static_cast<const dev_poll_reactor*>(self)->post_immediate_completion(
+      op, is_continuation);
+}
+
+bool dev_poll_reactor::start_unready_op(int op_type, socket_type descriptor,
+    asio::detail::mutex::scoped_lock& lock, reactor_op* op)
+{
+  ASIO_ASSERT(lock.locked());
 
   if (shutdown_)
   {
-    post_immediate_completion(op, is_continuation);
-    return;
-  }
-
-  if (allow_speculative)
-  {
-    if (op_type != read_op || !op_queue_[except_op].has_operation(descriptor))
-    {
-      if (!op_queue_[op_type].has_operation(descriptor))
-      {
-        if (op->perform())
-        {
-          lock.unlock();
-          scheduler_.post_immediate_completion(op, is_continuation);
-          return;
-        }
-      }
-    }
+    lock.unlock();
+    return true;
   }
 
   bool first = op_queue_[op_type].enqueue_operation(descriptor, op);
@@ -193,6 +184,8 @@ void dev_poll_reactor::start_op(int op_type, socket_type descriptor,
       ev.events |= POLLPRI;
     interrupter_.interrupt();
   }
+
+  return false;
 }
 
 void dev_poll_reactor::cancel_ops(socket_type descriptor,
@@ -299,7 +292,7 @@ void dev_poll_reactor::run(long usec, op_queue<operation>& ops)
 
   // Block on the /dev/poll descriptor.
   ::pollfd events[128] = { { 0, 0, 0 } };
-  ::dvpoll dp = { 0, 0, 0 };
+  ::dvpoll dp = {};
   dp.dp_fds = events;
   dp.dp_nfds = 128;
   dp.dp_timeout = timeout;
@@ -451,6 +444,7 @@ void dev_poll_reactor::cancel_ops_unlocked(socket_type descriptor,
 }
 
 } // namespace detail
+ASIO_INLINE_NAMESPACE_END
 } // namespace asio
 
 #include "asio/detail/pop_options.hpp"

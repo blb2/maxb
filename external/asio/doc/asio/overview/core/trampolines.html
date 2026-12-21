@@ -1,0 +1,103 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Trampolines: Run Nested Work Without Recursion</title>
+<link rel="stylesheet" href="../../../boostbook.css" type="text/css">
+<meta name="generator" content="DocBook XSL Stylesheets Vsnapshot">
+<link rel="home" href="../../../index.html" title="Asio">
+<link rel="up" href="../core.html" title="Core Concepts and Functionality">
+<link rel="prev" href="strands.html" title="Strands: Use Threads Without Explicit Locking">
+<link rel="next" href="buffers.html" title="Buffers">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table cellpadding="2" width="100%"><tr><td valign="top"><img alt="asio C++ library" width="250" height="60" src="../../../asio.png"></td></tr></table>
+<hr>
+<div class="spirit-nav">
+<a accesskey="p" href="strands.html"><img src="../../../prev.png" alt="Prev"></a><a accesskey="u" href="../core.html"><img src="../../../up.png" alt="Up"></a><a accesskey="h" href="../../../index.html"><img src="../../../home.png" alt="Home"></a><a accesskey="n" href="buffers.html"><img src="../../../next.png" alt="Next"></a>
+</div>
+<div class="section">
+<div class="titlepage"><div><div><h4 class="title">
+<a name="asio.overview.core.trampolines"></a><a class="link" href="trampolines.html" title="Trampolines: Run Nested Work Without Recursion">Trampolines: Run Nested
+        Work Without Recursion</a>
+</h4></div></div></div>
+<p>
+          A trampoline is an executor adapter that changes how function objects are
+          executed when they are submitted from within a function object that is
+          already running on the trampoline. Rather than being invoked recursively,
+          or returned to the target executor's queue, these nested submissions are
+          added to a queue on the current thread. They are then invoked, in order,
+          once the current function object returns.
+        </p>
+<p>
+          A trampoline is created by calling <code class="computeroutput"><span class="identifier">make_trampoline</span><span class="special">()</span></code> with a target executor and the maximum
+          number of calls that may be queued:
+        </p>
+<pre class="programlisting"><span class="keyword">auto</span> <span class="identifier">ex</span> <span class="special">=</span> <span class="identifier">asio</span><span class="special">::</span><span class="identifier">make_trampoline</span><span class="special">(</span><span class="identifier">my_io_context</span><span class="special">.</span><span class="identifier">get_executor</span><span class="special">(),</span> <span class="number">64</span><span class="special">);</span>
+</pre>
+<p>
+          A function object that is submitted to the trampoline from outside is passed
+          to the target executor, which invokes it within a newly installed trampoline.
+          While it runs, any function objects submitted through the same trampoline,
+          whether by <code class="computeroutput"><span class="identifier">post</span><span class="special">()</span></code>
+          or <code class="computeroutput"><span class="identifier">dispatch</span><span class="special">()</span></code>,
+          are added to the trampoline's queue. These queued function objects run
+          ahead of any other work that is pending on the target executor. Once the
+          trampoline has run the maximum number of calls, further submissions are
+          passed to the target executor as usual, so that other pending work is not
+          starved.
+        </p>
+<p>
+          A trampoline is particularly useful when combined with immediate completion.
+          When an asynchronous operation completes immediately, and its completion
+          handler starts another operation that also completes immediately, delivering
+          the completion handlers via an <code class="computeroutput"><span class="identifier">inline_executor</span></code>
+          results in unbounded recursion. By delivering them through a trampoline
+          instead, each completion handler is invoked after the previous one returns:
+        </p>
+<pre class="programlisting"><span class="identifier">my_socket</span><span class="special">.</span><span class="identifier">async_read_some</span><span class="special">(</span><span class="identifier">my_buffer</span><span class="special">,</span>
+    <span class="identifier">asio</span><span class="special">::</span><span class="identifier">bind_immediate_executor</span><span class="special">(</span>
+      <span class="identifier">my_trampoline</span><span class="special">,</span>
+      <span class="special">[](</span><span class="identifier">error_code</span> <span class="identifier">e</span><span class="special">,</span> <span class="identifier">size_t</span> <span class="identifier">n</span><span class="special">)</span>
+      <span class="special">{</span>
+        <span class="comment">// ...</span>
+      <span class="special">}</span>
+    <span class="special">)</span>
+  <span class="special">);</span>
+</pre>
+<p>
+          The <code class="computeroutput"><span class="identifier">make_trampoline</span><span class="special">()</span></code>
+          function also accepts an optional maximum inline depth. When this is non-zero,
+          a function object submitted by <code class="computeroutput"><span class="identifier">dispatch</span><span class="special">()</span></code> may be invoked immediately, rather than
+          queued, provided the nesting of such calls does not exceed this depth.
+        </p>
+<p>
+          Each trampoline created by <code class="computeroutput"><span class="identifier">make_trampoline</span><span class="special">()</span></code> has its own identity, which is shared
+          by all copies of the trampoline executor. Function objects are added to
+          an installed trampoline's queue only when they are submitted through a
+          trampoline executor with the same identity.
+        </p>
+<h6>
+<a name="asio.overview.core.trampolines.h0"></a>
+          <span class="phrase"><a name="asio.overview.core.trampolines.see_also"></a></span><a class="link" href="trampolines.html#asio.overview.core.trampolines.see_also">See
+          Also</a>
+        </h6>
+<p>
+          <a class="link" href="../../reference/trampoline.html" title="trampoline">trampoline</a>, <a class="link" href="../../reference/make_trampoline.html" title="make_trampoline">make_trampoline</a>,
+          <a class="link" href="../../reference/bind_immediate_executor.html" title="bind_immediate_executor">bind_immediate_executor</a>,
+          <a class="link" href="../composition/immediate_completion.html" title="Customising Immediate Completion">Customising
+          Immediate Completion</a>.
+        </p>
+</div>
+<div class="copyright-footer">Copyright © 2003-2026 Christopher
+      M. Kohlhoff<p>
+        Distributed under the Boost Software License, Version 1.0. (See accompanying
+        file LICENSE_1_0.txt or copy at <a href="http://www.boost.org/LICENSE_1_0.txt" target="_top">http://www.boost.org/LICENSE_1_0.txt</a>)
+      </p>
+</div>
+<hr>
+<div class="spirit-nav">
+<a accesskey="p" href="strands.html"><img src="../../../prev.png" alt="Prev"></a><a accesskey="u" href="../core.html"><img src="../../../up.png" alt="Up"></a><a accesskey="h" href="../../../index.html"><img src="../../../home.png" alt="Home"></a><a accesskey="n" href="buffers.html"><img src="../../../next.png" alt="Next"></a>
+</div>
+</body>
+</html>

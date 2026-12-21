@@ -2,7 +2,7 @@
 // ip/multicast.hpp
 // ~~~~~~~~~~~~~~~~
 //
-// Copyright (c) 2003-2022 Christopher M. Kohlhoff (chris at kohlhoff dot com)
+// Copyright (c) 2003-2026 Christopher M. Kohlhoff (chris at kohlhoff dot com)
 //
 // Distributed under the Boost Software License, Version 1.0. (See accompanying
 // file LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)
@@ -22,6 +22,7 @@
 #include "asio/detail/push_options.hpp"
 
 namespace asio {
+ASIO_INLINE_NAMESPACE_BEGIN
 namespace ip {
 namespace multicast {
 
@@ -35,7 +36,7 @@ namespace multicast {
  * asio::ip::udp::socket socket(my_context);
  * ...
  * asio::ip::address multicast_address =
- *   asio::ip::address::from_string("225.0.0.1");
+ *   asio::ip::make_address("225.0.0.1");
  * asio::ip::multicast::join_group option(multicast_address);
  * socket.set_option(option);
  * @endcode
@@ -63,7 +64,7 @@ typedef asio::ip::detail::socket_option::multicast_request<
  * asio::ip::udp::socket socket(my_context);
  * ...
  * asio::ip::address multicast_address =
- *   asio::ip::address::from_string("225.0.0.1");
+ *   asio::ip::make_address("225.0.0.1");
  * asio::ip::multicast::leave_group option(multicast_address);
  * socket.set_option(option);
  * @endcode
@@ -85,13 +86,17 @@ typedef asio::ip::detail::socket_option::multicast_request<
 /**
  * Implements the IPPROTO_IP/IP_MULTICAST_IF socket option.
  *
+ * For IPv4, the outbound interface may be specified using an IPv4 address.
+ * For IPv6, an interface index must be used, since an IPv6 address does not
+ * uniquely identify a network interface.
+ *
  * @par Examples
  * Setting the option:
  * @code
  * asio::ip::udp::socket socket(my_context);
  * ...
  * asio::ip::address_v4 local_interface =
- *   asio::ip::address_v4::from_string("1.2.3.4");
+ *   asio::ip::make_address_v4("1.2.3.4");
  * asio::ip::multicast::outbound_interface option(local_interface);
  * socket.set_option(option);
  * @endcode
@@ -184,6 +189,7 @@ typedef asio::ip::detail::socket_option::multicast_enable_loopback<
 
 } // namespace multicast
 } // namespace ip
+ASIO_INLINE_NAMESPACE_END
 } // namespace asio
 
 #include "asio/detail/pop_options.hpp"

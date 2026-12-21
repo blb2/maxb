@@ -1,0 +1,110 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>make_trampoline (1 of 2 overloads)</title>
+<link rel="stylesheet" href="../../../boostbook.css" type="text/css">
+<meta name="generator" content="DocBook XSL Stylesheets Vsnapshot">
+<link rel="home" href="../../../index.html" title="Asio">
+<link rel="up" href="../make_trampoline.html" title="make_trampoline">
+<link rel="prev" href="../make_trampoline.html" title="make_trampoline">
+<link rel="next" href="overload2.html" title="make_trampoline (2 of 2 overloads)">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table cellpadding="2" width="100%"><tr><td valign="top"><img alt="asio C++ library" width="250" height="60" src="../../../asio.png"></td></tr></table>
+<hr>
+<div class="spirit-nav">
+<a accesskey="p" href="../make_trampoline.html"><img src="../../../prev.png" alt="Prev"></a><a accesskey="u" href="../make_trampoline.html"><img src="../../../up.png" alt="Up"></a><a accesskey="h" href="../../../index.html"><img src="../../../home.png" alt="Home"></a><a accesskey="n" href="overload2.html"><img src="../../../next.png" alt="Next"></a>
+</div>
+<div class="section">
+<div class="titlepage"><div><div><h4 class="title">
+<a name="asio.reference.make_trampoline.overload1"></a><a class="link" href="overload1.html" title="make_trampoline (1 of 2 overloads)">make_trampoline
+        (1 of 2 overloads)</a>
+</h4></div></div></div>
+<p>
+          Create a <a class="link" href="../trampoline.html" title="trampoline"><code class="computeroutput"><span class="identifier">trampoline</span></code></a>
+          object for an executor.
+        </p>
+<pre class="programlisting"><span class="keyword">template</span><span class="special">&lt;</span>
+    <span class="keyword">typename</span> <a class="link" href="../Executor1.html" title="Executor requirements">Executor</a><span class="special">,</span>
+      <span class="special">=</span> <span class="identifier">constraint_t</span><span class="special">&lt;</span>      <span class="identifier">is_executor</span><span class="special">&lt;</span><span class="identifier">Executor</span><span class="special">&gt;::</span><span class="identifier">value</span> <span class="special">||</span> <span class="identifier">execution</span><span class="special">::</span><span class="identifier">is_executor</span><span class="special">&lt;</span><span class="identifier">Executor</span><span class="special">&gt;::</span><span class="identifier">value</span>    <span class="special">&gt;&gt;</span>
+<span class="identifier">trampoline</span><span class="special">&lt;</span> <span class="identifier">Executor</span> <span class="special">&gt;</span> <span class="identifier">make_trampoline</span><span class="special">(</span>
+    <span class="keyword">const</span> <span class="identifier">Executor</span> <span class="special">&amp;</span> <span class="identifier">ex</span><span class="special">,</span>
+    <span class="identifier">std</span><span class="special">::</span><span class="identifier">size_t</span> <span class="identifier">calls</span><span class="special">,</span>
+    <span class="identifier">std</span><span class="special">::</span><span class="identifier">size_t</span> <span class="identifier">max_inline_depth</span> <span class="special">=</span> <span class="number">0</span><span class="special">);</span>
+</pre>
+<h6>
+<a name="asio.reference.make_trampoline.overload1.h0"></a>
+          <span class="phrase"><a name="asio.reference.make_trampoline.overload1.parameters"></a></span><a class="link" href="overload1.html#asio.reference.make_trampoline.overload1.parameters">Parameters</a>
+        </h6>
+<div class="variablelist">
+<p class="title"><b></b></p>
+<dl class="variablelist">
+<dt><span class="term">ex</span></dt>
+<dd><p>
+                The target executor.
+              </p></dd>
+<dt><span class="term">calls</span></dt>
+<dd><p>
+                The maximum number of additional calls (i.e. excluding the call that
+                installs the trampoline) that can be run on the trampoline, if the
+                returned executor installs the trampoline. Pass <code class="computeroutput"><span class="special">(</span><span class="identifier">std</span><span class="special">::</span><span class="identifier">numeric_limits</span><span class="special">&lt;</span><span class="identifier">std</span><span class="special">::</span><span class="identifier">size_t</span><span class="special">&gt;::</span><span class="identifier">max</span><span class="special">)()</span></code>
+                to specify that the trampoline places no bound on the number of calls.
+              </p></dd>
+<dt><span class="term">max_inline_depth</span></dt>
+<dd><p>
+                The deepest a <code class="computeroutput"><span class="identifier">blocking</span><span class="special">.</span><span class="identifier">possibly</span></code>
+                <code class="computeroutput"><span class="identifier">execute</span><span class="special">()</span></code>
+                made from inside this trampoline's own frame may run immediately
+                rather than queue, counting the nesting of such immediate calls already
+                underway. A nested function that runs this way runs before the remainder
+                of its caller, ahead of whatever is already queued on the frame.
+                It still spends one of <code class="computeroutput"><span class="identifier">calls</span></code>,
+                the same as a queued call. A value of 0, the default, means that
+                every dispatched function is queued, and runs only as the frame is
+                drained.
+              </p></dd>
+</dl>
+</div>
+<h6>
+<a name="asio.reference.make_trampoline.overload1.h1"></a>
+          <span class="phrase"><a name="asio.reference.make_trampoline.overload1.exceptions"></a></span><a class="link" href="overload1.html#asio.reference.make_trampoline.overload1.exceptions">Exceptions</a>
+        </h6>
+<div class="variablelist">
+<p class="title"><b></b></p>
+<dl class="variablelist">
+<dt><span class="term">std::out_of_range</span></dt>
+<dd><p>
+                if <code class="computeroutput"><span class="identifier">max_inline_depth</span></code>
+                is greater than 255.
+              </p></dd>
+</dl>
+</div>
+<h6>
+<a name="asio.reference.make_trampoline.overload1.h2"></a>
+          <span class="phrase"><a name="asio.reference.make_trampoline.overload1.return_value"></a></span><a class="link" href="overload1.html#asio.reference.make_trampoline.overload1.return_value">Return
+          Value</a>
+        </h6>
+<p>
+          A <code class="computeroutput"><span class="identifier">trampoline</span></code> constructed
+          with the specified executor, and a freshly allocated identity. Passing
+          an existing <code class="computeroutput"><span class="identifier">trampoline</span></code>
+          as <code class="computeroutput"><span class="identifier">ex</span></code> is not a special
+          case. As with <code class="computeroutput"><span class="identifier">make_strand</span></code>
+          wrapping an existing strand, it creates a new trampoline, with its own
+          fresh identity, over that one as its target. The two do not join each other's
+          trampolines.
+        </p>
+</div>
+<div class="copyright-footer">Copyright © 2003-2026 Christopher
+      M. Kohlhoff<p>
+        Distributed under the Boost Software License, Version 1.0. (See accompanying
+        file LICENSE_1_0.txt or copy at <a href="http://www.boost.org/LICENSE_1_0.txt" target="_top">http://www.boost.org/LICENSE_1_0.txt</a>)
+      </p>
+</div>
+<hr>
+<div class="spirit-nav">
+<a accesskey="p" href="../make_trampoline.html"><img src="../../../prev.png" alt="Prev"></a><a accesskey="u" href="../make_trampoline.html"><img src="../../../up.png" alt="Up"></a><a accesskey="h" href="../../../index.html"><img src="../../../home.png" alt="Home"></a><a accesskey="n" href="overload2.html"><img src="../../../next.png" alt="Next"></a>
+</div>
+</body>
+</html>

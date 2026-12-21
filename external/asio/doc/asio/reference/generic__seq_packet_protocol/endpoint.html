@@ -3,11 +3,12 @@
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <title>generic::seq_packet_protocol::endpoint</title>
 <link rel="stylesheet" href="../../../boostbook.css" type="text/css">
-<meta name="generator" content="DocBook XSL Stylesheets V1.75.2">
+<meta name="generator" content="DocBook XSL Stylesheets Vsnapshot">
 <link rel="home" href="../../../index.html" title="Asio">
 <link rel="up" href="../generic__seq_packet_protocol.html" title="generic::seq_packet_protocol">
 <link rel="prev" href="../generic__seq_packet_protocol.html" title="generic::seq_packet_protocol">
 <link rel="next" href="family.html" title="generic::seq_packet_protocol::family">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
 <table cellpadding="2" width="100%"><tr><td valign="top"><img alt="asio C++ library" width="250" height="60" src="../../../asio.png"></td></tr></table>
@@ -28,7 +29,7 @@ The
 </pre>
 <h6>
 <a name="asio.reference.generic__seq_packet_protocol.endpoint.h0"></a>
-          <span><a name="asio.reference.generic__seq_packet_protocol.endpoint.types"></a></span><a class="link" href="endpoint.html#asio.reference.generic__seq_packet_protocol.endpoint.types">Types</a>
+          <span class="phrase"><a name="asio.reference.generic__seq_packet_protocol.endpoint.types"></a></span><a class="link" href="endpoint.html#asio.reference.generic__seq_packet_protocol.endpoint.types">Types</a>
         </h6>
 <div class="informaltable"><table class="table">
 <colgroup>
@@ -77,7 +78,7 @@ The
 </table></div>
 <h6>
 <a name="asio.reference.generic__seq_packet_protocol.endpoint.h1"></a>
-          <span><a name="asio.reference.generic__seq_packet_protocol.endpoint.member_functions"></a></span><a class="link" href="endpoint.html#asio.reference.generic__seq_packet_protocol.endpoint.member_functions">Member
+          <span class="phrase"><a name="asio.reference.generic__seq_packet_protocol.endpoint.member_functions"></a></span><a class="link" href="endpoint.html#asio.reference.generic__seq_packet_protocol.endpoint.member_functions">Member
           Functions</a>
         </h6>
 <div class="informaltable"><table class="table">
@@ -109,6 +110,7 @@ The
                     Default constructor. <br> <span class="silver"> —</span><br> Construct an endpoint from
                     the specified socket address. <br> <span class="silver"> —</span><br> Construct an endpoint
                     from the specific endpoint type. <br> <span class="silver"> —</span><br> Copy constructor.
+                    <br> <span class="silver"> —</span><br> Move constructor.
                   </p>
                 </td>
 </tr>
@@ -144,7 +146,8 @@ The
                 </td>
 <td>
                   <p>
-                    Assign from another endpoint.
+                    Assign from another endpoint. <br> <span class="silver"> —</span><br> Move-assign from
+                    another endpoint.
                   </p>
                 </td>
 </tr>
@@ -188,7 +191,7 @@ The
 </table></div>
 <h6>
 <a name="asio.reference.generic__seq_packet_protocol.endpoint.h2"></a>
-          <span><a name="asio.reference.generic__seq_packet_protocol.endpoint.friends"></a></span><a class="link" href="endpoint.html#asio.reference.generic__seq_packet_protocol.endpoint.friends">Friends</a>
+          <span class="phrase"><a name="asio.reference.generic__seq_packet_protocol.endpoint.friends"></a></span><a class="link" href="endpoint.html#asio.reference.generic__seq_packet_protocol.endpoint.friends">Friends</a>
         </h6>
 <div class="informaltable"><table class="table">
 <colgroup>
@@ -288,14 +291,14 @@ The
         </p>
 <h6>
 <a name="asio.reference.generic__seq_packet_protocol.endpoint.h3"></a>
-          <span><a name="asio.reference.generic__seq_packet_protocol.endpoint.remarks"></a></span><a class="link" href="endpoint.html#asio.reference.generic__seq_packet_protocol.endpoint.remarks">Remarks</a>
+          <span class="phrase"><a name="asio.reference.generic__seq_packet_protocol.endpoint.remarks"></a></span><a class="link" href="endpoint.html#asio.reference.generic__seq_packet_protocol.endpoint.remarks">Remarks</a>
         </h6>
 <p>
-          The socket types sockaddr type must be able to fit into a <code class="computeroutput"><span class="identifier">sockaddr_storage</span></code> structure.
+          The socket type's sockaddr type must be able to fit into a <code class="computeroutput"><span class="identifier">sockaddr_storage</span></code> structure.
         </p>
 <h6>
 <a name="asio.reference.generic__seq_packet_protocol.endpoint.h4"></a>
-          <span><a name="asio.reference.generic__seq_packet_protocol.endpoint.thread_safety"></a></span><a class="link" href="endpoint.html#asio.reference.generic__seq_packet_protocol.endpoint.thread_safety">Thread
+          <span class="phrase"><a name="asio.reference.generic__seq_packet_protocol.endpoint.thread_safety"></a></span><a class="link" href="endpoint.html#asio.reference.generic__seq_packet_protocol.endpoint.thread_safety">Thread
           Safety</a>
         </h6>
 <p>
@@ -306,7 +309,7 @@ The
         </p>
 <h6>
 <a name="asio.reference.generic__seq_packet_protocol.endpoint.h5"></a>
-          <span><a name="asio.reference.generic__seq_packet_protocol.endpoint.requirements"></a></span><a class="link" href="endpoint.html#asio.reference.generic__seq_packet_protocol.endpoint.requirements">Requirements</a>
+          <span class="phrase"><a name="asio.reference.generic__seq_packet_protocol.endpoint.requirements"></a></span><a class="link" href="endpoint.html#asio.reference.generic__seq_packet_protocol.endpoint.requirements">Requirements</a>
         </h6>
 <p>
           <span class="emphasis"><em>Header: </em></span><code class="literal">asio/generic/seq_packet_protocol.hpp</code>
@@ -315,14 +318,12 @@ The
           <span class="emphasis"><em>Convenience header: </em></span><code class="literal">asio.hpp</code>
         </p>
 </div>
-<table xmlns:rev="http://www.cs.rpi.edu/~gregod/boost/tools/doc/revision" width="100%"><tr>
-<td align="left"></td>
-<td align="right"><div class="copyright-footer">Copyright © 2003-2022 Christopher M. Kohlhoff<p>
+<div class="copyright-footer">Copyright © 2003-2026 Christopher
+      M. Kohlhoff<p>
         Distributed under the Boost Software License, Version 1.0. (See accompanying
         file LICENSE_1_0.txt or copy at <a href="http://www.boost.org/LICENSE_1_0.txt" target="_top">http://www.boost.org/LICENSE_1_0.txt</a>)
       </p>
-</div></td>
-</tr></table>
+</div>
 <hr>
 <div class="spirit-nav">
 <a accesskey="p" href="../generic__seq_packet_protocol.html"><img src="../../../prev.png" alt="Prev"></a><a accesskey="u" href="../generic__seq_packet_protocol.html"><img src="../../../up.png" alt="Up"></a><a accesskey="h" href="../../../index.html"><img src="../../../home.png" alt="Home"></a><a accesskey="n" href="family.html"><img src="../../../next.png" alt="Next"></a>

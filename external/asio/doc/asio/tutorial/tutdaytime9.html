@@ -1,0 +1,190 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Daytime.9 - An asynchronous TCP daytime client with timeouts</title>
+<link rel="stylesheet" href="../../boostbook.css" type="text/css">
+<meta name="generator" content="DocBook XSL Stylesheets Vsnapshot">
+<link rel="home" href="../../index.html" title="Asio">
+<link rel="up" href="../tutorial.html" title="Tutorial">
+<link rel="prev" href="tutdaytime8/src.html" title="Source listing for Daytime.8">
+<link rel="next" href="tutdaytime9/src.html" title="Source listing for Daytime.9">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table cellpadding="2" width="100%"><tr><td valign="top"><img alt="asio C++ library" width="250" height="60" src="../../asio.png"></td></tr></table>
+<hr>
+<div class="spirit-nav">
+<a accesskey="p" href="tutdaytime8/src.html"><img src="../../prev.png" alt="Prev"></a><a accesskey="u" href="../tutorial.html"><img src="../../up.png" alt="Up"></a><a accesskey="h" href="../../index.html"><img src="../../home.png" alt="Home"></a><a accesskey="n" href="tutdaytime9/src.html"><img src="../../next.png" alt="Next"></a>
+</div>
+<div class="section">
+<div class="titlepage"><div><div><h3 class="title">
+<a name="asio.tutorial.tutdaytime9"></a><a class="link" href="tutdaytime9.html" title="Daytime.9 - An asynchronous TCP daytime client with timeouts">Daytime.9 - An asynchronous
+      TCP daytime client with timeouts</a>
+</h3></div></div></div>
+<p>
+        In this tutorial we will rewrite the synchronous TCP daytime client from
+        tutorial Daytime.1 as a coroutine, and add timeouts so that the client does
+        not wait forever for a server that fails to respond. This tutorial program
+        requires a compiler that supports C++20 coroutines.
+      </p>
+<pre class="programlisting"><span class="special">#</span><span class="identifier">include</span> <span class="special">&lt;</span><span class="identifier">array</span><span class="special">&gt;</span>
+<span class="special">#</span><span class="identifier">include</span> <span class="special">&lt;</span><span class="identifier">exception</span><span class="special">&gt;</span>
+<span class="special">#</span><span class="identifier">include</span> <span class="special">&lt;</span><span class="identifier">iostream</span><span class="special">&gt;</span>
+<span class="special">#</span><span class="identifier">include</span> <span class="special">&lt;</span><span class="identifier">string</span><span class="special">&gt;</span>
+<span class="special">#</span><span class="identifier">include</span> <span class="special">&lt;</span><span class="identifier">asio</span><span class="special">.</span><span class="identifier">hpp</span><span class="special">&gt;</span>
+
+<span class="keyword">using</span> <span class="identifier">asio</span><span class="special">::</span><span class="identifier">ip</span><span class="special">::</span><span class="identifier">tcp</span><span class="special">;</span>
+</pre>
+<p>
+        The work of the client is done by a coroutine called <code class="computeroutput"><span class="identifier">get_daytime</span><span class="special">()</span></code>, which is given the name of the server.
+        We obtain the executor that the coroutine is running on, which we will use
+        to construct the I/O objects.
+      </p>
+<pre class="programlisting"><span class="identifier">asio</span><span class="special">::</span><span class="identifier">awaitable</span><span class="special">&lt;</span><span class="keyword">void</span><span class="special">&gt;</span> <span class="identifier">get_daytime</span><span class="special">(</span><span class="identifier">std</span><span class="special">::</span><span class="identifier">string</span> <span class="identifier">host</span><span class="special">)</span>
+<span class="special">{</span>
+  <span class="keyword">auto</span> <span class="identifier">executor</span> <span class="special">=</span> <span class="identifier">co_await</span> <span class="identifier">asio</span><span class="special">::</span><span class="identifier">this_coro</span><span class="special">::</span><span class="identifier">executor</span><span class="special">;</span>
+</pre>
+<p>
+        As in tutorial Daytime.1, we use an <a class="link" href="../reference/ip__tcp/resolver.html" title="ip::tcp::resolver">ip::tcp::resolver</a>
+        object to turn the server name into a list of endpoints. This time the coroutine
+        waits for <a class="link" href="../reference/ip__basic_resolver/async_resolve.html" title="ip::basic_resolver::async_resolve">ip::tcp::resolver::async_resolve()</a>
+        to complete.
+      </p>
+<pre class="programlisting">  <span class="identifier">tcp</span><span class="special">::</span><span class="identifier">resolver</span> <span class="identifier">resolver</span><span class="special">(</span><span class="identifier">executor</span><span class="special">);</span>
+  <span class="identifier">tcp</span><span class="special">::</span><span class="identifier">resolver</span><span class="special">::</span><span class="identifier">results_type</span> <span class="identifier">endpoints</span> <span class="special">=</span>
+    <span class="identifier">co_await</span> <span class="identifier">resolver</span><span class="special">.</span><span class="identifier">async_resolve</span><span class="special">(</span><span class="identifier">host</span><span class="special">,</span> <span class="string">"daytime"</span><span class="special">);</span>
+</pre>
+<p>
+        Next we create and connect the socket. The asio::async_connect() function
+        tries each endpoint in turn, just as asio::connect() did.
+      </p>
+<p>
+        We supply the asio::cancel_after completion token adapter, which adds a timeout
+        to the operation. If the connection has not been established within 10 seconds,
+        the operation is cancelled and fails with the asio::error::operation_aborted
+        error. We have not given asio::cancel_after a completion token to wrap, so
+        it uses the operation's default completion token, asio::deferred. The coroutine
+        can still wait for the result using <code class="computeroutput"><span class="identifier">co_await</span></code>.
+      </p>
+<pre class="programlisting">  <span class="identifier">tcp</span><span class="special">::</span><span class="identifier">socket</span> <span class="identifier">socket</span><span class="special">(</span><span class="identifier">executor</span><span class="special">);</span>
+  <span class="identifier">co_await</span> <span class="identifier">asio</span><span class="special">::</span><span class="identifier">async_connect</span><span class="special">(</span><span class="identifier">socket</span><span class="special">,</span> <span class="identifier">endpoints</span><span class="special">,</span>
+      <span class="identifier">asio</span><span class="special">::</span><span class="identifier">cancel_after</span><span class="special">(</span><span class="identifier">asio</span><span class="special">::</span><span class="identifier">chrono</span><span class="special">::</span><span class="identifier">seconds</span><span class="special">(</span><span class="number">10</span><span class="special">)));</span>
+</pre>
+<p>
+        Since an operation called without a completion token returns a deferred operation,
+        the same thing can also be written using the pipe operator:
+      </p>
+<pre class="programlisting"><span class="identifier">co_await</span> <span class="special">(</span><span class="identifier">asio</span><span class="special">::</span><span class="identifier">async_connect</span><span class="special">(</span><span class="identifier">socket</span><span class="special">,</span> <span class="identifier">endpoints</span><span class="special">)</span>
+    <span class="special">|</span> <span class="identifier">asio</span><span class="special">::</span><span class="identifier">cancel_after</span><span class="special">(</span><span class="identifier">asio</span><span class="special">::</span><span class="identifier">chrono</span><span class="special">::</span><span class="identifier">seconds</span><span class="special">(</span><span class="number">10</span><span class="special">)));</span>
+</pre>
+<p>
+        The pipe operator passes the completion token on its right to the deferred
+        operation on its left. The parentheses are required because <code class="computeroutput"><span class="identifier">co_await</span></code> binds more tightly than the pipe
+        operator.
+      </p>
+<p>
+        The timeout's wait runs in parallel with the operation, so asio::cancel_after
+        requires the operation to be performed within an implicit or explicit strand.
+        Calling asio::io_context::run() from only one thread, as this program does,
+        provides an implicit strand.
+      </p>
+<p>
+        The connection is open. All we need to do now is read the response from the
+        daytime service. Each read is given its own 10 second timeout.
+      </p>
+<pre class="programlisting">  <span class="keyword">try</span>
+  <span class="special">{</span>
+    <span class="keyword">for</span> <span class="special">(;;)</span>
+    <span class="special">{</span>
+      <span class="identifier">std</span><span class="special">::</span><span class="identifier">array</span><span class="special">&lt;</span><span class="keyword">char</span><span class="special">,</span> <span class="number">128</span><span class="special">&gt;</span> <span class="identifier">buf</span><span class="special">;</span>
+
+      <span class="identifier">size_t</span> <span class="identifier">len</span> <span class="special">=</span> <span class="identifier">co_await</span> <span class="identifier">socket</span><span class="special">.</span><span class="identifier">async_read_some</span><span class="special">(</span><span class="identifier">asio</span><span class="special">::</span><span class="identifier">buffer</span><span class="special">(</span><span class="identifier">buf</span><span class="special">),</span>
+          <span class="identifier">asio</span><span class="special">::</span><span class="identifier">cancel_after</span><span class="special">(</span><span class="identifier">asio</span><span class="special">::</span><span class="identifier">chrono</span><span class="special">::</span><span class="identifier">seconds</span><span class="special">(</span><span class="number">10</span><span class="special">)));</span>
+
+      <span class="identifier">std</span><span class="special">::</span><span class="identifier">cout</span><span class="special">.</span><span class="identifier">write</span><span class="special">(</span><span class="identifier">buf</span><span class="special">.</span><span class="identifier">data</span><span class="special">(),</span> <span class="identifier">len</span><span class="special">);</span>
+    <span class="special">}</span>
+  <span class="special">}</span>
+</pre>
+<p>
+        When the server closes the connection, the read fails with the asio::error::eof
+        error. In a coroutine this error is thrown as an exception, which is how
+        the loop ends. We catch the exception and rethrow any other error, such as
+        the asio::error::operation_aborted error from a read that has timed out.
+      </p>
+<pre class="programlisting">  <span class="keyword">catch</span> <span class="special">(</span><span class="identifier">std</span><span class="special">::</span><span class="identifier">system_error</span><span class="special">&amp;</span> <span class="identifier">e</span><span class="special">)</span>
+  <span class="special">{</span>
+    <span class="keyword">if</span> <span class="special">(</span><span class="identifier">e</span><span class="special">.</span><span class="identifier">code</span><span class="special">()</span> <span class="special">!=</span> <span class="identifier">asio</span><span class="special">::</span><span class="identifier">error</span><span class="special">::</span><span class="identifier">eof</span><span class="special">)</span>
+      <span class="keyword">throw</span><span class="special">;</span> <span class="comment">// Some other error.</span>
+  <span class="special">}</span>
+<span class="special">}</span>
+</pre>
+<p>
+        The <code class="computeroutput"><span class="identifier">main</span></code> function checks
+        the command line arguments and creates the <a class="link" href="../reference/io_context.html" title="io_context">io_context</a>
+        object, as in tutorial Daytime.1.
+      </p>
+<pre class="programlisting"><span class="keyword">int</span> <span class="identifier">main</span><span class="special">(</span><span class="keyword">int</span> <span class="identifier">argc</span><span class="special">,</span> <span class="keyword">char</span><span class="special">*</span> <span class="identifier">argv</span><span class="special">[])</span>
+<span class="special">{</span>
+  <span class="keyword">try</span>
+  <span class="special">{</span>
+    <span class="keyword">if</span> <span class="special">(</span><span class="identifier">argc</span> <span class="special">!=</span> <span class="number">2</span><span class="special">)</span>
+    <span class="special">{</span>
+      <span class="identifier">std</span><span class="special">::</span><span class="identifier">cerr</span> <span class="special">&lt;&lt;</span> <span class="string">"Usage: client &lt;host&gt;"</span> <span class="special">&lt;&lt;</span> <span class="identifier">std</span><span class="special">::</span><span class="identifier">endl</span><span class="special">;</span>
+      <span class="keyword">return</span> <span class="number">1</span><span class="special">;</span>
+    <span class="special">}</span>
+
+    <span class="identifier">asio</span><span class="special">::</span><span class="identifier">io_context</span> <span class="identifier">io_context</span><span class="special">;</span>
+</pre>
+<p>
+        We start the coroutine using asio::co_spawn(), with the same completion handler
+        as in tutorial Daytime.8. If the coroutine ends with an exception, it is
+        rethrown from asio::io_context::run().
+      </p>
+<pre class="programlisting">    <span class="identifier">asio</span><span class="special">::</span><span class="identifier">co_spawn</span><span class="special">(</span><span class="identifier">io_context</span><span class="special">,</span> <span class="identifier">get_daytime</span><span class="special">(</span><span class="identifier">argv</span><span class="special">[</span><span class="number">1</span><span class="special">]),</span>
+        <span class="special">[](</span><span class="identifier">std</span><span class="special">::</span><span class="identifier">exception_ptr</span> <span class="identifier">e</span><span class="special">)</span>
+        <span class="special">{</span>
+          <span class="keyword">if</span> <span class="special">(</span><span class="identifier">e</span><span class="special">)</span>
+            <span class="identifier">std</span><span class="special">::</span><span class="identifier">rethrow_exception</span><span class="special">(</span><span class="identifier">e</span><span class="special">);</span>
+        <span class="special">});</span>
+
+    <span class="identifier">io_context</span><span class="special">.</span><span class="identifier">run</span><span class="special">();</span>
+</pre>
+<p>
+        Finally, handle any exceptions that may have been thrown.
+      </p>
+<pre class="programlisting">  <span class="special">}</span>
+  <span class="keyword">catch</span> <span class="special">(</span><span class="identifier">std</span><span class="special">::</span><span class="identifier">exception</span><span class="special">&amp;</span> <span class="identifier">e</span><span class="special">)</span>
+  <span class="special">{</span>
+    <span class="identifier">std</span><span class="special">::</span><span class="identifier">cerr</span> <span class="special">&lt;&lt;</span> <span class="identifier">e</span><span class="special">.</span><span class="identifier">what</span><span class="special">()</span> <span class="special">&lt;&lt;</span> <span class="identifier">std</span><span class="special">::</span><span class="identifier">endl</span><span class="special">;</span>
+  <span class="special">}</span>
+
+  <span class="keyword">return</span> <span class="number">0</span><span class="special">;</span>
+<span class="special">}</span>
+</pre>
+<p>
+        See the <a class="link" href="tutdaytime9/src.html" title="Source listing for Daytime.9">full source listing</a>
+      </p>
+<p>
+        Return to the <a class="link" href="../tutorial.html" title="Tutorial">tutorial index</a>
+      </p>
+<p>
+        Previous: <a class="link" href="tutdaytime8.html" title="Daytime.8 - An asynchronous TCP daytime server using coroutines">Daytime.8 - An asynchronous
+        TCP daytime server using coroutines</a>
+      </p>
+<p>
+        Next: <a class="link" href="tutdaytime10.html" title="Daytime.10 - An asynchronous TCP daytime client using as_tuple">Daytime.10 - An asynchronous
+        TCP daytime client using as_tuple</a>
+      </p>
+</div>
+<div class="copyright-footer">Copyright © 2003-2026 Christopher
+      M. Kohlhoff<p>
+        Distributed under the Boost Software License, Version 1.0. (See accompanying
+        file LICENSE_1_0.txt or copy at <a href="http://www.boost.org/LICENSE_1_0.txt" target="_top">http://www.boost.org/LICENSE_1_0.txt</a>)
+      </p>
+</div>
+<hr>
+<div class="spirit-nav">
+<a accesskey="p" href="tutdaytime8/src.html"><img src="../../prev.png" alt="Prev"></a><a accesskey="u" href="../tutorial.html"><img src="../../up.png" alt="Up"></a><a accesskey="h" href="../../index.html"><img src="../../home.png" alt="Home"></a><a accesskey="n" href="tutdaytime9/src.html"><img src="../../next.png" alt="Next"></a>
+</div>
+</body>
+</html>

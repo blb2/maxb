@@ -3,17 +3,18 @@
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <title>ip::basic_address_iterator&lt; address_v6 &gt;::value_type</title>
 <link rel="stylesheet" href="../../../boostbook.css" type="text/css">
-<meta name="generator" content="DocBook XSL Stylesheets V1.75.2">
+<meta name="generator" content="DocBook XSL Stylesheets Vsnapshot">
 <link rel="home" href="../../../index.html" title="Asio">
 <link rel="up" href="../ip__basic_address_iterator_lt__address_v6__gt_.html" title="ip::basic_address_iterator&lt; address_v6 &gt;">
 <link rel="prev" href="reference.html" title="ip::basic_address_iterator&lt; address_v6 &gt;::reference">
-<link rel="next" href="../ip__basic_address_range_lt__address_v4__gt_.html" title="ip::basic_address_range&lt; address_v4 &gt;">
+<link rel="next" href="../ip__basic_address_range.html" title="ip::basic_address_range">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
 <table cellpadding="2" width="100%"><tr><td valign="top"><img alt="asio C++ library" width="250" height="60" src="../../../asio.png"></td></tr></table>
 <hr>
 <div class="spirit-nav">
-<a accesskey="p" href="reference.html"><img src="../../../prev.png" alt="Prev"></a><a accesskey="u" href="../ip__basic_address_iterator_lt__address_v6__gt_.html"><img src="../../../up.png" alt="Up"></a><a accesskey="h" href="../../../index.html"><img src="../../../home.png" alt="Home"></a><a accesskey="n" href="../ip__basic_address_range_lt__address_v4__gt_.html"><img src="../../../next.png" alt="Next"></a>
+<a accesskey="p" href="reference.html"><img src="../../../prev.png" alt="Prev"></a><a accesskey="u" href="../ip__basic_address_iterator_lt__address_v6__gt_.html"><img src="../../../up.png" alt="Up"></a><a accesskey="h" href="../../../index.html"><img src="../../../home.png" alt="Home"></a><a accesskey="n" href="../ip__basic_address_range.html"><img src="../../../next.png" alt="Next"></a>
 </div>
 <div class="section">
 <div class="titlepage"><div><div><h4 class="title">
@@ -28,7 +29,7 @@ The type of the elements pointed to by the iterator.
 </pre>
 <h6>
 <a name="asio.reference.ip__basic_address_iterator_lt__address_v6__gt_.value_type.h0"></a>
-          <span><a name="asio.reference.ip__basic_address_iterator_lt__address_v6__gt_.value_type.types"></a></span><a class="link" href="value_type.html#asio.reference.ip__basic_address_iterator_lt__address_v6__gt_.value_type.types">Types</a>
+          <span class="phrase"><a name="asio.reference.ip__basic_address_iterator_lt__address_v6__gt_.value_type.types"></a></span><a class="link" href="value_type.html#asio.reference.ip__basic_address_iterator_lt__address_v6__gt_.value_type.types">Types</a>
         </h6>
 <div class="informaltable"><table class="table">
 <colgroup>
@@ -62,7 +63,7 @@ The type of the elements pointed to by the iterator.
 </table></div>
 <h6>
 <a name="asio.reference.ip__basic_address_iterator_lt__address_v6__gt_.value_type.h1"></a>
-          <span><a name="asio.reference.ip__basic_address_iterator_lt__address_v6__gt_.value_type.member_functions"></a></span><a class="link" href="value_type.html#asio.reference.ip__basic_address_iterator_lt__address_v6__gt_.value_type.member_functions">Member
+          <span class="phrase"><a name="asio.reference.ip__basic_address_iterator_lt__address_v6__gt_.value_type.member_functions"></a></span><a class="link" href="value_type.html#asio.reference.ip__basic_address_iterator_lt__address_v6__gt_.value_type.member_functions">Member
           Functions</a>
         </h6>
 <div class="informaltable"><table class="table">
@@ -92,7 +93,8 @@ The type of the elements pointed to by the iterator.
 <td>
                   <p>
                     Default constructor. <br> <span class="silver"> —</span><br> Construct an address from
-                    raw bytes and scope ID. <br> <span class="silver"> —</span><br> Copy constructor.
+                    raw bytes and scope ID. <br> <span class="silver"> —</span><br> Copy constructor. <br>
+                    <span class="silver"> —</span><br> Move constructor.
                   </p>
                 </td>
 </tr>
@@ -106,19 +108,6 @@ The type of the elements pointed to by the iterator.
 <td>
                   <p>
                     Obtain an address object that represents any address.
-                  </p>
-                </td>
-</tr>
-<tr>
-<td>
-                  <p>
-                    <a class="link" href="../ip__address_v6/from_string.html" title="ip::address_v6::from_string"><span class="bold"><strong>from_string</strong></span></a> <span class="silver">[static]</span>
-                  </p>
-                </td>
-<td>
-                  <p>
-                    (Deprecated: Use make_address_v6().) Create an IPv6 address from
-                    an IP address string.
                   </p>
                 </td>
 </tr>
@@ -202,7 +191,7 @@ The type of the elements pointed to by the iterator.
                 </td>
 <td>
                   <p>
-                    Determine whether the address is a org-local multicast address.
+                    Determine whether the address is an org-local multicast address.
                   </p>
                 </td>
 </tr>
@@ -245,19 +234,6 @@ The type of the elements pointed to by the iterator.
 <tr>
 <td>
                   <p>
-                    <a class="link" href="../ip__address_v6/is_v4_compatible.html" title="ip::address_v6::is_v4_compatible"><span class="bold"><strong>is_v4_compatible</strong></span></a>
-                  </p>
-                </td>
-<td>
-                  <p>
-                    (Deprecated: No replacement.) Determine whether the address is
-                    an IPv4-compatible address.
-                  </p>
-                </td>
-</tr>
-<tr>
-<td>
-                  <p>
                     <a class="link" href="../ip__address_v6/is_v4_mapped.html" title="ip::address_v6::is_v4_mapped"><span class="bold"><strong>is_v4_mapped</strong></span></a>
                   </p>
                 </td>
@@ -287,7 +263,8 @@ The type of the elements pointed to by the iterator.
                 </td>
 <td>
                   <p>
-                    Assign from another address.
+                    Assign from another address. <br> <span class="silver"> —</span><br> Move-assign from another
+                    address.
                   </p>
                 </td>
 </tr>
@@ -323,47 +300,7 @@ The type of the elements pointed to by the iterator.
                 </td>
 <td>
                   <p>
-                    Get the address as a string. <br> <span class="silver"> —</span><br> (Deprecated: Use other
-                    overload.) Get the address as a string.
-                  </p>
-                </td>
-</tr>
-<tr>
-<td>
-                  <p>
-                    <a class="link" href="../ip__address_v6/to_v4.html" title="ip::address_v6::to_v4"><span class="bold"><strong>to_v4</strong></span></a>
-                  </p>
-                </td>
-<td>
-                  <p>
-                    (Deprecated: Use make_address_v4().) Converts an IPv4-mapped
-                    or IPv4-compatible address to an IPv4 address.
-                  </p>
-                </td>
-</tr>
-<tr>
-<td>
-                  <p>
-                    <a class="link" href="../ip__address_v6/v4_compatible.html" title="ip::address_v6::v4_compatible"><span class="bold"><strong>v4_compatible</strong></span></a> <span class="silver">[static]</span>
-                  </p>
-                </td>
-<td>
-                  <p>
-                    (Deprecated: No replacement.) Create an IPv4-compatible IPv6
-                    address.
-                  </p>
-                </td>
-</tr>
-<tr>
-<td>
-                  <p>
-                    <a class="link" href="../ip__address_v6/v4_mapped.html" title="ip::address_v6::v4_mapped"><span class="bold"><strong>v4_mapped</strong></span></a> <span class="silver">[static]</span>
-                  </p>
-                </td>
-<td>
-                  <p>
-                    (Deprecated: Use make_address_v6().) Create an IPv4-mapped IPv6
-                    address.
+                    Get the address as a string.
                   </p>
                 </td>
 </tr>
@@ -371,7 +308,7 @@ The type of the elements pointed to by the iterator.
 </table></div>
 <h6>
 <a name="asio.reference.ip__basic_address_iterator_lt__address_v6__gt_.value_type.h2"></a>
-          <span><a name="asio.reference.ip__basic_address_iterator_lt__address_v6__gt_.value_type.friends"></a></span><a class="link" href="value_type.html#asio.reference.ip__basic_address_iterator_lt__address_v6__gt_.value_type.friends">Friends</a>
+          <span class="phrase"><a name="asio.reference.ip__basic_address_iterator_lt__address_v6__gt_.value_type.friends"></a></span><a class="link" href="value_type.html#asio.reference.ip__basic_address_iterator_lt__address_v6__gt_.value_type.friends">Friends</a>
         </h6>
 <div class="informaltable"><table class="table">
 <colgroup>
@@ -467,7 +404,7 @@ The type of the elements pointed to by the iterator.
 </table></div>
 <h6>
 <a name="asio.reference.ip__basic_address_iterator_lt__address_v6__gt_.value_type.h3"></a>
-          <span><a name="asio.reference.ip__basic_address_iterator_lt__address_v6__gt_.value_type.related_functions"></a></span><a class="link" href="value_type.html#asio.reference.ip__basic_address_iterator_lt__address_v6__gt_.value_type.related_functions">Related
+          <span class="phrase"><a name="asio.reference.ip__basic_address_iterator_lt__address_v6__gt_.value_type.related_functions"></a></span><a class="link" href="value_type.html#asio.reference.ip__basic_address_iterator_lt__address_v6__gt_.value_type.related_functions">Related
           Functions</a>
         </h6>
 <div class="informaltable"><table class="table">
@@ -500,9 +437,6 @@ The type of the elements pointed to by the iterator.
                   </p>
                   <p>
                     Create an IPv6 address from an IP address string.
-                  </p>
-                  <p>
-                    Createan IPv6 address from an IP address string.
                   </p>
                   <p>
                     Create an IPv4-mapped IPv6 address from an IPv4 address.
@@ -544,7 +478,7 @@ The type of the elements pointed to by the iterator.
         </p>
 <h6>
 <a name="asio.reference.ip__basic_address_iterator_lt__address_v6__gt_.value_type.h4"></a>
-          <span><a name="asio.reference.ip__basic_address_iterator_lt__address_v6__gt_.value_type.thread_safety"></a></span><a class="link" href="value_type.html#asio.reference.ip__basic_address_iterator_lt__address_v6__gt_.value_type.thread_safety">Thread
+          <span class="phrase"><a name="asio.reference.ip__basic_address_iterator_lt__address_v6__gt_.value_type.thread_safety"></a></span><a class="link" href="value_type.html#asio.reference.ip__basic_address_iterator_lt__address_v6__gt_.value_type.thread_safety">Thread
           Safety</a>
         </h6>
 <p>
@@ -555,7 +489,7 @@ The type of the elements pointed to by the iterator.
         </p>
 <h6>
 <a name="asio.reference.ip__basic_address_iterator_lt__address_v6__gt_.value_type.h5"></a>
-          <span><a name="asio.reference.ip__basic_address_iterator_lt__address_v6__gt_.value_type.requirements"></a></span><a class="link" href="value_type.html#asio.reference.ip__basic_address_iterator_lt__address_v6__gt_.value_type.requirements">Requirements</a>
+          <span class="phrase"><a name="asio.reference.ip__basic_address_iterator_lt__address_v6__gt_.value_type.requirements"></a></span><a class="link" href="value_type.html#asio.reference.ip__basic_address_iterator_lt__address_v6__gt_.value_type.requirements">Requirements</a>
         </h6>
 <p>
           <span class="emphasis"><em>Header: </em></span><code class="literal">asio/ip/address_v6_iterator.hpp</code>
@@ -564,17 +498,15 @@ The type of the elements pointed to by the iterator.
           <span class="emphasis"><em>Convenience header: </em></span><code class="literal">asio.hpp</code>
         </p>
 </div>
-<table xmlns:rev="http://www.cs.rpi.edu/~gregod/boost/tools/doc/revision" width="100%"><tr>
-<td align="left"></td>
-<td align="right"><div class="copyright-footer">Copyright © 2003-2022 Christopher M. Kohlhoff<p>
+<div class="copyright-footer">Copyright © 2003-2026 Christopher
+      M. Kohlhoff<p>
         Distributed under the Boost Software License, Version 1.0. (See accompanying
         file LICENSE_1_0.txt or copy at <a href="http://www.boost.org/LICENSE_1_0.txt" target="_top">http://www.boost.org/LICENSE_1_0.txt</a>)
       </p>
-</div></td>
-</tr></table>
+</div>
 <hr>
 <div class="spirit-nav">
-<a accesskey="p" href="reference.html"><img src="../../../prev.png" alt="Prev"></a><a accesskey="u" href="../ip__basic_address_iterator_lt__address_v6__gt_.html"><img src="../../../up.png" alt="Up"></a><a accesskey="h" href="../../../index.html"><img src="../../../home.png" alt="Home"></a><a accesskey="n" href="../ip__basic_address_range_lt__address_v4__gt_.html"><img src="../../../next.png" alt="Next"></a>
+<a accesskey="p" href="reference.html"><img src="../../../prev.png" alt="Prev"></a><a accesskey="u" href="../ip__basic_address_iterator_lt__address_v6__gt_.html"><img src="../../../up.png" alt="Up"></a><a accesskey="h" href="../../../index.html"><img src="../../../home.png" alt="Home"></a><a accesskey="n" href="../ip__basic_address_range.html"><img src="../../../next.png" alt="Next"></a>
 </div>
 </body>
 </html>

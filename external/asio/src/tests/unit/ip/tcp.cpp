@@ -2,7 +2,7 @@
 // tcp.cpp
 // ~~~~~~~
 //
-// Copyright (c) 2003-2022 Christopher M. Kohlhoff (chris at kohlhoff dot com)
+// Copyright (c) 2003-2026 Christopher M. Kohlhoff (chris at kohlhoff dot com)
 //
 // Distributed under the Boost Software License, Version 1.0. (See accompanying
 // file LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)
@@ -19,7 +19,13 @@
 // Test that header file is self-contained.
 #include "asio/ip/tcp.hpp"
 
+#include <chrono>
 #include <cstring>
+#include <functional>
+#include "asio/any_io_executor.hpp"
+#include "asio/bind_cancellation_slot.hpp"
+#include "asio/cancellation_signal.hpp"
+#include "asio/executor.hpp"
 #include "asio/io_context.hpp"
 #include "asio/read.hpp"
 #include "asio/write.hpp"
@@ -34,12 +40,6 @@
 #else // defined(ASIO_HAS_BOOST_ARRAY)
 # include <array>
 #endif // defined(ASIO_HAS_BOOST_ARRAY)
-
-#if defined(ASIO_HAS_BOOST_BIND)
-# include <boost/bind/bind.hpp>
-#else // defined(ASIO_HAS_BOOST_BIND)
-# include <functional>
-#endif // defined(ASIO_HAS_BOOST_BIND)
 
 //------------------------------------------------------------------------------
 
@@ -71,10 +71,8 @@ void test()
     (void)static_cast<bool>(!no_delay1);
     (void)static_cast<bool>(no_delay1.value());
 
-#if defined(ASIO_HAS_STD_HASH)
     ip::tcp::endpoint ep;
     (void)static_cast<std::size_t>(std::hash<ip::tcp::endpoint>()(ep));
-#endif // defined(ASIO_HAS_STD_HASH)
   }
   catch (std::exception&)
   {
@@ -146,66 +144,54 @@ struct connect_handler
 {
   connect_handler() {}
   void operator()(const asio::error_code&) {}
-#if defined(ASIO_HAS_MOVE)
   connect_handler(connect_handler&&) {}
 private:
   connect_handler(const connect_handler&);
-#endif // defined(ASIO_HAS_MOVE)
 };
 
 struct wait_handler
 {
   wait_handler() {}
   void operator()(const asio::error_code&) {}
-#if defined(ASIO_HAS_MOVE)
   wait_handler(wait_handler&&) {}
 private:
   wait_handler(const wait_handler&);
-#endif // defined(ASIO_HAS_MOVE)
 };
 
 struct send_handler
 {
   send_handler() {}
   void operator()(const asio::error_code&, std::size_t) {}
-#if defined(ASIO_HAS_MOVE)
   send_handler(send_handler&&) {}
 private:
   send_handler(const send_handler&);
-#endif // defined(ASIO_HAS_MOVE)
 };
 
 struct receive_handler
 {
   receive_handler() {}
   void operator()(const asio::error_code&, std::size_t) {}
-#if defined(ASIO_HAS_MOVE)
   receive_handler(receive_handler&&) {}
 private:
   receive_handler(const receive_handler&);
-#endif // defined(ASIO_HAS_MOVE)
 };
 
 struct write_some_handler
 {
   write_some_handler() {}
   void operator()(const asio::error_code&, std::size_t) {}
-#if defined(ASIO_HAS_MOVE)
   write_some_handler(write_some_handler&&) {}
 private:
   write_some_handler(const write_some_handler&);
-#endif // defined(ASIO_HAS_MOVE)
 };
 
 struct read_some_handler
 {
   read_some_handler() {}
   void operator()(const asio::error_code&, std::size_t) {}
-#if defined(ASIO_HAS_MOVE)
   read_some_handler(read_some_handler&&) {}
 private:
   read_some_handler(const read_some_handler&);
-#endif // defined(ASIO_HAS_MOVE)
 };
 
 void test()
@@ -239,6 +225,7 @@ void test()
     archetypes::gettable_socket_option<int> gettable_socket_option2;
     archetypes::gettable_socket_option<double> gettable_socket_option3;
     archetypes::io_control_command io_control_command;
+    archetypes::immediate_handler immediate;
     archetypes::lazy_handler lazy;
     asio::error_code ec;
 
@@ -266,18 +253,14 @@ void test()
     ip::tcp::socket socket12(ioc_ex, ip::tcp::v4(), native_socket2);
 #endif // !defined(ASIO_WINDOWS_RUNTIME)
 
-#if defined(ASIO_HAS_MOVE)
     ip::tcp::socket socket13(std::move(socket5));
-#endif // defined(ASIO_HAS_MOVE)
 
     // basic_stream_socket operators.
 
-#if defined(ASIO_HAS_MOVE)
     socket1 = ip::tcp::socket(ioc);
     socket1 = std::move(socket2);
-#endif // defined(ASIO_HAS_MOVE)
 
-    // basic_io_object functions.
+    // I/O object functions.
 
     ip::tcp::socket::executor_type ex = socket1.get_executor();
     (void)ex;
@@ -346,6 +329,8 @@ void test()
         connect_handler());
     socket1.async_connect(ip::tcp::endpoint(ip::tcp::v6(), 0),
         connect_handler());
+    socket1.async_connect(ip::tcp::endpoint(ip::tcp::v4(), 0), immediate);
+    socket1.async_connect(ip::tcp::endpoint(ip::tcp::v6(), 0), immediate);
     int i1 = socket1.async_connect(ip::tcp::endpoint(ip::tcp::v4(), 0), lazy);
     (void)i1;
     int i2 = socket1.async_connect(ip::tcp::endpoint(ip::tcp::v6(), 0), lazy);
@@ -395,6 +380,7 @@ void test()
     socket1.wait(socket_base::wait_write, ec);
 
     socket1.async_wait(socket_base::wait_read, wait_handler());
+    socket1.async_wait(socket_base::wait_read, immediate);
     int i3 = socket1.async_wait(socket_base::wait_write, lazy);
     (void)i3;
 
@@ -426,6 +412,16 @@ void test()
     socket1.async_send(mutable_buffers, in_flags, send_handler());
     socket1.async_send(const_buffers, in_flags, send_handler());
     socket1.async_send(null_buffers(), in_flags, send_handler());
+    socket1.async_send(buffer(mutable_char_buffer), immediate);
+    socket1.async_send(buffer(const_char_buffer), immediate);
+    socket1.async_send(mutable_buffers, immediate);
+    socket1.async_send(const_buffers, immediate);
+    socket1.async_send(null_buffers(), immediate);
+    socket1.async_send(buffer(mutable_char_buffer), in_flags, immediate);
+    socket1.async_send(buffer(const_char_buffer), in_flags, immediate);
+    socket1.async_send(mutable_buffers, in_flags, immediate);
+    socket1.async_send(const_buffers, in_flags, immediate);
+    socket1.async_send(null_buffers(), in_flags, immediate);
     int i4 = socket1.async_send(buffer(mutable_char_buffer), lazy);
     (void)i4;
     int i5 = socket1.async_send(buffer(const_char_buffer), lazy);
@@ -464,6 +460,12 @@ void test()
         receive_handler());
     socket1.async_receive(mutable_buffers, in_flags, receive_handler());
     socket1.async_receive(null_buffers(), in_flags, receive_handler());
+    socket1.async_receive(buffer(mutable_char_buffer), immediate);
+    socket1.async_receive(mutable_buffers, immediate);
+    socket1.async_receive(null_buffers(), immediate);
+    socket1.async_receive(buffer(mutable_char_buffer), in_flags, immediate);
+    socket1.async_receive(mutable_buffers, in_flags, immediate);
+    socket1.async_receive(null_buffers(), in_flags, immediate);
     int i14 = socket1.async_receive(buffer(mutable_char_buffer), lazy);
     (void)i14;
     int i15 = socket1.async_receive(mutable_buffers, lazy);
@@ -494,6 +496,11 @@ void test()
     socket1.async_write_some(mutable_buffers, write_some_handler());
     socket1.async_write_some(const_buffers, write_some_handler());
     socket1.async_write_some(null_buffers(), write_some_handler());
+    socket1.async_write_some(buffer(mutable_char_buffer), immediate);
+    socket1.async_write_some(buffer(const_char_buffer), immediate);
+    socket1.async_write_some(mutable_buffers, immediate);
+    socket1.async_write_some(const_buffers, immediate);
+    socket1.async_write_some(null_buffers(), immediate);
     int i20 = socket1.async_write_some(buffer(mutable_char_buffer), lazy);
     (void)i20;
     int i21 = socket1.async_write_some(buffer(const_char_buffer), lazy);
@@ -515,6 +522,9 @@ void test()
     socket1.async_read_some(buffer(mutable_char_buffer), read_some_handler());
     socket1.async_read_some(mutable_buffers, read_some_handler());
     socket1.async_read_some(null_buffers(), read_some_handler());
+    socket1.async_read_some(buffer(mutable_char_buffer), immediate);
+    socket1.async_read_some(mutable_buffers, immediate);
+    socket1.async_read_some(null_buffers(), immediate);
     int i25 = socket1.async_read_some(buffer(mutable_char_buffer), lazy);
     (void)i25;
     int i26 = socket1.async_read_some(mutable_buffers, lazy);
@@ -594,11 +604,7 @@ void test()
   using namespace asio;
   namespace ip = asio::ip;
 
-#if defined(ASIO_HAS_BOOST_BIND)
-  namespace bindns = boost;
-#else // defined(ASIO_HAS_BOOST_BIND)
   namespace bindns = std;
-#endif // defined(ASIO_HAS_BOOST_BIND)
   using bindns::placeholders::_1;
   using bindns::placeholders::_2;
 
@@ -706,25 +712,20 @@ struct wait_handler
 {
   wait_handler() {}
   void operator()(const asio::error_code&) {}
-#if defined(ASIO_HAS_MOVE)
   wait_handler(wait_handler&&) {}
 private:
   wait_handler(const wait_handler&);
-#endif // defined(ASIO_HAS_MOVE)
 };
 
 struct accept_handler
 {
   accept_handler() {}
   void operator()(const asio::error_code&) {}
-#if defined(ASIO_HAS_MOVE)
   accept_handler(accept_handler&&) {}
 private:
   accept_handler(const accept_handler&);
-#endif // defined(ASIO_HAS_MOVE)
 };
 
-#if defined(ASIO_HAS_MOVE)
 struct move_accept_handler
 {
   move_accept_handler() {}
@@ -745,7 +746,6 @@ struct move_accept_ioc_handler
 private:
   move_accept_ioc_handler(const move_accept_handler&) {}
 };
-#endif // defined(ASIO_HAS_MOVE)
 
 void test()
 {
@@ -767,6 +767,7 @@ void test()
     archetypes::gettable_socket_option<int> gettable_socket_option2;
     archetypes::gettable_socket_option<double> gettable_socket_option3;
     archetypes::io_control_command io_control_command;
+    archetypes::immediate_handler immediate;
     archetypes::lazy_handler lazy;
     asio::error_code ec;
 
@@ -794,18 +795,14 @@ void test()
     ip::tcp::acceptor acceptor12(ioc_ex, ip::tcp::v4(), native_acceptor2);
 #endif // !defined(ASIO_WINDOWS_RUNTIME)
 
-#if defined(ASIO_HAS_MOVE)
     ip::tcp::acceptor acceptor13(std::move(acceptor5));
-#endif // defined(ASIO_HAS_MOVE)
 
     // basic_socket_acceptor operators.
 
-#if defined(ASIO_HAS_MOVE)
     acceptor1 = ip::tcp::acceptor(ioc);
     acceptor1 = std::move(acceptor2);
-#endif // defined(ASIO_HAS_MOVE)
 
-    // basic_io_object functions.
+    // I/O object functions.
 
     ip::tcp::acceptor::executor_type ex = acceptor1.get_executor();
     (void)ex;
@@ -883,6 +880,7 @@ void test()
     acceptor1.wait(socket_base::wait_write, ec);
 
     acceptor1.async_wait(socket_base::wait_read, wait_handler());
+    acceptor1.async_wait(socket_base::wait_read, immediate);
     int i1 = acceptor1.async_wait(socket_base::wait_write, lazy);
     (void)i1;
 
@@ -896,7 +894,6 @@ void test()
     acceptor1.accept(peer_socket2, peer_endpoint);
     acceptor1.accept(peer_socket2, peer_endpoint, ec);
 
-#if defined(ASIO_HAS_MOVE)
     peer_socket1 = acceptor1.accept();
     peer_socket1 = acceptor1.accept(ioc);
     peer_socket1 = acceptor1.accept(ioc_ex);
@@ -910,10 +907,11 @@ void test()
     peer_socket2 = acceptor1.accept(ioc, peer_endpoint);
     peer_socket2 = acceptor1.accept(ioc_ex, peer_endpoint);
     (void)peer_socket2;
-#endif // defined(ASIO_HAS_MOVE)
 
     acceptor1.async_accept(peer_socket1, accept_handler());
     acceptor1.async_accept(peer_socket1, peer_endpoint, accept_handler());
+    acceptor1.async_accept(peer_socket1, immediate);
+    acceptor1.async_accept(peer_socket1, peer_endpoint, immediate);
     int i2 = acceptor1.async_accept(peer_socket1, lazy);
     (void)i2;
     int i3 = acceptor1.async_accept(peer_socket1, peer_endpoint, lazy);
@@ -921,12 +919,13 @@ void test()
 
     acceptor1.async_accept(peer_socket2, accept_handler());
     acceptor1.async_accept(peer_socket2, peer_endpoint, accept_handler());
+    acceptor1.async_accept(peer_socket2, immediate);
+    acceptor1.async_accept(peer_socket2, peer_endpoint, immediate);
     int i4 = acceptor1.async_accept(peer_socket2, lazy);
     (void)i4;
     int i5 = acceptor1.async_accept(peer_socket2, peer_endpoint, lazy);
     (void)i5;
 
-#if defined(ASIO_HAS_MOVE)
     acceptor1.async_accept(move_accept_handler());
     acceptor1.async_accept(ioc, move_accept_handler());
     acceptor1.async_accept(ioc_ex, move_accept_handler());
@@ -935,7 +934,12 @@ void test()
     acceptor1.async_accept(ioc, peer_endpoint, move_accept_handler());
     acceptor1.async_accept(ioc_ex, peer_endpoint, move_accept_handler());
     acceptor1.async_accept(ioc_ex, peer_endpoint, move_accept_ioc_handler());
-#endif // defined(ASIO_HAS_MOVE)
+    acceptor1.async_accept(immediate);
+    acceptor1.async_accept(ioc, immediate);
+    acceptor1.async_accept(ioc_ex, immediate);
+    acceptor1.async_accept(peer_endpoint, immediate);
+    acceptor1.async_accept(ioc, peer_endpoint, immediate);
+    acceptor1.async_accept(ioc_ex, peer_endpoint, immediate);
   }
   catch (std::exception&)
   {
@@ -1037,26 +1041,10 @@ struct resolve_handler
   resolve_handler() {}
   void operator()(const asio::error_code&,
       asio::ip::tcp::resolver::results_type) {}
-#if defined(ASIO_HAS_MOVE)
   resolve_handler(resolve_handler&&) {}
 private:
   resolve_handler(const resolve_handler&);
-#endif // defined(ASIO_HAS_MOVE)
 };
-
-#if !defined(ASIO_NO_DEPRECATED)
-struct legacy_resolve_handler
-{
-  legacy_resolve_handler() {}
-  void operator()(const asio::error_code&,
-      asio::ip::tcp::resolver::iterator) {}
-#if defined(ASIO_HAS_MOVE)
-  legacy_resolve_handler(legacy_resolve_handler&&) {}
-private:
-  legacy_resolve_handler(const legacy_resolve_handler&);
-#endif // defined(ASIO_HAS_MOVE)
-};
-#endif // !defined(ASIO_NO_DEPRECATED)
 
 void test()
 {
@@ -1069,9 +1057,6 @@ void test()
     const io_context::executor_type ioc_ex = ioc.get_executor();
     archetypes::lazy_handler lazy;
     asio::error_code ec;
-#if !defined(ASIO_NO_DEPRECATED)
-    ip::tcp::resolver::query q(ip::tcp::v4(), "localhost", "0");
-#endif // !defined(ASIO_NO_DEPRECATED)
     ip::tcp::endpoint e(ip::address_v4::loopback(), 0);
 
     // basic_resolver constructors.
@@ -1079,18 +1064,14 @@ void test()
     ip::tcp::resolver resolver(ioc);
     ip::tcp::resolver resolver2(ioc_ex);
 
-#if defined(ASIO_HAS_MOVE)
     ip::tcp::resolver resolver3(std::move(resolver));
-#endif // defined(ASIO_HAS_MOVE)
 
     // basic_resolver operators.
 
-#if defined(ASIO_HAS_MOVE)
     resolver = ip::tcp::resolver(ioc);
     resolver = std::move(resolver3);
-#endif // defined(ASIO_HAS_MOVE)
 
-    // basic_io_object functions.
+    // I/O object functions.
 
     ip::tcp::resolver::executor_type ex = resolver.get_executor();
     (void)ex;
@@ -1099,97 +1080,65 @@ void test()
 
     resolver.cancel();
 
-#if !defined(ASIO_NO_DEPRECATED)
-    ip::tcp::resolver::results_type results1 = resolver.resolve(q);
+    ip::tcp::resolver::results_type results1 = resolver.resolve("", "");
     (void)results1;
 
-    ip::tcp::resolver::results_type results2 = resolver.resolve(q, ec);
+    ip::tcp::resolver::results_type results2 = resolver.resolve("", "", ec);
     (void)results2;
-#endif // !defined(ASIO_NO_DEPRECATED)
 
-    ip::tcp::resolver::results_type results3 = resolver.resolve("", "");
+    ip::tcp::resolver::results_type results3 =
+      resolver.resolve("", "", ip::tcp::resolver::flags());
     (void)results3;
 
-    ip::tcp::resolver::results_type results4 = resolver.resolve("", "", ec);
+    ip::tcp::resolver::results_type results4 =
+      resolver.resolve("", "", ip::tcp::resolver::flags(), ec);
     (void)results4;
 
     ip::tcp::resolver::results_type results5 =
-      resolver.resolve("", "", ip::tcp::resolver::flags());
+      resolver.resolve(ip::tcp::v4(), "", "");
     (void)results5;
 
     ip::tcp::resolver::results_type results6 =
-      resolver.resolve("", "", ip::tcp::resolver::flags(), ec);
+      resolver.resolve(ip::tcp::v4(), "", "", ec);
     (void)results6;
 
     ip::tcp::resolver::results_type results7 =
-      resolver.resolve(ip::tcp::v4(), "", "");
+      resolver.resolve(ip::tcp::v4(), "", "", ip::tcp::resolver::flags());
     (void)results7;
 
     ip::tcp::resolver::results_type results8 =
-      resolver.resolve(ip::tcp::v4(), "", "", ec);
+      resolver.resolve(ip::tcp::v4(), "", "", ip::tcp::resolver::flags(), ec);
     (void)results8;
 
-    ip::tcp::resolver::results_type results9 =
-      resolver.resolve(ip::tcp::v4(), "", "", ip::tcp::resolver::flags());
+    ip::tcp::resolver::results_type results9 = resolver.resolve(e);
     (void)results9;
 
-    ip::tcp::resolver::results_type results10 =
-      resolver.resolve(ip::tcp::v4(), "", "", ip::tcp::resolver::flags(), ec);
+    ip::tcp::resolver::results_type results10 = resolver.resolve(e, ec);
     (void)results10;
 
-    ip::tcp::resolver::results_type results11 = resolver.resolve(e);
-    (void)results11;
-
-    ip::tcp::resolver::results_type results12 = resolver.resolve(e, ec);
-    (void)results12;
-
-#if !defined(ASIO_NO_DEPRECATED)
-    resolver.async_resolve(q, resolve_handler());
-    resolver.async_resolve(q, legacy_resolve_handler());
-    int i1 = resolver.async_resolve(q, lazy);
-    (void)i1;
-#endif // !defined(ASIO_NO_DEPRECATED)
-
     resolver.async_resolve("", "", resolve_handler());
-#if !defined(ASIO_NO_DEPRECATED)
-    resolver.async_resolve("", "", legacy_resolve_handler());
-#endif // !defined(ASIO_NO_DEPRECATED)
-    int i2 = resolver.async_resolve("", "", lazy);
-    (void)i2;
+    int i1 = resolver.async_resolve("", "", lazy);
+    (void)i1;
 
     resolver.async_resolve("", "",
         ip::tcp::resolver::flags(), resolve_handler());
-#if !defined(ASIO_NO_DEPRECATED)
-    resolver.async_resolve("", "",
-        ip::tcp::resolver::flags(), legacy_resolve_handler());
-#endif // !defined(ASIO_NO_DEPRECATED)
-    int i3 = resolver.async_resolve("", "",
+    int i2 = resolver.async_resolve("", "",
         ip::tcp::resolver::flags(), lazy);
-    (void)i3;
+    (void)i2;
 
     resolver.async_resolve(ip::tcp::v4(), "", "", resolve_handler());
-#if !defined(ASIO_NO_DEPRECATED)
-    resolver.async_resolve(ip::tcp::v4(), "", "", legacy_resolve_handler());
-#endif // !defined(ASIO_NO_DEPRECATED)
-    int i4 = resolver.async_resolve(ip::tcp::v4(), "", "", lazy);
-    (void)i4;
+    int i3 = resolver.async_resolve(ip::tcp::v4(), "", "", lazy);
+    (void)i3;
 
     resolver.async_resolve(ip::tcp::v4(),
         "", "", ip::tcp::resolver::flags(), resolve_handler());
-#if !defined(ASIO_NO_DEPRECATED)
-    resolver.async_resolve(ip::tcp::v4(),
-        "", "", ip::tcp::resolver::flags(), legacy_resolve_handler());
-#endif // !defined(ASIO_NO_DEPRECATED)
-    int i5 = resolver.async_resolve(ip::tcp::v4(),
+    int i4 = resolver.async_resolve(ip::tcp::v4(),
         "", "", ip::tcp::resolver::flags(), lazy);
-    (void)i5;
+    (void)i4;
 
     resolver.async_resolve(e, resolve_handler());
-#if !defined(ASIO_NO_DEPRECATED)
-    resolver.async_resolve(e, legacy_resolve_handler());
-#endif // !defined(ASIO_NO_DEPRECATED)
-    int i6 = resolver.async_resolve(e, lazy);
-    (void)i6;
+    int i5 = resolver.async_resolve(e, lazy);
+    (void)i5;
   }
   catch (std::exception&)
   {
@@ -1224,9 +1173,7 @@ void test()
     const ip::basic_resolver_entry<ip::tcp> entry1;
     ip::basic_resolver_entry<ip::tcp> entry2(endpoint, host_name, service_name);
     ip::basic_resolver_entry<ip::tcp> entry3(entry1);
-#if defined(ASIO_HAS_MOVE)
     ip::basic_resolver_entry<ip::tcp> entry4(std::move(entry2));
-#endif // defined(ASIO_HAS_MOVE)
 
     // basic_resolver_entry functions.
 
@@ -1287,19 +1234,15 @@ void test()
 
   ip::tcp::iostream ios1;
 
-#if defined(ASIO_HAS_STD_IOSTREAM_MOVE)
   ip::tcp::iostream ios2(std::move(sock));
-#endif // defined(ASIO_HAS_STD_IOSTREAM_MOVE)
 
   ip::tcp::iostream ios3("hostname", "service");
 
   // basic_socket_iostream operators.
 
-#if defined(ASIO_HAS_STD_IOSTREAM_MOVE)
   ios1 = ip::tcp::iostream();
 
   ios2 = std::move(ios1);
-#endif // defined(ASIO_HAS_STD_IOSTREAM_MOVE)
 
   // basic_socket_iostream members.
 
@@ -1335,6 +1278,440 @@ void test()
 
 //------------------------------------------------------------------------------
 
+// ip_tcp_socket_async_wait_runtime test
+// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+// The following test checks the runtime operation of the ip::tcp::socket
+// async_wait function. A wait operation is never performed speculatively. It
+// waits for the socket to become ready, and transfers nothing.
+
+namespace ip_tcp_socket_async_wait_runtime {
+
+void handle_wait(const asio::error_code& err, bool* called)
+{
+  *called = true;
+  ASIO_CHECK(!err);
+}
+
+void handle_wait_cancel(const asio::error_code& err, bool* called)
+{
+  *called = true;
+  ASIO_CHECK(err == asio::error::operation_aborted);
+}
+
+void test()
+{
+  using namespace asio;
+  namespace ip = asio::ip;
+
+  namespace bindns = std;
+  using bindns::placeholders::_1;
+
+  io_context ioc;
+
+  ip::tcp::acceptor acceptor(ioc, ip::tcp::endpoint(ip::tcp::v4(), 0));
+  ip::tcp::endpoint server_endpoint = acceptor.local_endpoint();
+  server_endpoint.address(ip::address_v4::loopback());
+
+  ip::tcp::socket client_side_socket(ioc);
+  ip::tcp::socket server_side_socket(ioc);
+
+  client_side_socket.connect(server_endpoint);
+  acceptor.accept(server_side_socket);
+
+  bool write_completed = false;
+  client_side_socket.async_wait(ip::tcp::socket::wait_write,
+      bindns::bind(handle_wait, _1, &write_completed));
+
+  ioc.run();
+  ASIO_CHECK(write_completed);
+
+  server_side_socket.send(buffer("x", 1));
+
+  bool read_completed = false;
+  client_side_socket.async_wait(ip::tcp::socket::wait_read,
+      bindns::bind(handle_wait, _1, &read_completed));
+
+  ioc.restart();
+  ioc.run();
+  ASIO_CHECK(read_completed);
+
+  char data[1];
+  size_t bytes_received = client_side_socket.receive(buffer(data, 1));
+  ASIO_CHECK(bytes_received == 1);
+  ASIO_CHECK(data[0] == 'x');
+
+  bool cancel_completed = false;
+  server_side_socket.async_wait(ip::tcp::socket::wait_read,
+      bindns::bind(handle_wait_cancel, _1, &cancel_completed));
+  server_side_socket.close();
+
+  ioc.restart();
+  ioc.run();
+  ASIO_CHECK(cancel_completed);
+}
+
+} // namespace ip_tcp_socket_async_wait_runtime
+
+//------------------------------------------------------------------------------
+
+// ip_tcp_socket_immediate_runtime test
+// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+// The following test checks the immediate completion of an ip::tcp::socket
+// asynchronous operation, using a variety of I/O executor types.
+
+namespace ip_tcp_socket_immediate_runtime {
+
+void handle_read_noop(const asio::error_code& err,
+    size_t bytes_transferred, bool* called)
+{
+  *called = true;
+  ASIO_CHECK(!err);
+  ASIO_CHECK(bytes_transferred == 0);
+}
+
+template <typename Executor>
+void test_immediate(asio::io_context& ioc, const Executor& ex)
+{
+  using namespace asio;
+  namespace ip = asio::ip;
+
+  namespace bindns = std;
+  using bindns::placeholders::_1;
+  using bindns::placeholders::_2;
+
+  ip::tcp::acceptor acceptor(ioc, ip::tcp::endpoint(ip::tcp::v4(), 0));
+  ip::tcp::endpoint server_endpoint = acceptor.local_endpoint();
+  server_endpoint.address(ip::address_v4::loopback());
+
+  basic_stream_socket<ip::tcp, Executor> client_side_socket(ex);
+  ip::tcp::socket server_side_socket(ioc);
+
+  client_side_socket.connect(server_endpoint);
+  acceptor.accept(server_side_socket);
+
+  bool read_noop_completed = false;
+  client_side_socket.async_read_some(mutable_buffer(0, 0),
+      bindns::bind(handle_read_noop, _1, _2, &read_noop_completed));
+
+  ASIO_CHECK(!read_noop_completed);
+
+  ioc.restart();
+  ioc.run();
+  ASIO_CHECK(read_noop_completed);
+}
+
+void test()
+{
+  asio::io_context ioc;
+
+  test_immediate(ioc, ioc.get_executor());
+  test_immediate(ioc, asio::any_io_executor(ioc.get_executor()));
+#if !defined(ASIO_NO_TS_EXECUTORS)
+  test_immediate(ioc, asio::executor(ioc.get_executor()));
+#endif // !defined(ASIO_NO_TS_EXECUTORS)
+}
+
+} // namespace ip_tcp_socket_immediate_runtime
+
+//------------------------------------------------------------------------------
+
+// ip_tcp_socket_after_error_runtime test
+// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+// The following test checks that repeated asynchronous operations on an
+// ip::tcp::socket continue to complete after the connection has failed or
+// reached end of file.
+
+namespace ip_tcp_socket_after_error_runtime {
+
+const int num_operations = 10;
+
+template <typename ConstBufferSequence>
+void handle_write(const asio::error_code& /*err*/,
+    size_t /*bytes_transferred*/, asio::ip::tcp::socket* socket,
+    const ConstBufferSequence& buffers, int* count)
+{
+  namespace bindns = std;
+  using bindns::placeholders::_1;
+  using bindns::placeholders::_2;
+
+  if (++*count < num_operations)
+  {
+    socket->async_write_some(buffers,
+        bindns::bind(handle_write<ConstBufferSequence>,
+          _1, _2, socket, buffers, count));
+  }
+}
+
+template <typename MutableBufferSequence>
+void handle_read(const asio::error_code& err,
+    size_t /*bytes_transferred*/, asio::ip::tcp::socket* socket,
+    const MutableBufferSequence& buffers, int* count)
+{
+  namespace bindns = std;
+  using bindns::placeholders::_1;
+  using bindns::placeholders::_2;
+
+  ASIO_CHECK(!!err);
+
+  if (++*count < num_operations)
+  {
+    socket->async_read_some(buffers,
+        bindns::bind(handle_read<MutableBufferSequence>,
+          _1, _2, socket, buffers, count));
+  }
+}
+
+template <typename ConstBufferSequence>
+void test_write(const ConstBufferSequence& buffers)
+{
+  using namespace asio;
+  namespace ip = asio::ip;
+
+  namespace bindns = std;
+  using bindns::placeholders::_1;
+  using bindns::placeholders::_2;
+
+  io_context ioc;
+
+  ip::tcp::acceptor acceptor(ioc, ip::tcp::endpoint(ip::tcp::v4(), 0));
+  ip::tcp::endpoint server_endpoint = acceptor.local_endpoint();
+  server_endpoint.address(ip::address_v4::loopback());
+
+  ip::tcp::socket client_side_socket(ioc);
+  ip::tcp::socket server_side_socket(ioc);
+
+  client_side_socket.connect(server_endpoint);
+  acceptor.accept(server_side_socket);
+  client_side_socket.close();
+
+  int count = 0;
+  server_side_socket.async_write_some(buffers,
+      bindns::bind(handle_write<ConstBufferSequence>,
+        _1, _2, &server_side_socket, buffers, &count));
+
+  ioc.run_for(std::chrono::seconds(5));
+  ASIO_CHECK(count == num_operations);
+}
+
+template <typename MutableBufferSequence>
+void test_read(const MutableBufferSequence& buffers, bool reset)
+{
+  using namespace asio;
+  namespace ip = asio::ip;
+
+  namespace bindns = std;
+  using bindns::placeholders::_1;
+  using bindns::placeholders::_2;
+
+  io_context ioc;
+
+  ip::tcp::acceptor acceptor(ioc, ip::tcp::endpoint(ip::tcp::v4(), 0));
+  ip::tcp::endpoint server_endpoint = acceptor.local_endpoint();
+  server_endpoint.address(ip::address_v4::loopback());
+
+  ip::tcp::socket client_side_socket(ioc);
+  ip::tcp::socket server_side_socket(ioc);
+
+  client_side_socket.connect(server_endpoint);
+  acceptor.accept(server_side_socket);
+  if (reset)
+    client_side_socket.set_option(socket_base::linger(true, 0));
+  client_side_socket.close();
+
+  int count = 0;
+  server_side_socket.async_read_some(buffers,
+      bindns::bind(handle_read<MutableBufferSequence>,
+        _1, _2, &server_side_socket, buffers, &count));
+
+  ioc.run_for(std::chrono::seconds(5));
+  ASIO_CHECK(count == num_operations);
+}
+
+void test()
+{
+#if defined(ASIO_HAS_BOOST_ARRAY)
+  using boost::array;
+#else // defined(ASIO_HAS_BOOST_ARRAY)
+  using std::array;
+#endif // defined(ASIO_HAS_BOOST_ARRAY)
+
+  static const char write_data[] = "0123456789";
+  static char read_data[2][16];
+
+  test_write(asio::buffer(write_data));
+
+  array<asio::const_buffer, 2> const_buffers = {{
+    asio::buffer(write_data, 5), asio::buffer(write_data + 5, 5) }};
+  test_write(const_buffers);
+
+  test_read(asio::buffer(read_data[0]), false);
+  test_read(asio::buffer(read_data[0]), true);
+
+  array<asio::mutable_buffer, 2> mutable_buffers = {{
+    asio::buffer(read_data[0]), asio::buffer(read_data[1]) }};
+  test_read(mutable_buffers, false);
+  test_read(mutable_buffers, true);
+}
+
+} // namespace ip_tcp_socket_after_error_runtime
+
+//------------------------------------------------------------------------------
+
+// ip_tcp_cancellation_runtime test
+// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+// The following test checks the runtime operation of per-operation
+// cancellation on the ip::tcp::socket and ip::tcp::acceptor classes, and the
+// destruction of outstanding operations by the io_context.
+
+namespace ip_tcp_cancellation_runtime {
+
+void handle_accept(const asio::error_code& err, bool* called)
+{
+  *called = true;
+  ASIO_CHECK(!err);
+  ASIO_CHECK(err.category().name() != 0);
+}
+
+void handle_connect(const asio::error_code& err, bool* called)
+{
+  *called = true;
+  ASIO_CHECK(!err);
+}
+
+void handle_read(const asio::error_code& err,
+    size_t bytes_transferred, bool* called)
+{
+  *called = true;
+  ASIO_CHECK(!err);
+  ASIO_CHECK(bytes_transferred == 1);
+  ASIO_CHECK(err.category().name() != 0);
+}
+
+void handle_read_cancel(const asio::error_code& err,
+    size_t /*bytes_transferred*/, bool* called)
+{
+  *called = true;
+  ASIO_CHECK(err == asio::error::operation_aborted);
+}
+
+void handle_wait(const asio::error_code& err, bool* called)
+{
+  *called = true;
+  ASIO_CHECK(!err);
+  ASIO_CHECK(err.category().name() != 0);
+}
+
+void handle_wait_cancel(const asio::error_code& err, bool* called)
+{
+  *called = true;
+  ASIO_CHECK(err == asio::error::operation_aborted);
+}
+
+void handle_not_called(const asio::error_code& /*err*/)
+{
+  ASIO_ERROR("handler should not have been called");
+}
+
+void test()
+{
+  using namespace asio;
+  namespace ip = asio::ip;
+
+  namespace bindns = std;
+  using bindns::placeholders::_1;
+  using bindns::placeholders::_2;
+
+  io_context ioc;
+
+  ip::tcp::acceptor acceptor(ioc, ip::tcp::endpoint(ip::tcp::v4(), 0));
+  ip::tcp::endpoint server_endpoint = acceptor.local_endpoint();
+  server_endpoint.address(ip::address_v4::loopback());
+
+  ip::tcp::socket client_side_socket(ioc);
+  ip::tcp::socket server_side_socket(ioc);
+
+  cancellation_signal signal;
+
+  bool accept_completed = false;
+  bool connect_completed = false;
+  acceptor.async_accept(server_side_socket,
+      bind_cancellation_slot(signal.slot(),
+        bindns::bind(handle_accept, _1, &accept_completed)));
+  client_side_socket.async_connect(server_endpoint,
+      bindns::bind(handle_connect, _1, &connect_completed));
+
+  ioc.run();
+  ASIO_CHECK(accept_completed);
+  ASIO_CHECK(connect_completed);
+
+  char data[1];
+  bool read_completed = false;
+  client_side_socket.async_read_some(buffer(data),
+      bind_cancellation_slot(signal.slot(),
+        bindns::bind(handle_read, _1, _2, &read_completed)));
+  server_side_socket.send(buffer("x", 1));
+
+  ioc.restart();
+  ioc.run();
+  ASIO_CHECK(read_completed);
+
+#if !defined(ASIO_HAS_IOCP) || (_WIN32_WINNT >= 0x0600)
+  bool read_cancelled = false;
+  client_side_socket.async_read_some(buffer(data),
+      bind_cancellation_slot(signal.slot(),
+        bindns::bind(handle_read_cancel, _1, _2, &read_cancelled)));
+  signal.emit(cancellation_type::terminal);
+
+  ioc.restart();
+  ioc.run();
+  ASIO_CHECK(read_cancelled);
+#endif // !defined(ASIO_HAS_IOCP) || (_WIN32_WINNT >= 0x0600)
+
+  bool wait_completed = false;
+  server_side_socket.async_wait(ip::tcp::socket::wait_write,
+      bind_cancellation_slot(signal.slot(),
+        bindns::bind(handle_wait, _1, &wait_completed)));
+
+  ioc.restart();
+  ioc.run();
+  ASIO_CHECK(wait_completed);
+
+#if !defined(ASIO_HAS_IOCP) || (_WIN32_WINNT >= 0x0600)
+  bool wait_cancelled = false;
+  server_side_socket.async_wait(ip::tcp::socket::wait_read,
+      bind_cancellation_slot(signal.slot(),
+        bindns::bind(handle_wait_cancel, _1, &wait_cancelled)));
+  signal.emit(cancellation_type::terminal);
+
+  ioc.restart();
+  ioc.run();
+  ASIO_CHECK(wait_cancelled);
+#endif // !defined(ASIO_HAS_IOCP) || (_WIN32_WINNT >= 0x0600)
+
+  {
+    io_context ioc2;
+    ip::tcp::acceptor acceptor2(ioc2,
+        ip::tcp::endpoint(ip::address_v4::loopback(), 0));
+    ip::tcp::socket socket2(ioc2);
+    acceptor2.async_accept(socket2, &handle_not_called);
+    acceptor2.close();
+  }
+
+  {
+    io_context ioc2;
+    ip::tcp::acceptor acceptor2(ioc2,
+        ip::tcp::endpoint(ip::address_v4::loopback(), 0));
+    ip::tcp::socket socket2(ioc2);
+    acceptor2.async_accept(socket2,
+        bind_cancellation_slot(signal.slot(), &handle_not_called));
+    acceptor2.close();
+  }
+}
+
+} // namespace ip_tcp_cancellation_runtime
+
+//------------------------------------------------------------------------------
+
 ASIO_TEST_SUITE
 (
   "ip/tcp",
@@ -1342,6 +1719,10 @@ ASIO_TEST_SUITE
   ASIO_TEST_CASE(ip_tcp_runtime::test)
   ASIO_COMPILE_TEST_CASE(ip_tcp_socket_compile::test)
   ASIO_TEST_CASE(ip_tcp_socket_runtime::test)
+  ASIO_TEST_CASE(ip_tcp_socket_async_wait_runtime::test)
+  ASIO_TEST_CASE(ip_tcp_socket_immediate_runtime::test)
+  ASIO_TEST_CASE(ip_tcp_socket_after_error_runtime::test)
+  ASIO_TEST_CASE(ip_tcp_cancellation_runtime::test)
   ASIO_COMPILE_TEST_CASE(ip_tcp_acceptor_compile::test)
   ASIO_TEST_CASE(ip_tcp_acceptor_runtime::test)
   ASIO_COMPILE_TEST_CASE(ip_tcp_resolver_compile::test)

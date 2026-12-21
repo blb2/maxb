@@ -1,0 +1,398 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>execution::staging_executor</title>
+<link rel="stylesheet" href="../../boostbook.css" type="text/css">
+<meta name="generator" content="DocBook XSL Stylesheets Vsnapshot">
+<link rel="home" href="../../index.html" title="Asio">
+<link rel="up" href="../reference.html" title="Reference">
+<link rel="prev" href="execution__stage/overload2.html" title="execution::stage (2 of 2 overloads)">
+<link rel="next" href="execution__staging_executor/commit.html" title="execution::staging_executor::commit">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table cellpadding="2" width="100%"><tr><td valign="top"><img alt="asio C++ library" width="250" height="60" src="../../asio.png"></td></tr></table>
+<hr>
+<div class="spirit-nav">
+<a accesskey="p" href="execution__stage/overload2.html"><img src="../../prev.png" alt="Prev"></a><a accesskey="u" href="../reference.html"><img src="../../up.png" alt="Up"></a><a accesskey="h" href="../../index.html"><img src="../../home.png" alt="Home"></a><a accesskey="n" href="execution__staging_executor/commit.html"><img src="../../next.png" alt="Next"></a>
+</div>
+<div class="section">
+<div class="titlepage"><div><div><h3 class="title">
+<a name="asio.reference.execution__staging_executor"></a><a class="link" href="execution__staging_executor.html" title="execution::staging_executor">execution::staging_executor</a>
+</h3></div></div></div>
+<p>
+        <a class="indexterm" name="asio.indexterm.execution__staging_executor"></a>
+      </p>
+<p>
+        An executor adapter that records properties rather than applying them.
+      </p>
+<pre class="programlisting"><span class="keyword">template</span><span class="special">&lt;</span>
+    <span class="keyword">typename</span> <a class="link" href="Executor1.html" title="Executor requirements">Executor</a><span class="special">,</span>
+    <span class="keyword">typename</span><span class="special">...</span> <span class="identifier">Properties</span><span class="special">&gt;</span>
+<span class="keyword">class</span> <span class="identifier">staging_executor</span>
+</pre>
+<h5>
+<a name="asio.reference.execution__staging_executor.h0"></a>
+        <span class="phrase"><a name="asio.reference.execution__staging_executor.types"></a></span><a class="link" href="execution__staging_executor.html#asio.reference.execution__staging_executor.types">Types</a>
+      </h5>
+<div class="informaltable"><table class="table">
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead><tr>
+<th>
+                <p>
+                  Name
+                </p>
+              </th>
+<th>
+                <p>
+                  Description
+                </p>
+              </th>
+</tr></thead>
+<tbody>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="execution__staging_executor/committed_executor_type.html" title="execution::staging_executor::committed_executor_type"><span class="bold"><strong>committed_executor_type</strong></span></a>
+                </p>
+              </td>
+<td>
+                <p>
+                  The type of executor that results from committing.
+                </p>
+              </td>
+</tr>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="execution__staging_executor/inner_executor_type.html" title="execution::staging_executor::inner_executor_type"><span class="bold"><strong>inner_executor_type</strong></span></a>
+                </p>
+              </td>
+<td>
+                <p>
+                  The type of the target executor.
+                </p>
+              </td>
+</tr>
+</tbody>
+</table></div>
+<h5>
+<a name="asio.reference.execution__staging_executor.h1"></a>
+        <span class="phrase"><a name="asio.reference.execution__staging_executor.member_functions"></a></span><a class="link" href="execution__staging_executor.html#asio.reference.execution__staging_executor.member_functions">Member
+        Functions</a>
+      </h5>
+<div class="informaltable"><table class="table">
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead><tr>
+<th>
+                <p>
+                  Name
+                </p>
+              </th>
+<th>
+                <p>
+                  Description
+                </p>
+              </th>
+</tr></thead>
+<tbody>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="execution__staging_executor/commit.html" title="execution::staging_executor::commit"><span class="bold"><strong>commit</strong></span></a>
+                </p>
+              </td>
+<td>
+                <p>
+                  Apply the recorded properties to the target.
+                </p>
+              </td>
+</tr>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="execution__staging_executor/execute.html" title="execution::staging_executor::execute"><span class="bold"><strong>execute</strong></span></a>
+                </p>
+              </td>
+<td>
+                <p>
+                  Apply the recorded properties and submit a function object.
+                </p>
+              </td>
+</tr>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="execution__staging_executor/get_inner_executor.html" title="execution::staging_executor::get_inner_executor"><span class="bold"><strong>get_inner_executor</strong></span></a>
+                </p>
+              </td>
+<td>
+                <p>
+                  Obtain a reference to the target executor.
+                </p>
+              </td>
+</tr>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="execution__staging_executor/operator_OtherExecutor.html" title="execution::staging_executor::operator OtherExecutor"><span class="bold"><strong>operator OtherExecutor</strong></span></a>
+                </p>
+              </td>
+<td>
+                <p>
+                  Convert to an owning executor by committing.
+                </p>
+              </td>
+</tr>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="execution__staging_executor/prefer.html" title="execution::staging_executor::prefer"><span class="bold"><strong>prefer</strong></span></a>
+                </p>
+              </td>
+<td>
+                <p>
+                  Record a preference.
+                </p>
+              </td>
+</tr>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="execution__staging_executor/query.html" title="execution::staging_executor::query"><span class="bold"><strong>query</strong></span></a>
+                </p>
+              </td>
+<td>
+                <p>
+                  Query the recorded allocator property. <br> <span class="silver"> —</span><br> Forward a
+                  query to the target executor.
+                </p>
+              </td>
+</tr>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="execution__staging_executor/query__static.html" title="execution::staging_executor::query"><span class="bold"><strong>query</strong></span></a> <span class="silver">[static]</span>
+                </p>
+              </td>
+<td>
+                <p>
+                  Query the recorded blocking property. <br> <span class="silver"> —</span><br> Query the recorded
+                  relationship property.
+                </p>
+              </td>
+</tr>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="execution__staging_executor/require.html" title="execution::staging_executor::require"><span class="bold"><strong>require</strong></span></a>
+                </p>
+              </td>
+<td>
+                <p>
+                  Record a property.
+                </p>
+              </td>
+</tr>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="execution__staging_executor/staging_executor.html" title="execution::staging_executor::staging_executor"><span class="bold"><strong>staging_executor</strong></span></a> <span class="silver">[constructor]</span>
+                </p>
+              </td>
+<td>
+                <p>
+                  Construct a staging executor for the specified target. <br> <span class="silver"> —</span>
+                  <br> Copy constructor. <br> <span class="silver"> —</span><br> Move constructor.
+                </p>
+              </td>
+</tr>
+</tbody>
+</table></div>
+<h5>
+<a name="asio.reference.execution__staging_executor.h2"></a>
+        <span class="phrase"><a name="asio.reference.execution__staging_executor.friends"></a></span><a class="link" href="execution__staging_executor.html#asio.reference.execution__staging_executor.friends">Friends</a>
+      </h5>
+<div class="informaltable"><table class="table">
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead><tr>
+<th>
+                <p>
+                  Name
+                </p>
+              </th>
+<th>
+                <p>
+                  Description
+                </p>
+              </th>
+</tr></thead>
+<tbody>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="execution__staging_executor/operator_not__eq_.html" title="execution::staging_executor::operator!="><span class="bold"><strong>operator!=</strong></span></a>
+                </p>
+              </td>
+<td>
+                <p>
+                  Compare two staging executors for inequality.
+                </p>
+              </td>
+</tr>
+<tr>
+<td>
+                <p>
+                  <a class="link" href="execution__staging_executor/operator_eq__eq_.html" title="execution::staging_executor::operator=="><span class="bold"><strong>operator==</strong></span></a>
+                </p>
+              </td>
+<td>
+                <p>
+                  Compare two staging executors for equality.
+                </p>
+              </td>
+</tr>
+</tbody>
+</table></div>
+<p>
+        A <code class="computeroutput"><span class="identifier">staging_executor</span></code> refers
+        to, or owns, a target executor. Calls to <code class="computeroutput"><span class="identifier">asio</span><span class="special">::</span><span class="identifier">require</span></code>
+        and <code class="computeroutput"><span class="identifier">asio</span><span class="special">::</span><span class="identifier">prefer</span></code> on a staging executor do not touch
+        the target. Instead, they return a new staging executor that records the
+        property at the end of a sequence. The recorded properties are applied together,
+        to the target itself, only when a function object is submitted using <code class="computeroutput"><span class="identifier">execute</span><span class="special">()</span></code>,
+        or when the staging executor is committed to an ordinary executor.
+      </p>
+<p>
+        This avoids producing a sequence of intermediate executors when several properties
+        are applied before a function object is submitted. The saving is greatest
+        when the target is a polymorphic executor such as <code class="computeroutput"><span class="identifier">any_io_executor</span></code>,
+        where each intermediate result would otherwise be a newly constructed polymorphic
+        wrapper.
+      </p>
+<h5>
+<a name="asio.reference.execution__staging_executor.h3"></a>
+        <span class="phrase"><a name="asio.reference.execution__staging_executor.ownership"></a></span><a class="link" href="execution__staging_executor.html#asio.reference.execution__staging_executor.ownership">Ownership</a>
+      </h5>
+<p>
+        The <code class="computeroutput"><span class="identifier">Executor</span></code> template parameter
+        determines whether the target is owned:
+      </p>
+<div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; ">
+<li class="listitem">
+            <code class="computeroutput"><span class="identifier">staging_executor</span><span class="special">&lt;</span><span class="keyword">const</span> <span class="identifier">E</span><span class="special">&amp;&gt;</span></code> refers to an existing executor
+            object of type <code class="computeroutput"><span class="identifier">E</span></code>, which
+            is not copied. It must not outlive that object. This is the type returned
+            by <a class="link" href="execution__stage.html" title="execution::stage"><code class="computeroutput"><span class="identifier">execution</span><span class="special">::</span><span class="identifier">stage</span></code></a>
+            for an lvalue.
+          </li>
+<li class="listitem">
+            <code class="computeroutput"><span class="identifier">staging_executor</span><span class="special">&lt;</span><span class="identifier">E</span><span class="special">&gt;</span></code>
+            owns its target. This is the type returned by <a class="link" href="execution__stage.html" title="execution::stage"><code class="computeroutput"><span class="identifier">execution</span><span class="special">::</span><span class="identifier">stage</span></code></a> for an rvalue, which is
+            moved rather than copied, so that an expression such as <code class="computeroutput"><span class="identifier">execution</span><span class="special">::</span><span class="identifier">stage</span><span class="special">(</span><span class="identifier">sock</span><span class="special">.</span><span class="identifier">get_executor</span><span class="special">()).</span><span class="identifier">require</span><span class="special">(...)</span></code>
+            is valid within a single statement.
+          </li>
+</ul></div>
+<h5>
+<a name="asio.reference.execution__staging_executor.h4"></a>
+        <span class="phrase"><a name="asio.reference.execution__staging_executor.recorded_properties"></a></span><a class="link" href="execution__staging_executor.html#asio.reference.execution__staging_executor.recorded_properties">Recorded
+        properties</a>
+      </h5>
+<p>
+        The <code class="computeroutput"><span class="identifier">Properties</span></code> template parameter
+        pack holds the recorded properties, in the order in which they were requested.
+        A property that was required appears as the property's own type, such as
+        <code class="computeroutput"><span class="identifier">execution</span><span class="special">::</span><span class="identifier">blocking_t</span><span class="special">::</span><span class="identifier">never_t</span></code>, and a property <code class="computeroutput"><span class="identifier">P</span></code>
+        that was preferred appears as <code class="computeroutput"><span class="identifier">execution</span><span class="special">::</span><span class="identifier">prefer_only</span><span class="special">&lt;</span><span class="identifier">P</span><span class="special">&gt;</span></code>.
+        The recorded properties are applied in request order: the first is applied
+        to the target, and each one after it to the result of the one before.
+      </p>
+<p>
+        Each property is recorded under a key, which is the type the property is
+        queried as where it has one, such as <code class="computeroutput"><span class="identifier">execution</span><span class="special">::</span><span class="identifier">blocking_t</span></code>
+        for <code class="computeroutput"><span class="identifier">execution</span><span class="special">::</span><span class="identifier">blocking_t</span><span class="special">::</span><span class="identifier">never_t</span></code>, and the property's own type otherwise.
+        A preference keys to the same entry as the corresponding requirement. Recording
+        a property replaces the entry already holding its key, in the position that
+        entry was first recorded in, so the sequence holds at most one entry per
+        key. Only the last of the properties sharing a key is therefore applied,
+        and the order of the entries is the order in which their keys were first
+        requested.
+      </p>
+<p>
+        A consequence is that the set of staging executor types that recording properties
+        can reach is closed, which matters where a staging executor is reachable
+        behind a polymorphic executor: such an executor applies every property it
+        supports to every target it adopts, and adopts each result in turn.
+      </p>
+<p>
+        A <code class="computeroutput"><span class="identifier">require</span></code> is offered only
+        when the resulting sequence is valid when applied to the target in that order.
+        A preference that the target would not act upon, whether because it already
+        has the property or because it does not support it, returns the staging executor
+        unchanged.
+      </p>
+<h5>
+<a name="asio.reference.execution__staging_executor.h5"></a>
+        <span class="phrase"><a name="asio.reference.execution__staging_executor.queries"></a></span><a class="link" href="execution__staging_executor.html#asio.reference.execution__staging_executor.queries">Queries</a>
+      </h5>
+<p>
+        A query that a recorded property answers is answered from the most recently
+        recorded such property. All other queries are forwarded to the target.
+      </p>
+<h5>
+<a name="asio.reference.execution__staging_executor.h6"></a>
+        <span class="phrase"><a name="asio.reference.execution__staging_executor.direct_execution"></a></span><a class="link" href="execution__staging_executor.html#asio.reference.execution__staging_executor.direct_execution">Direct
+        execution</a>
+      </h5>
+<p>
+        The combinations that a polymorphic executor can apply to the executor it
+        holds without constructing another polymorphic executor are recognised without
+        regard to the order in which their entries were recorded, as the polymorphic
+        executor applies the blocking requirement before the relationship preference
+        in either case.
+      </p>
+<h5>
+<a name="asio.reference.execution__staging_executor.h7"></a>
+        <span class="phrase"><a name="asio.reference.execution__staging_executor.example"></a></span><a class="link" href="execution__staging_executor.html#asio.reference.execution__staging_executor.example">Example</a>
+      </h5>
+<pre class="programlisting"><span class="keyword">void</span> <span class="identifier">post_to</span><span class="special">(</span><span class="keyword">const</span> <span class="identifier">asio</span><span class="special">::</span><span class="identifier">any_io_executor</span><span class="special">&amp;</span> <span class="identifier">ex</span><span class="special">,</span> <span class="identifier">F</span> <span class="identifier">f</span><span class="special">)</span>
+<span class="special">{</span>
+  <span class="comment">// No intermediate any_io_executor objects are created.</span>
+  <span class="identifier">asio</span><span class="special">::</span><span class="identifier">prefer</span><span class="special">(</span>
+      <span class="identifier">asio</span><span class="special">::</span><span class="identifier">require</span><span class="special">(</span><span class="identifier">execution</span><span class="special">::</span><span class="identifier">stage</span><span class="special">(</span><span class="identifier">ex</span><span class="special">),</span> <span class="identifier">execution</span><span class="special">::</span><span class="identifier">blocking</span><span class="special">.</span><span class="identifier">never</span><span class="special">),</span>
+      <span class="identifier">execution</span><span class="special">::</span><span class="identifier">relationship</span><span class="special">.</span><span class="identifier">fork</span>
+    <span class="special">).</span><span class="identifier">execute</span><span class="special">(</span><span class="identifier">std</span><span class="special">::</span><span class="identifier">move</span><span class="special">(</span><span class="identifier">f</span><span class="special">));</span>
+<span class="special">}</span>
+</pre>
+<h5>
+<a name="asio.reference.execution__staging_executor.h8"></a>
+        <span class="phrase"><a name="asio.reference.execution__staging_executor.requirements"></a></span><a class="link" href="execution__staging_executor.html#asio.reference.execution__staging_executor.requirements">Requirements</a>
+      </h5>
+<p>
+        <span class="emphasis"><em>Header: </em></span><code class="literal">asio/execution/staging_executor.hpp</code>
+      </p>
+<p>
+        <span class="emphasis"><em>Convenience header: </em></span><code class="literal">asio/execution.hpp</code>
+      </p>
+</div>
+<div class="copyright-footer">Copyright © 2003-2026 Christopher
+      M. Kohlhoff<p>
+        Distributed under the Boost Software License, Version 1.0. (See accompanying
+        file LICENSE_1_0.txt or copy at <a href="http://www.boost.org/LICENSE_1_0.txt" target="_top">http://www.boost.org/LICENSE_1_0.txt</a>)
+      </p>
+</div>
+<hr>
+<div class="spirit-nav">
+<a accesskey="p" href="execution__stage/overload2.html"><img src="../../prev.png" alt="Prev"></a><a accesskey="u" href="../reference.html"><img src="../../up.png" alt="Up"></a><a accesskey="h" href="../../index.html"><img src="../../home.png" alt="Home"></a><a accesskey="n" href="execution__staging_executor/commit.html"><img src="../../next.png" alt="Next"></a>
+</div>
+</body>
+</html>

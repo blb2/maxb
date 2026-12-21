@@ -2,7 +2,7 @@
 // ssl/impl/error.ipp
 // ~~~~~~~~~~~~~~~~~~
 //
-// Copyright (c) 2003-2022 Christopher M. Kohlhoff (chris at kohlhoff dot com)
+// Copyright (c) 2003-2026 Christopher M. Kohlhoff (chris at kohlhoff dot com)
 //
 // Distributed under the Boost Software License, Version 1.0. (See accompanying
 // file LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)
@@ -22,13 +22,14 @@
 #include "asio/detail/push_options.hpp"
 
 namespace asio {
+ASIO_INLINE_NAMESPACE_BEGIN
 namespace error {
 namespace detail {
 
 class ssl_category : public asio::error_category
 {
 public:
-  const char* name() const ASIO_ERROR_CATEGORY_NOEXCEPT
+  const char* name() const noexcept
   {
     return "asio.ssl";
   }
@@ -66,7 +67,7 @@ public:
 
 const asio::error_category& get_ssl_category()
 {
-  static detail::ssl_category instance;
+  ASIO_NO_DESTROY static detail::ssl_category instance;
   return instance;
 }
 
@@ -88,7 +89,7 @@ namespace detail {
 class stream_category : public asio::error_category
 {
 public:
-  const char* name() const ASIO_ERROR_CATEGORY_NOEXCEPT
+  const char* name() const noexcept
   {
     return "asio.ssl.stream";
   }
@@ -109,7 +110,7 @@ public:
 
 const asio::error_category& get_stream_category()
 {
-  static detail::stream_category instance;
+  ASIO_NO_DESTROY static detail::stream_category instance;
   return instance;
 }
 
@@ -117,6 +118,7 @@ const asio::error_category& get_stream_category()
 
 } // namespace error
 } // namespace ssl
+ASIO_INLINE_NAMESPACE_END
 } // namespace asio
 
 #include "asio/detail/pop_options.hpp"

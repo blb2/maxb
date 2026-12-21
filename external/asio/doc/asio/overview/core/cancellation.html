@@ -3,11 +3,12 @@
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <title>Per-Operation Cancellation</title>
 <link rel="stylesheet" href="../../../boostbook.css" type="text/css">
-<meta name="generator" content="DocBook XSL Stylesheets V1.75.2">
+<meta name="generator" content="DocBook XSL Stylesheets Vsnapshot">
 <link rel="home" href="../../../index.html" title="Asio">
 <link rel="up" href="../core.html" title="Core Concepts and Functionality">
 <link rel="prev" href="allocation.html" title="Custom Memory Allocation">
 <link rel="next" href="handler_tracking.html" title="Handler Tracking">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
 <table cellpadding="2" width="100%"><tr><td valign="top"><img alt="asio C++ library" width="250" height="60" src="../../../asio.png"></td></tr></table>
@@ -283,9 +284,10 @@
           guarantee still satisfies the <code class="computeroutput"><span class="identifier">terminal</span></code>
           guarantee. The <code class="computeroutput"><span class="identifier">total</span></code> guarantee
           satisfies both <code class="computeroutput"><span class="identifier">partial</span></code>
-          and <code class="computeroutput"><span class="identifier">total</span></code>. This means that
-          when an operation supports a given cancellation type as its strongest guarantee,
-          it should honour cancellation requests for any of the weaker guarantees.
+          and <code class="computeroutput"><span class="identifier">terminal</span></code>. This means
+          that when an operation supports a given cancellation type as its strongest
+          guarantee, it should honour cancellation requests for any of the weaker
+          guarantees.
         </p>
 <p>
           Cancellation requests should not be emitted during an asynchronous operation's
@@ -304,7 +306,7 @@
         </p>
 <h6>
 <a name="asio.overview.core.cancellation.h0"></a>
-          <span><a name="asio.overview.core.cancellation.supported_operations"></a></span><a class="link" href="cancellation.html#asio.overview.core.cancellation.supported_operations">Supported
+          <span class="phrase"><a name="asio.overview.core.cancellation.supported_operations"></a></span><a class="link" href="cancellation.html#asio.overview.core.cancellation.supported_operations">Supported
           Operations</a>
         </h6>
 <p>
@@ -312,7 +314,7 @@
           supported cancellation types, if any. The ability to cancel individual
           operations, or composed operations, is currently supported by:
         </p>
-<div class="itemizedlist"><ul class="itemizedlist" type="disc">
+<div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; ">
 <li class="listitem">
               timers
             </li>
@@ -356,7 +358,7 @@
 </ul></div>
 <h6>
 <a name="asio.overview.core.cancellation.h1"></a>
-          <span><a name="asio.overview.core.cancellation.see_also"></a></span><a class="link" href="cancellation.html#asio.overview.core.cancellation.see_also">See
+          <span class="phrase"><a name="asio.overview.core.cancellation.see_also"></a></span><a class="link" href="cancellation.html#asio.overview.core.cancellation.see_also">See
           Also</a>
         </h6>
 <p>
@@ -372,14 +374,12 @@
           <a class="link" href="../../reference/experimental__make_parallel_group.html" title="experimental::make_parallel_group">experimental::make_parallel_group</a>
         </p>
 </div>
-<table xmlns:rev="http://www.cs.rpi.edu/~gregod/boost/tools/doc/revision" width="100%"><tr>
-<td align="left"></td>
-<td align="right"><div class="copyright-footer">Copyright © 2003-2022 Christopher M. Kohlhoff<p>
+<div class="copyright-footer">Copyright © 2003-2026 Christopher
+      M. Kohlhoff<p>
         Distributed under the Boost Software License, Version 1.0. (See accompanying
         file LICENSE_1_0.txt or copy at <a href="http://www.boost.org/LICENSE_1_0.txt" target="_top">http://www.boost.org/LICENSE_1_0.txt</a>)
       </p>
-</div></td>
-</tr></table>
+</div>
 <hr>
 <div class="spirit-nav">
 <a accesskey="p" href="allocation.html"><img src="../../../prev.png" alt="Prev"></a><a accesskey="u" href="../core.html"><img src="../../../up.png" alt="Up"></a><a accesskey="h" href="../../../index.html"><img src="../../../home.png" alt="Home"></a><a accesskey="n" href="handler_tracking.html"><img src="../../../next.png" alt="Next"></a>

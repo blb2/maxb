@@ -3,11 +3,12 @@
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <title>Stackful Coroutines</title>
 <link rel="stylesheet" href="../../../boostbook.css" type="text/css">
-<meta name="generator" content="DocBook XSL Stylesheets V1.75.2">
+<meta name="generator" content="DocBook XSL Stylesheets Vsnapshot">
 <link rel="home" href="../../../index.html" title="Asio">
 <link rel="up" href="../composition.html" title="Composition and Completion Tokens">
 <link rel="prev" href="coroutine.html" title="Stackless Coroutines">
 <link rel="next" href="futures.html" title="Futures">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
 <table cellpadding="2" width="100%"><tr><td valign="top"><img alt="asio C++ library" width="250" height="60" src="../../../asio.png"></td></tr></table>
@@ -21,10 +22,8 @@
 </h4></div></div></div>
 <p>
           The <a class="link" href="../../reference/spawn.html" title="spawn"><code class="computeroutput"><span class="identifier">spawn</span><span class="special">()</span></code></a> function is a high-level wrapper
-          for running stackful coroutines. It is based on the Boost.Coroutine library.
-          The <code class="computeroutput"><span class="identifier">spawn</span><span class="special">()</span></code>
-          function enables programs to implement asynchronous logic in a synchronous
-          manner, as shown in the following example:
+          for running stackful coroutines. The <code class="computeroutput"><span class="identifier">spawn</span><span class="special">()</span></code> function enables programs to implement
+          asynchronous logic in a synchronous manner, as shown in the following example:
         </p>
 <pre class="programlisting"><span class="identifier">asio</span><span class="special">::</span><span class="identifier">spawn</span><span class="special">(</span><span class="identifier">my_strand</span><span class="special">,</span> <span class="identifier">do_echo</span><span class="special">,</span> <span class="identifier">asio</span><span class="special">::</span><span class="identifier">detached</span><span class="special">);</span>
 
@@ -51,6 +50,16 @@
   <span class="special">}</span>
 <span class="special">}</span>
 </pre>
+<p>
+          The context switching used by these coroutines is implemented in assembly,
+          using clang or gcc on an LP64 data model, for:
+        </p>
+<pre class="programlisting"><span class="identifier">Linux</span> <span class="special">-</span> <span class="identifier">x86</span><span class="special">-</span><span class="number">64</span><span class="special">,</span> <span class="identifier">AArch64</span>
+<span class="identifier">macOS</span> <span class="special">-</span> <span class="identifier">x86</span><span class="special">-</span><span class="number">64</span><span class="special">,</span> <span class="identifier">AArch64</span>
+</pre>
+<p>
+          Other targets require the Boost.Context library.
+        </p>
 <p>
           The first argument to <code class="computeroutput"><span class="identifier">spawn</span><span class="special">()</span></code> may be an executor or execution context.
           This argument determines the context in which the coroutine is permitted
@@ -119,25 +128,22 @@
 </pre>
 <h6>
 <a name="asio.overview.composition.spawn.h0"></a>
-          <span><a name="asio.overview.composition.spawn.see_also"></a></span><a class="link" href="spawn.html#asio.overview.composition.spawn.see_also">See
+          <span class="phrase"><a name="asio.overview.composition.spawn.see_also"></a></span><a class="link" href="spawn.html#asio.overview.composition.spawn.see_also">See
           Also</a>
         </h6>
 <p>
           <a class="link" href="../../reference/spawn.html" title="spawn">spawn</a>, <a class="link" href="../../reference/yield_context.html" title="yield_context">yield_context</a>,
           <a class="link" href="../../reference/basic_yield_context.html" title="basic_yield_context">basic_yield_context</a>,
-          <a class="link" href="../../examples/cpp03_examples.html#asio.examples.cpp03_examples.spawn">Spawn example (C++03)</a>,
           <a class="link" href="../../examples/cpp11_examples.html#asio.examples.cpp11_examples.spawn">Spawn example (C++11)</a>,
           <a class="link" href="coroutine.html" title="Stackless Coroutines">Stackless Coroutines</a>.
         </p>
 </div>
-<table xmlns:rev="http://www.cs.rpi.edu/~gregod/boost/tools/doc/revision" width="100%"><tr>
-<td align="left"></td>
-<td align="right"><div class="copyright-footer">Copyright © 2003-2022 Christopher M. Kohlhoff<p>
+<div class="copyright-footer">Copyright © 2003-2026 Christopher
+      M. Kohlhoff<p>
         Distributed under the Boost Software License, Version 1.0. (See accompanying
         file LICENSE_1_0.txt or copy at <a href="http://www.boost.org/LICENSE_1_0.txt" target="_top">http://www.boost.org/LICENSE_1_0.txt</a>)
       </p>
-</div></td>
-</tr></table>
+</div>
 <hr>
 <div class="spirit-nav">
 <a accesskey="p" href="coroutine.html"><img src="../../../prev.png" alt="Prev"></a><a accesskey="u" href="../composition.html"><img src="../../../up.png" alt="Up"></a><a accesskey="h" href="../../../index.html"><img src="../../../home.png" alt="Home"></a><a accesskey="n" href="futures.html"><img src="../../../next.png" alt="Next"></a>

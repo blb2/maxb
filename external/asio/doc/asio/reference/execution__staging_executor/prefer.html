@@ -1,0 +1,54 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>execution::staging_executor::prefer</title>
+<link rel="stylesheet" href="../../../boostbook.css" type="text/css">
+<meta name="generator" content="DocBook XSL Stylesheets Vsnapshot">
+<link rel="home" href="../../../index.html" title="Asio">
+<link rel="up" href="../execution__staging_executor.html" title="execution::staging_executor">
+<link rel="prev" href="operator_eq__eq_.html" title="execution::staging_executor::operator==">
+<link rel="next" href="query.html" title="execution::staging_executor::query">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table cellpadding="2" width="100%"><tr><td valign="top"><img alt="asio C++ library" width="250" height="60" src="../../../asio.png"></td></tr></table>
+<hr>
+<div class="spirit-nav">
+<a accesskey="p" href="operator_eq__eq_.html"><img src="../../../prev.png" alt="Prev"></a><a accesskey="u" href="../execution__staging_executor.html"><img src="../../../up.png" alt="Up"></a><a accesskey="h" href="../../../index.html"><img src="../../../home.png" alt="Home"></a><a accesskey="n" href="query.html"><img src="../../../next.png" alt="Next"></a>
+</div>
+<div class="section">
+<div class="titlepage"><div><div><h4 class="title">
+<a name="asio.reference.execution__staging_executor.prefer"></a><a class="link" href="prefer.html" title="execution::staging_executor::prefer">execution::staging_executor::prefer</a>
+</h4></div></div></div>
+<p>
+          <a class="indexterm" name="asio.indexterm.execution__staging_executor.prefer"></a> 
+Record
+          a preference.
+        </p>
+<pre class="programlisting"><span class="keyword">template</span><span class="special">&lt;</span>
+    <span class="keyword">typename</span> <span class="identifier">Property</span><span class="special">&gt;</span>
+<span class="identifier">automatically_determined</span> <span class="identifier">prefer</span><span class="special">(</span>
+    <span class="keyword">const</span> <span class="identifier">Property</span> <span class="special">&amp;</span> <span class="identifier">p</span><span class="special">)</span> <span class="keyword">const</span><span class="special">;</span>
+</pre>
+<p>
+          Do not call this function directly. It is intended for use with the <a class="link" href="../prefer.html" title="prefer"><code class="computeroutput"><span class="identifier">prefer</span></code></a>
+          customisation point.
+        </p>
+<p>
+          Returns a staging executor with the preference recorded, in place of the
+          entry already holding the property's key or at the end of the sequence,
+          or unchanged if the target would not act upon the preference.
+        </p>
+</div>
+<div class="copyright-footer">Copyright © 2003-2026 Christopher
+      M. Kohlhoff<p>
+        Distributed under the Boost Software License, Version 1.0. (See accompanying
+        file LICENSE_1_0.txt or copy at <a href="http://www.boost.org/LICENSE_1_0.txt" target="_top">http://www.boost.org/LICENSE_1_0.txt</a>)
+      </p>
+</div>
+<hr>
+<div class="spirit-nav">
+<a accesskey="p" href="operator_eq__eq_.html"><img src="../../../prev.png" alt="Prev"></a><a accesskey="u" href="../execution__staging_executor.html"><img src="../../../up.png" alt="Up"></a><a accesskey="h" href="../../../index.html"><img src="../../../home.png" alt="Home"></a><a accesskey="n" href="query.html"><img src="../../../next.png" alt="Next"></a>
+</div>
+</body>
+</html>

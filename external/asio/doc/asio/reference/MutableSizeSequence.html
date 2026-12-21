@@ -1,0 +1,126 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Mutable size sequence requirements</title>
+<link rel="stylesheet" href="../../boostbook.css" type="text/css">
+<meta name="generator" content="DocBook XSL Stylesheets Vsnapshot">
+<link rel="home" href="../../index.html" title="Asio">
+<link rel="up" href="../reference.html" title="Reference">
+<link rel="prev" href="MutableFlagsSequence.html" title="Mutable flags sequence requirements">
+<link rel="next" href="NullaryToken.html" title="Nullary token requirements">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table cellpadding="2" width="100%"><tr><td valign="top"><img alt="asio C++ library" width="250" height="60" src="../../asio.png"></td></tr></table>
+<hr>
+<div class="spirit-nav">
+<a accesskey="p" href="MutableFlagsSequence.html"><img src="../../prev.png" alt="Prev"></a><a accesskey="u" href="../reference.html"><img src="../../up.png" alt="Up"></a><a accesskey="h" href="../../index.html"><img src="../../home.png" alt="Home"></a><a accesskey="n" href="NullaryToken.html"><img src="../../next.png" alt="Next"></a>
+</div>
+<div class="section">
+<div class="titlepage"><div><div><h3 class="title">
+<a name="asio.reference.MutableSizeSequence"></a><a class="link" href="MutableSizeSequence.html" title="Mutable size sequence requirements">Mutable size sequence
+      requirements</a>
+</h3></div></div></div>
+<p>
+        A <span class="emphasis"><em>mutable size sequence</em></span> is a range into which an operation,
+        such as the <code class="computeroutput"><span class="identifier">receive_multiple</span></code>
+        operation of a datagram socket, writes the number of bytes received in each
+        datagram.
+      </p>
+<p>
+        A type <code class="computeroutput"><span class="identifier">X</span></code> meets the <code class="computeroutput"><span class="identifier">MutableSizeSequence</span></code> requirements if it
+        satisfies the requirements of <code class="computeroutput"><span class="identifier">Destructible</span></code>
+        (C++Std [destructible]) and <code class="computeroutput"><span class="identifier">CopyConstructible</span></code>
+        (C++Std [copyconstructible]), and <a class="link" href="is_shallow_mutable_sequence.html" title="is_shallow_mutable_sequence"><code class="computeroutput"><span class="identifier">is_shallow_mutable_sequence</span><span class="special">&lt;</span><span class="identifier">X</span><span class="special">&gt;::</span><span class="identifier">value</span></code></a> is <code class="computeroutput"><span class="keyword">true</span></code>,
+        as well as the additional requirements listed below.
+      </p>
+<p>
+        In the table below, <code class="computeroutput"><span class="identifier">x</span></code> denotes
+        a value of type <code class="computeroutput"><span class="identifier">X</span></code>, or of
+        type <code class="computeroutput"><span class="identifier">R</span></code> if <code class="computeroutput"><span class="identifier">X</span></code>
+        is <code class="computeroutput"><span class="identifier">std</span><span class="special">::</span><span class="identifier">reference_wrapper</span><span class="special">&lt;</span><span class="identifier">R</span><span class="special">&gt;</span></code>,
+        <code class="computeroutput"><span class="identifier">i</span></code> denotes an iterator in
+        the range [<code class="computeroutput"><span class="identifier">x</span><span class="special">.</span><span class="identifier">begin</span><span class="special">()</span></code>,<code class="computeroutput"><span class="identifier">x</span><span class="special">.</span><span class="identifier">end</span><span class="special">()</span></code>), <code class="computeroutput"><span class="identifier">e</span></code>
+        denotes <code class="computeroutput"><span class="special">*</span><span class="identifier">i</span></code>,
+        or <code class="computeroutput"><span class="special">(*</span><span class="identifier">i</span><span class="special">).</span><span class="identifier">get</span><span class="special">()</span></code>
+        if <code class="computeroutput"><span class="special">*</span><span class="identifier">i</span></code>
+        is a <code class="computeroutput"><span class="identifier">std</span><span class="special">::</span><span class="identifier">reference_wrapper</span></code>, and <code class="computeroutput"><span class="identifier">v</span></code>
+        denotes a value of type <code class="computeroutput"><span class="identifier">std</span><span class="special">::</span><span class="identifier">size_t</span></code>.
+      </p>
+<div class="table">
+<a name="asio.reference.MutableSizeSequence.t0"></a><p class="title"><b>Table 30. MutableSizeSequence requirements</b></p>
+<div class="table-contents"><table class="table" summary="MutableSizeSequence requirements">
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead><tr>
+<th>
+                <p>
+                  expression
+                </p>
+              </th>
+<th>
+                <p>
+                  return type
+                </p>
+              </th>
+<th>
+                <p>
+                  assertion/note<br> pre/post-condition
+                </p>
+              </th>
+</tr></thead>
+<tbody>
+<tr>
+<td>
+                <p>
+                  <code class="computeroutput"><span class="identifier">x</span><span class="special">.</span><span class="identifier">begin</span><span class="special">()</span></code><br>
+                  <code class="computeroutput"><span class="identifier">x</span><span class="special">.</span><span class="identifier">end</span><span class="special">()</span></code>
+                </p>
+              </td>
+<td>
+                <p>
+                  A type meeting the requirements for forward iterators (C++Std [forward.iterators]).
+                </p>
+              </td>
+<td>
+                <p>
+                  [<code class="computeroutput"><span class="identifier">x</span><span class="special">.</span><span class="identifier">begin</span><span class="special">()</span></code>,<code class="computeroutput"><span class="identifier">x</span><span class="special">.</span><span class="identifier">end</span><span class="special">()</span></code>)
+                  is a valid range. The range may be traversed more than once.
+                </p>
+              </td>
+</tr>
+<tr>
+<td>
+                <p>
+                  <code class="computeroutput"><span class="identifier">e</span> <span class="special">=</span>
+                  <span class="identifier">v</span></code>
+                </p>
+              </td>
+<td>
+              </td>
+<td>
+                <p>
+                  Stores the number of bytes received for the corresponding datagram.
+                </p>
+              </td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<br class="table-break">
+</div>
+<div class="copyright-footer">Copyright © 2003-2026 Christopher
+      M. Kohlhoff<p>
+        Distributed under the Boost Software License, Version 1.0. (See accompanying
+        file LICENSE_1_0.txt or copy at <a href="http://www.boost.org/LICENSE_1_0.txt" target="_top">http://www.boost.org/LICENSE_1_0.txt</a>)
+      </p>
+</div>
+<hr>
+<div class="spirit-nav">
+<a accesskey="p" href="MutableFlagsSequence.html"><img src="../../prev.png" alt="Prev"></a><a accesskey="u" href="../reference.html"><img src="../../up.png" alt="Up"></a><a accesskey="h" href="../../index.html"><img src="../../home.png" alt="Home"></a><a accesskey="n" href="NullaryToken.html"><img src="../../next.png" alt="Next"></a>
+</div>
+</body>
+</html>

@@ -3,11 +3,12 @@
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <title>read_until (5 of 24 overloads)</title>
 <link rel="stylesheet" href="../../../boostbook.css" type="text/css">
-<meta name="generator" content="DocBook XSL Stylesheets V1.75.2">
+<meta name="generator" content="DocBook XSL Stylesheets Vsnapshot">
 <link rel="home" href="../../../index.html" title="Asio">
 <link rel="up" href="../read_until.html" title="read_until">
 <link rel="prev" href="overload4.html" title="read_until (4 of 24 overloads)">
 <link rel="next" href="overload6.html" title="read_until (6 of 24 overloads)">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
 <table cellpadding="2" width="100%"><tr><td valign="top"><img alt="asio C++ library" width="250" height="60" src="../../../asio.png"></td></tr></table>
@@ -26,13 +27,14 @@
         </p>
 <pre class="programlisting"><span class="keyword">template</span><span class="special">&lt;</span>
     <span class="keyword">typename</span> <a class="link" href="../SyncReadStream.html" title="Buffer-oriented synchronous read stream requirements">SyncReadStream</a><span class="special">,</span>
-    <span class="keyword">typename</span> <a class="link" href="../DynamicBuffer_v1.html" title="Dynamic buffer requirements (version 1)">DynamicBuffer_v1</a><span class="special">&gt;</span>
+    <span class="keyword">typename</span> <a class="link" href="../DynamicBuffer_v1.html" title="Dynamic buffer requirements (version 1)">DynamicBuffer_v1</a><span class="special">,</span>
+    <span class="keyword">typename</span> <span class="identifier">Traits</span><span class="special">&gt;</span>
 <span class="identifier">std</span><span class="special">::</span><span class="identifier">size_t</span> <span class="identifier">read_until</span><span class="special">(</span>
     <span class="identifier">SyncReadStream</span> <span class="special">&amp;</span> <span class="identifier">s</span><span class="special">,</span>
     <span class="identifier">DynamicBuffer_v1</span> <span class="special">&amp;&amp;</span> <span class="identifier">buffers</span><span class="special">,</span>
-    <span class="keyword">const</span> <span class="identifier">boost</span><span class="special">::</span><span class="identifier">regex</span> <span class="special">&amp;</span> <span class="identifier">expr</span><span class="special">,</span>
-    <span class="keyword">typename</span> <span class="identifier">constraint</span><span class="special">&lt;</span> <span class="identifier">is_dynamic_buffer_v1</span><span class="special">&lt;</span> <span class="keyword">typename</span> <span class="identifier">decay</span><span class="special">&lt;</span> <span class="identifier">DynamicBuffer_v1</span> <span class="special">&gt;::</span><span class="identifier">type</span> <span class="special">&gt;::</span><span class="identifier">value</span> <span class="special">&gt;::</span><span class="identifier">type</span>  <span class="special">=</span> <span class="number">0</span><span class="special">,</span>
-    <span class="keyword">typename</span> <span class="identifier">constraint</span><span class="special">&lt;</span> <span class="special">!</span><span class="identifier">is_dynamic_buffer_v2</span><span class="special">&lt;</span> <span class="keyword">typename</span> <span class="identifier">decay</span><span class="special">&lt;</span> <span class="identifier">DynamicBuffer_v1</span> <span class="special">&gt;::</span><span class="identifier">type</span> <span class="special">&gt;::</span><span class="identifier">value</span> <span class="special">&gt;::</span><span class="identifier">type</span>  <span class="special">=</span> <span class="number">0</span><span class="special">);</span>
+    <span class="keyword">const</span> <span class="identifier">boost</span><span class="special">::</span><span class="identifier">basic_regex</span><span class="special">&lt;</span> <span class="keyword">char</span><span class="special">,</span> <span class="identifier">Traits</span> <span class="special">&gt;</span> <span class="special">&amp;</span> <span class="identifier">expr</span><span class="special">,</span>
+    <span class="identifier">constraint_t</span><span class="special">&lt;</span> <span class="identifier">is_dynamic_buffer_v1</span><span class="special">&lt;</span> <span class="identifier">decay_t</span><span class="special">&lt;</span> <span class="identifier">DynamicBuffer_v1</span> <span class="special">&gt;</span> <span class="special">&gt;::</span><span class="identifier">value</span> <span class="special">&gt;</span>  <span class="special">=</span> <span class="number">0</span><span class="special">,</span>
+    <span class="identifier">constraint_t</span><span class="special">&lt;</span> <span class="special">!</span><span class="identifier">is_dynamic_buffer_v2</span><span class="special">&lt;</span> <span class="identifier">decay_t</span><span class="special">&lt;</span> <span class="identifier">DynamicBuffer_v1</span> <span class="special">&gt;</span> <span class="special">&gt;::</span><span class="identifier">value</span> <span class="special">&gt;</span>  <span class="special">=</span> <span class="number">0</span><span class="special">);</span>
 </pre>
 <p>
           This function is used to read data into the specified dynamic buffer sequence
@@ -40,7 +42,7 @@
           a regular expression. The call will block until one of the following conditions
           is true:
         </p>
-<div class="itemizedlist"><ul class="itemizedlist" type="disc">
+<div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; ">
 <li class="listitem">
               A substring of the dynamic buffer sequence's get area matches the regular
               expression.
@@ -56,11 +58,11 @@
         </p>
 <h6>
 <a name="asio.reference.read_until.overload5.h0"></a>
-          <span><a name="asio.reference.read_until.overload5.parameters"></a></span><a class="link" href="overload5.html#asio.reference.read_until.overload5.parameters">Parameters</a>
+          <span class="phrase"><a name="asio.reference.read_until.overload5.parameters"></a></span><a class="link" href="overload5.html#asio.reference.read_until.overload5.parameters">Parameters</a>
         </h6>
 <div class="variablelist">
 <p class="title"><b></b></p>
-<dl>
+<dl class="variablelist">
 <dt><span class="term">s</span></dt>
 <dd><p>
                 The stream from which the data is to be read. The type must support
@@ -78,7 +80,7 @@
 </div>
 <h6>
 <a name="asio.reference.read_until.overload5.h1"></a>
-          <span><a name="asio.reference.read_until.overload5.return_value"></a></span><a class="link" href="overload5.html#asio.reference.read_until.overload5.return_value">Return
+          <span class="phrase"><a name="asio.reference.read_until.overload5.return_value"></a></span><a class="link" href="overload5.html#asio.reference.read_until.overload5.return_value">Return
           Value</a>
         </h6>
 <p>
@@ -87,11 +89,11 @@
         </p>
 <h6>
 <a name="asio.reference.read_until.overload5.h2"></a>
-          <span><a name="asio.reference.read_until.overload5.exceptions"></a></span><a class="link" href="overload5.html#asio.reference.read_until.overload5.exceptions">Exceptions</a>
+          <span class="phrase"><a name="asio.reference.read_until.overload5.exceptions"></a></span><a class="link" href="overload5.html#asio.reference.read_until.overload5.exceptions">Exceptions</a>
         </h6>
 <div class="variablelist">
 <p class="title"><b></b></p>
-<dl>
+<dl class="variablelist">
 <dt><span class="term">asio::system_error</span></dt>
 <dd><p>
                 Thrown on failure.
@@ -100,7 +102,7 @@
 </div>
 <h6>
 <a name="asio.reference.read_until.overload5.h3"></a>
-          <span><a name="asio.reference.read_until.overload5.remarks"></a></span><a class="link" href="overload5.html#asio.reference.read_until.overload5.remarks">Remarks</a>
+          <span class="phrase"><a name="asio.reference.read_until.overload5.remarks"></a></span><a class="link" href="overload5.html#asio.reference.read_until.overload5.remarks">Remarks</a>
         </h6>
 <p>
           After a successful read_until operation, the dynamic buffer sequence may
@@ -110,7 +112,7 @@
         </p>
 <h6>
 <a name="asio.reference.read_until.overload5.h4"></a>
-          <span><a name="asio.reference.read_until.overload5.example"></a></span><a class="link" href="overload5.html#asio.reference.read_until.overload5.example">Example</a>
+          <span class="phrase"><a name="asio.reference.read_until.overload5.example"></a></span><a class="link" href="overload5.html#asio.reference.read_until.overload5.example">Example</a>
         </h6>
 <p>
           To read data into a <code class="computeroutput"><span class="identifier">std</span><span class="special">::</span><span class="identifier">string</span></code>
@@ -148,14 +150,12 @@
           <code class="computeroutput"><span class="identifier">read_until</span></code> operation.
         </p>
 </div>
-<table xmlns:rev="http://www.cs.rpi.edu/~gregod/boost/tools/doc/revision" width="100%"><tr>
-<td align="left"></td>
-<td align="right"><div class="copyright-footer">Copyright © 2003-2022 Christopher M. Kohlhoff<p>
+<div class="copyright-footer">Copyright © 2003-2026 Christopher
+      M. Kohlhoff<p>
         Distributed under the Boost Software License, Version 1.0. (See accompanying
         file LICENSE_1_0.txt or copy at <a href="http://www.boost.org/LICENSE_1_0.txt" target="_top">http://www.boost.org/LICENSE_1_0.txt</a>)
       </p>
-</div></td>
-</tr></table>
+</div>
 <hr>
 <div class="spirit-nav">
 <a accesskey="p" href="overload4.html"><img src="../../../prev.png" alt="Prev"></a><a accesskey="u" href="../read_until.html"><img src="../../../up.png" alt="Up"></a><a accesskey="h" href="../../../index.html"><img src="../../../home.png" alt="Home"></a><a accesskey="n" href="overload6.html"><img src="../../../next.png" alt="Next"></a>

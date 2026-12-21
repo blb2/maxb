@@ -1,14 +1,19 @@
 # find . -name "*.*pp" | sed -e 's/^\.\///' | sed -e 's/^.*$/  & \\/' | sort
 nobase_include_HEADERS = \
+	asio/any_completion_executor.hpp \
+	asio/any_completion_handler.hpp \
 	asio/any_io_executor.hpp \
 	asio/append.hpp \
 	asio/as_tuple.hpp \
 	asio/associated_allocator.hpp \
 	asio/associated_cancellation_slot.hpp \
 	asio/associated_executor.hpp \
+	asio/associated_immediate_executor.hpp \
 	asio/associator.hpp \
 	asio/async_result.hpp \
 	asio/awaitable.hpp \
+	asio/basic_channel.hpp \
+	asio/basic_concurrent_channel.hpp \
 	asio/basic_datagram_socket.hpp \
 	asio/basic_deadline_timer.hpp \
 	asio/basic_file.hpp \
@@ -32,6 +37,7 @@ nobase_include_HEADERS = \
 	asio/bind_allocator.hpp \
 	asio/bind_cancellation_slot.hpp \
 	asio/bind_executor.hpp \
+	asio/bind_immediate_executor.hpp \
 	asio/buffered_read_stream_fwd.hpp \
 	asio/buffered_read_stream.hpp \
 	asio/buffered_stream_fwd.hpp \
@@ -41,35 +47,59 @@ nobase_include_HEADERS = \
 	asio/buffer.hpp \
 	asio/buffer_registration.hpp \
 	asio/buffers_iterator.hpp \
+	asio/cancel_after.hpp \
+	asio/cancel_at.hpp \
 	asio/cancellation_signal.hpp \
 	asio/cancellation_state.hpp \
 	asio/cancellation_type.hpp \
+	asio/channel.hpp \
+	asio/channel_error.hpp \
+	asio/channel_traits.hpp \
+	asio/co_composed.hpp \
 	asio/co_spawn.hpp \
 	asio/completion_condition.hpp \
 	asio/compose.hpp \
+	asio/composed.hpp \
+	asio/concurrent_channel.hpp \
+	asio/config.hpp \
 	asio/connect.hpp \
 	asio/connect_pipe.hpp \
+	asio/consign.hpp \
 	asio/coroutine.hpp \
 	asio/deadline_timer.hpp \
 	asio/defer.hpp \
 	asio/deferred.hpp \
+	asio/default_completion_token.hpp \
 	asio/detached.hpp \
 	asio/detail/array_fwd.hpp \
 	asio/detail/array.hpp \
+	asio/detail/asm_fiber.hpp \
 	asio/detail/assert.hpp \
 	asio/detail/atomic_count.hpp \
+	asio/detail/atomic_slim_mutex.hpp \
 	asio/detail/base_from_cancellation_state.hpp \
 	asio/detail/base_from_completion_cond.hpp \
 	asio/detail/bind_handler.hpp \
 	asio/detail/blocking_executor_op.hpp \
+	asio/detail/boost_fiber.hpp \
 	asio/detail/buffered_stream_storage.hpp \
 	asio/detail/buffer_resize_guard.hpp \
 	asio/detail/buffer_sequence_adapter.hpp \
-	asio/detail/bulk_executor_op.hpp \
+	asio/detail/buffer_sequences_adapter.hpp \
 	asio/detail/call_stack.hpp \
+	asio/detail/candidate_executors.hpp \
+	asio/detail/channel_operation.hpp \
+	asio/detail/channel_receive_op.hpp \
+	asio/detail/channel_send_functions.hpp \
+	asio/detail/channel_send_op.hpp \
+	asio/detail/channel_service.hpp \
 	asio/detail/chrono.hpp \
 	asio/detail/chrono_time_traits.hpp \
 	asio/detail/completion_handler.hpp \
+	asio/detail/completion_message.hpp \
+	asio/detail/completion_payload.hpp \
+	asio/detail/completion_payload_handler.hpp \
+	asio/detail/composed_work.hpp \
 	asio/detail/concurrency_hint.hpp \
 	asio/detail/conditionally_enabled_event.hpp \
 	asio/detail/conditionally_enabled_mutex.hpp \
@@ -79,11 +109,16 @@ nobase_include_HEADERS = \
 	asio/detail/cstdint.hpp \
 	asio/detail/date_time_fwd.hpp \
 	asio/detail/deadline_timer_service.hpp \
+	asio/detail/default_stack_allocator.hpp \
 	asio/detail/dependent_type.hpp \
 	asio/detail/descriptor_ops.hpp \
 	asio/detail/descriptor_read_op.hpp \
 	asio/detail/descriptor_write_op.hpp \
 	asio/detail/dev_poll_reactor.hpp \
+	asio/detail/eager_wait_handler.hpp \
+	asio/detail/eager_wait_op.hpp \
+	asio/detail/empty_range.hpp \
+	asio/detail/endpoint_sequence_adapter.hpp \
 	asio/detail/epoll_reactor.hpp \
 	asio/detail/eventfd_select_interrupter.hpp \
 	asio/detail/event.hpp \
@@ -92,28 +127,29 @@ nobase_include_HEADERS = \
 	asio/detail/executor_op.hpp \
 	asio/detail/fd_set_adapter.hpp \
 	asio/detail/fenced_block.hpp \
+	asio/detail/fiber.hpp \
+	asio/detail/flags_sequence_adapter.hpp \
 	asio/detail/functional.hpp \
+	asio/detail/futex_slim_mutex.hpp \
 	asio/detail/future.hpp \
-	asio/detail/gcc_arm_fenced_block.hpp \
-	asio/detail/gcc_hppa_fenced_block.hpp \
-	asio/detail/gcc_sync_fenced_block.hpp \
-	asio/detail/gcc_x86_fenced_block.hpp \
 	asio/detail/global.hpp \
 	asio/detail/handler_alloc_helpers.hpp \
 	asio/detail/handler_cont_helpers.hpp \
-	asio/detail/handler_invoke_helpers.hpp \
 	asio/detail/handler_tracking.hpp \
 	asio/detail/handler_type_requirements.hpp \
 	asio/detail/handler_work.hpp \
+	asio/detail/has_signature.hpp \
 	asio/detail/hash_map.hpp \
+	asio/detail/impl/asm_fiber.ipp \
 	asio/detail/impl/buffer_sequence_adapter.ipp \
+	asio/detail/impl/channel_service.hpp \
+	asio/detail/impl/default_stack_allocator.ipp \
 	asio/detail/impl/descriptor_ops.ipp \
 	asio/detail/impl/dev_poll_reactor.hpp \
 	asio/detail/impl/dev_poll_reactor.ipp \
 	asio/detail/impl/epoll_reactor.hpp \
 	asio/detail/impl/epoll_reactor.ipp \
 	asio/detail/impl/eventfd_select_interrupter.ipp \
-	asio/detail/impl/handler_tracking.ipp \
 	asio/detail/impl/io_uring_descriptor_service.ipp \
 	asio/detail/impl/io_uring_file_service.ipp \
 	asio/detail/impl/io_uring_service.hpp \
@@ -122,15 +158,21 @@ nobase_include_HEADERS = \
 	asio/detail/impl/kqueue_reactor.hpp \
 	asio/detail/impl/kqueue_reactor.ipp \
 	asio/detail/impl/null_event.ipp \
+	asio/detail/impl/perfetto_handler_tracking.ipp \
+	asio/detail/impl/perfetto_writer.ipp \
 	asio/detail/impl/pipe_select_interrupter.ipp \
 	asio/detail/impl/posix_event.ipp \
 	asio/detail/impl/posix_mutex.ipp \
 	asio/detail/impl/posix_serial_port_service.ipp \
 	asio/detail/impl/posix_thread.ipp \
 	asio/detail/impl/posix_tss_ptr.ipp \
+	asio/detail/impl/reactive_descriptor_service.hpp \
 	asio/detail/impl/reactive_descriptor_service.ipp \
+	asio/detail/impl/reactive_socket_service.hpp \
+	asio/detail/impl/reactive_socket_service_base.hpp \
 	asio/detail/impl/reactive_socket_service_base.ipp \
 	asio/detail/impl/resolver_service_base.ipp \
+	asio/detail/impl/resolver_thread_pool.ipp \
 	asio/detail/impl/scheduler.ipp \
 	asio/detail/impl/select_reactor.hpp \
 	asio/detail/impl/select_reactor.ipp \
@@ -139,14 +181,17 @@ nobase_include_HEADERS = \
 	asio/detail/impl/signal_set_service.ipp \
 	asio/detail/impl/socket_ops.ipp \
 	asio/detail/impl/socket_select_interrupter.ipp \
+	asio/detail/impl/spin_reactor.hpp \
+	asio/detail/impl/spin_reactor.ipp \
+	asio/detail/impl/stderr_handler_tracking.ipp \
 	asio/detail/impl/strand_executor_service.hpp \
 	asio/detail/impl/strand_executor_service.ipp \
 	asio/detail/impl/strand_service.hpp \
 	asio/detail/impl/strand_service.ipp \
 	asio/detail/impl/thread_context.ipp \
 	asio/detail/impl/throw_error.ipp \
-	asio/detail/impl/timer_queue_ptime.ipp \
 	asio/detail/impl/timer_queue_set.ipp \
+	asio/detail/impl/win_critsec_mutex.ipp \
 	asio/detail/impl/win_event.ipp \
 	asio/detail/impl/win_iocp_file_service.ipp \
 	asio/detail/impl/win_iocp_handle_service.ipp \
@@ -154,7 +199,6 @@ nobase_include_HEADERS = \
 	asio/detail/impl/win_iocp_io_context.ipp \
 	asio/detail/impl/win_iocp_serial_port_service.ipp \
 	asio/detail/impl/win_iocp_socket_service_base.ipp \
-	asio/detail/impl/win_mutex.ipp \
 	asio/detail/impl/win_object_handle_service.ipp \
 	asio/detail/impl/winrt_ssocket_service_base.ipp \
 	asio/detail/impl/winrt_timer_scheduler.hpp \
@@ -163,6 +207,10 @@ nobase_include_HEADERS = \
 	asio/detail/impl/win_static_mutex.ipp \
 	asio/detail/impl/win_thread.ipp \
 	asio/detail/impl/win_tss_ptr.ipp \
+	asio/detail/initiate_defer.hpp \
+	asio/detail/initiate_dispatch.hpp \
+	asio/detail/initiate_post.hpp \
+	asio/detail/initiation_base.hpp \
 	asio/detail/io_control.hpp \
 	asio/detail/io_object_impl.hpp \
 	asio/detail/io_uring_descriptor_read_at_op.hpp \
@@ -177,9 +225,11 @@ nobase_include_HEADERS = \
 	asio/detail/io_uring_socket_accept_op.hpp \
 	asio/detail/io_uring_socket_connect_op.hpp \
 	asio/detail/io_uring_socket_recvfrom_op.hpp \
+	asio/detail/io_uring_socket_recvmmsg_op.hpp \
 	asio/detail/io_uring_socket_recvmsg_op.hpp \
 	asio/detail/io_uring_socket_recv_op.hpp \
 	asio/detail/io_uring_socket_send_op.hpp \
+	asio/detail/io_uring_socket_sendmmsg_op.hpp \
 	asio/detail/io_uring_socket_sendto_op.hpp \
 	asio/detail/io_uring_socket_service_base.hpp \
 	asio/detail/io_uring_socket_service.hpp \
@@ -190,9 +240,9 @@ nobase_include_HEADERS = \
 	asio/detail/kqueue_reactor.hpp \
 	asio/detail/limits.hpp \
 	asio/detail/local_free_on_block_exit.hpp \
-	asio/detail/macos_fenced_block.hpp \
 	asio/detail/memory.hpp \
 	asio/detail/mutex.hpp \
+	asio/detail/native_executors.hpp \
 	asio/detail/non_const_lvalue.hpp \
 	asio/detail/noncopyable.hpp \
 	asio/detail/null_event.hpp \
@@ -210,6 +260,9 @@ nobase_include_HEADERS = \
 	asio/detail/operation.hpp \
 	asio/detail/op_queue.hpp \
 	asio/detail/pipe_select_interrupter.hpp \
+	asio/detail/perfetto_handler_tracking.hpp \
+	asio/detail/perfetto_protocol.hpp \
+	asio/detail/perfetto_writer.hpp \
 	asio/detail/pop_options.hpp \
 	asio/detail/posix_event.hpp \
 	asio/detail/posix_fd_set_adapter.hpp \
@@ -226,9 +279,11 @@ nobase_include_HEADERS = \
 	asio/detail/reactive_socket_accept_op.hpp \
 	asio/detail/reactive_socket_connect_op.hpp \
 	asio/detail/reactive_socket_recvfrom_op.hpp \
+	asio/detail/reactive_socket_recvmmsg_op.hpp \
 	asio/detail/reactive_socket_recvmsg_op.hpp \
 	asio/detail/reactive_socket_recv_op.hpp \
 	asio/detail/reactive_socket_send_op.hpp \
+	asio/detail/reactive_socket_sendmmsg_op.hpp \
 	asio/detail/reactive_socket_sendto_op.hpp \
 	asio/detail/reactive_socket_service_base.hpp \
 	asio/detail/reactive_socket_service.hpp \
@@ -242,6 +297,7 @@ nobase_include_HEADERS = \
 	asio/detail/resolve_op.hpp \
 	asio/detail/resolve_query_op.hpp \
 	asio/detail/resolver_service_base.hpp \
+	asio/detail/resolver_thread_pool.hpp \
 	asio/detail/resolver_service.hpp \
 	asio/detail/scheduler.hpp \
 	asio/detail/scheduler_operation.hpp \
@@ -257,13 +313,16 @@ nobase_include_HEADERS = \
 	asio/detail/signal_init.hpp \
 	asio/detail/signal_op.hpp \
 	asio/detail/signal_set_service.hpp \
+	asio/detail/single_datagram_handler.hpp \
+	asio/detail/size_sequence_adapter.hpp \
+	asio/detail/slim_mutex.hpp \
 	asio/detail/socket_holder.hpp \
 	asio/detail/socket_ops.hpp \
 	asio/detail/socket_option.hpp \
 	asio/detail/socket_select_interrupter.hpp \
 	asio/detail/socket_types.hpp \
-	asio/detail/solaris_fenced_block.hpp \
 	asio/detail/source_location.hpp \
+	asio/detail/spin_reactor.hpp \
 	asio/detail/static_mutex.hpp \
 	asio/detail/std_event.hpp \
 	asio/detail/std_fenced_block.hpp \
@@ -271,6 +330,7 @@ nobase_include_HEADERS = \
 	asio/detail/std_mutex.hpp \
 	asio/detail/std_static_mutex.hpp \
 	asio/detail/std_thread.hpp \
+	asio/detail/stderr_handler_tracking.hpp \
 	asio/detail/strand_executor_service.hpp \
 	asio/detail/strand_service.hpp \
 	asio/detail/string_view.hpp \
@@ -280,23 +340,24 @@ nobase_include_HEADERS = \
 	asio/detail/thread_info_base.hpp \
 	asio/detail/throw_error.hpp \
 	asio/detail/throw_exception.hpp \
+	asio/detail/timed_cancel_op.hpp \
 	asio/detail/timer_queue_base.hpp \
 	asio/detail/timer_queue.hpp \
-	asio/detail/timer_queue_ptime.hpp \
 	asio/detail/timer_queue_set.hpp \
 	asio/detail/timer_scheduler_fwd.hpp \
 	asio/detail/timer_scheduler.hpp \
+	asio/detail/triggered_cancel_op.hpp \
 	asio/detail/tss_ptr.hpp \
 	asio/detail/type_traits.hpp \
+	asio/detail/unwrap_ref.hpp \
 	asio/detail/utility.hpp \
-	asio/detail/variadic_templates.hpp \
 	asio/detail/wait_handler.hpp \
 	asio/detail/wait_op.hpp \
 	asio/detail/winapp_thread.hpp \
 	asio/detail/wince_thread.hpp \
+	asio/detail/win_critsec_mutex.hpp \
 	asio/detail/win_event.hpp \
 	asio/detail/win_fd_set_adapter.hpp \
-	asio/detail/win_fenced_block.hpp \
 	asio/detail/win_global.hpp \
 	asio/detail/win_iocp_file_service.hpp \
 	asio/detail/win_iocp_handle_read_op.hpp \
@@ -338,6 +399,8 @@ nobase_include_HEADERS = \
 	asio/detail/work_dispatcher.hpp \
 	asio/detail/wrapped_handler.hpp \
 	asio/dispatch.hpp \
+	asio/disposition.hpp \
+	asio/eager.hpp \
 	asio/error_code.hpp \
 	asio/error.hpp \
 	asio/execution.hpp \
@@ -347,43 +410,20 @@ nobase_include_HEADERS = \
 	asio/execution/bad_executor.hpp \
 	asio/execution/blocking.hpp \
 	asio/execution/blocking_adaptation.hpp \
-	asio/execution/bulk_execute.hpp \
-	asio/execution/bulk_guarantee.hpp \
-	asio/execution/connect.hpp \
 	asio/execution/context.hpp \
 	asio/execution/context_as.hpp \
-	asio/execution/detail/as_invocable.hpp \
-	asio/execution/detail/as_operation.hpp \
-	asio/execution/detail/as_receiver.hpp \
-	asio/execution/detail/bulk_sender.hpp \
-	asio/execution/detail/submit_receiver.hpp \
-	asio/execution/detail/void_receiver.hpp \
-	asio/execution/execute.hpp \
 	asio/execution/executor.hpp \
-	asio/execution/impl/bad_executor.ipp \
-	asio/execution/impl/receiver_invocation_error.ipp \
+	asio/execution/inline_exception_handling.hpp \
 	asio/execution/invocable_archetype.hpp \
 	asio/execution/mapping.hpp \
 	asio/execution/occupancy.hpp \
-	asio/execution/operation_state.hpp \
 	asio/execution/outstanding_work.hpp \
 	asio/execution/prefer_only.hpp \
-	asio/execution/receiver.hpp \
-	asio/execution/receiver_invocation_error.hpp \
 	asio/execution/relationship.hpp \
-	asio/execution/schedule.hpp \
-	asio/execution/scheduler.hpp \
-	asio/execution/sender.hpp \
-	asio/execution/set_done.hpp \
-	asio/execution/set_error.hpp \
-	asio/execution/set_value.hpp \
-	asio/execution/start.hpp \
-	asio/execution/submit.hpp \
+	asio/execution/staging_executor.hpp \
 	asio/executor.hpp \
 	asio/executor_work_guard.hpp \
-	asio/experimental/append.hpp \
 	asio/experimental/as_single.hpp \
-	asio/experimental/as_tuple.hpp \
 	asio/experimental/awaitable_operators.hpp \
 	asio/experimental/basic_channel.hpp \
 	asio/experimental/basic_concurrent_channel.hpp \
@@ -391,23 +431,13 @@ nobase_include_HEADERS = \
 	asio/experimental/channel.hpp \
 	asio/experimental/channel_error.hpp \
 	asio/experimental/channel_traits.hpp \
+	asio/experimental/co_composed.hpp \
 	asio/experimental/co_spawn.hpp \
 	asio/experimental/concurrent_channel.hpp \
 	asio/experimental/coro.hpp \
 	asio/experimental/coro_traits.hpp \
-	asio/experimental/deferred.hpp \
-	asio/experimental/detail/channel_handler.hpp \
-	asio/experimental/detail/channel_message.hpp \
-	asio/experimental/detail/channel_operation.hpp \
-	asio/experimental/detail/channel_payload.hpp \
-	asio/experimental/detail/channel_receive_op.hpp \
-	asio/experimental/detail/channel_send_functions.hpp \
-	asio/experimental/detail/channel_send_op.hpp \
-	asio/experimental/detail/channel_service.hpp \
-	asio/experimental/detail/completion_handler_erasure.hpp \
+	asio/experimental/detail/coro_completion_handler.hpp \
 	asio/experimental/detail/coro_promise_allocator.hpp \
-	asio/experimental/detail/has_signature.hpp \
-	asio/experimental/detail/impl/channel_service.hpp \
 	asio/experimental/detail/partial_promise.hpp \
 	asio/experimental/impl/as_single.hpp \
 	asio/experimental/impl/channel_error.ipp \
@@ -415,11 +445,13 @@ nobase_include_HEADERS = \
 	asio/experimental/impl/parallel_group.hpp \
 	asio/experimental/impl/promise.hpp \
 	asio/experimental/impl/use_coro.hpp \
+	asio/experimental/impl/use_promise.hpp \
 	asio/experimental/parallel_group.hpp \
-	asio/experimental/prepend.hpp \
 	asio/experimental/promise.hpp \
 	asio/experimental/use_coro.hpp \
+	asio/experimental/use_promise.hpp \
 	asio/file_base.hpp \
+	asio/fwd.hpp \
 	asio/generic/basic_endpoint.hpp \
 	asio/generic/datagram_protocol.hpp \
 	asio/generic/detail/endpoint.hpp \
@@ -427,41 +459,44 @@ nobase_include_HEADERS = \
 	asio/generic/raw_protocol.hpp \
 	asio/generic/seq_packet_protocol.hpp \
 	asio/generic/stream_protocol.hpp \
-	asio/handler_alloc_hook.hpp \
 	asio/handler_continuation_hook.hpp \
-	asio/handler_invoke_hook.hpp \
 	asio/high_resolution_timer.hpp \
 	asio.hpp \
+	asio/immediate.hpp \
+	asio/impl/any_completion_executor.ipp \
 	asio/impl/any_io_executor.ipp \
 	asio/impl/append.hpp \
 	asio/impl/as_tuple.hpp \
 	asio/impl/awaitable.hpp \
+	asio/impl/awaitable.ipp \
 	asio/impl/buffered_read_stream.hpp \
 	asio/impl/buffered_write_stream.hpp \
+	asio/impl/cancel_after.hpp \
+	asio/impl/cancel_at.hpp \
 	asio/impl/cancellation_signal.ipp \
+	asio/impl/channel_error.ipp \
 	asio/impl/co_spawn.hpp \
+	asio/impl/config.hpp \
+	asio/impl/config.ipp \
 	asio/impl/connect.hpp \
 	asio/impl/connect_pipe.hpp \
 	asio/impl/connect_pipe.ipp \
-	asio/impl/defer.hpp \
+	asio/impl/consign.hpp \
 	asio/impl/deferred.hpp \
 	asio/impl/detached.hpp \
-	asio/impl/dispatch.hpp \
+	asio/impl/eager.hpp \
 	asio/impl/error_code.ipp \
 	asio/impl/error.ipp \
 	asio/impl/execution_context.hpp \
 	asio/impl/execution_context.ipp \
 	asio/impl/executor.hpp \
-	asio/impl/executor.ipp \
-	asio/impl/handler_alloc_hook.ipp \
 	asio/impl/io_context.hpp \
 	asio/impl/io_context.ipp \
-	asio/impl/multiple_exceptions.ipp \
-	asio/impl/post.hpp \
 	asio/impl/prepend.hpp \
 	asio/impl/read_at.hpp \
 	asio/impl/read.hpp \
 	asio/impl/read_until.hpp \
+	asio/impl/redirect_disposition.hpp \
 	asio/impl/redirect_error.hpp \
 	asio/impl/serial_port_base.hpp \
 	asio/impl/serial_port_base.ipp \
@@ -472,14 +507,16 @@ nobase_include_HEADERS = \
 	asio/impl/system_executor.hpp \
 	asio/impl/thread_pool.hpp \
 	asio/impl/thread_pool.ipp \
+	asio/impl/trampoline.hpp \
+	asio/impl/trampoline.ipp \
 	asio/impl/use_awaitable.hpp \
 	asio/impl/use_future.hpp \
 	asio/impl/write_at.hpp \
 	asio/impl/write.hpp \
+	asio/inline_executor.hpp \
+	asio/inline_or_executor.hpp \
 	asio/io_context.hpp \
 	asio/io_context_strand.hpp \
-	asio/io_service.hpp \
-	asio/io_service_strand.hpp \
 	asio/ip/address.hpp \
 	asio/ip/address_v4.hpp \
 	asio/ip/address_v4_iterator.hpp \
@@ -524,15 +561,18 @@ nobase_include_HEADERS = \
 	asio/is_contiguous_iterator.hpp \
 	asio/is_executor.hpp \
 	asio/is_read_buffered.hpp \
+	asio/is_shallow_mutable_sequence.hpp \
 	asio/is_write_buffered.hpp \
 	asio/local/basic_endpoint.hpp \
 	asio/local/connect_pair.hpp \
 	asio/local/datagram_protocol.hpp \
 	asio/local/detail/endpoint.hpp \
 	asio/local/detail/impl/endpoint.ipp \
+	asio/local/seq_packet_protocol.hpp \
 	asio/local/stream_protocol.hpp \
 	asio/multiple_exceptions.hpp \
 	asio/packaged_task.hpp \
+	asio/piping.hpp \
 	asio/placeholders.hpp \
 	asio/posix/basic_descriptor.hpp \
 	asio/posix/basic_stream_descriptor.hpp \
@@ -549,12 +589,14 @@ nobase_include_HEADERS = \
 	asio/read_until.hpp \
 	asio/readable_pipe.hpp \
 	asio/recycling_allocator.hpp \
+	asio/redirect_disposition.hpp \
 	asio/redirect_error.hpp \
 	asio/registered_buffer.hpp \
 	asio/require.hpp \
 	asio/require_concept.hpp \
 	asio/serial_port_base.hpp \
 	asio/serial_port.hpp \
+	asio/signal_set_base.hpp \
 	asio/signal_set.hpp \
 	asio/socket_base.hpp \
 	asio/spawn.hpp \
@@ -581,9 +623,7 @@ nobase_include_HEADERS = \
 	asio/ssl/impl/context.ipp \
 	asio/ssl/impl/error.ipp \
 	asio/ssl/impl/host_name_verification.ipp \
-	asio/ssl/impl/rfc2818_verification.ipp \
 	asio/ssl/impl/src.hpp \
-	asio/ssl/rfc2818_verification.hpp \
 	asio/ssl/stream_base.hpp \
 	asio/ssl/stream.hpp \
 	asio/ssl/verify_context.hpp \
@@ -601,12 +641,7 @@ nobase_include_HEADERS = \
 	asio/thread.hpp \
 	asio/thread_pool.hpp \
 	asio/time_traits.hpp \
-	asio/traits/bulk_execute_free.hpp \
-	asio/traits/bulk_execute_member.hpp \
-	asio/traits/connect_free.hpp \
-	asio/traits/connect_member.hpp \
 	asio/traits/equality_comparable.hpp \
-	asio/traits/execute_free.hpp \
 	asio/traits/execute_member.hpp \
 	asio/traits/prefer_free.hpp \
 	asio/traits/prefer_member.hpp \
@@ -617,21 +652,10 @@ nobase_include_HEADERS = \
 	asio/traits/require_concept_member.hpp \
 	asio/traits/require_free.hpp \
 	asio/traits/require_member.hpp \
-	asio/traits/schedule_free.hpp \
-	asio/traits/schedule_member.hpp \
-	asio/traits/set_done_free.hpp \
-	asio/traits/set_done_member.hpp \
-	asio/traits/set_error_free.hpp \
-	asio/traits/set_error_member.hpp \
-	asio/traits/set_value_free.hpp \
-	asio/traits/set_value_member.hpp \
-	asio/traits/start_free.hpp \
-	asio/traits/start_member.hpp \
 	asio/traits/static_query.hpp \
 	asio/traits/static_require.hpp \
 	asio/traits/static_require_concept.hpp \
-	asio/traits/submit_free.hpp \
-	asio/traits/submit_member.hpp \
+	asio/trampoline.hpp \
 	asio/ts/buffer.hpp \
 	asio/ts/executor.hpp \
 	asio/ts/internet.hpp \

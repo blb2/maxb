@@ -2,7 +2,7 @@
 // detail/impl/win_iocp_serial_port_service.ipp
 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 //
-// Copyright (c) 2003-2022 Christopher M. Kohlhoff (chris at kohlhoff dot com)
+// Copyright (c) 2003-2026 Christopher M. Kohlhoff (chris at kohlhoff dot com)
 // Copyright (c) 2008 Rep Invariant Systems, Inc. (info@repinvariant.com)
 //
 // Distributed under the Boost Software License, Version 1.0. (See accompanying
@@ -22,10 +22,12 @@
 
 #include <cstring>
 #include "asio/detail/win_iocp_serial_port_service.hpp"
+#include "asio/error.hpp"
 
 #include "asio/detail/push_options.hpp"
 
 namespace asio {
+ASIO_INLINE_NAMESPACE_BEGIN
 namespace detail {
 
 win_iocp_serial_port_service::win_iocp_serial_port_service(
@@ -164,7 +166,7 @@ asio::error_code win_iocp_serial_port_service::do_set_option(
     return ec;
   }
 
-  ec = asio::error_code();
+  asio::error::clear(ec);
   return ec;
 }
 
@@ -191,6 +193,7 @@ asio::error_code win_iocp_serial_port_service::do_get_option(
 }
 
 } // namespace detail
+ASIO_INLINE_NAMESPACE_END
 } // namespace asio
 
 #include "asio/detail/pop_options.hpp"
