@@ -49,12 +49,9 @@ endif()
 # are set to be under the build directory, with separate subdirectories for each
 # build type. The output directories are set for static libraries, shared
 # libraries, and executables.
-foreach(CONFIG_TYPE "Debug" "Release" "MinSizeRel" "RelWithDebInfo")
-	string(TOUPPER "${CONFIG_TYPE}" CONFIG_TYPE_UPPER)
-	set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY_${CONFIG_TYPE_UPPER} "${CMAKE_BINARY_DIR}/out/lib/${CONFIG_TYPE}")
-	set(CMAKE_LIBRARY_OUTPUT_DIRECTORY_${CONFIG_TYPE_UPPER} "${CMAKE_BINARY_DIR}/out/lib/${CONFIG_TYPE}")
-	set(CMAKE_RUNTIME_OUTPUT_DIRECTORY_${CONFIG_TYPE_UPPER} "${CMAKE_BINARY_DIR}/out/bin/${CONFIG_TYPE}")
-endforeach()
+set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/out/lib")
+set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/out/lib")
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/out/bin")
 
 # This project requires at least C++20.
 set(CMAKE_CXX_STANDARD 20)
