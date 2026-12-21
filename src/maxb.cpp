@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2018-2023, Brian Brice. All rights reserved.
+ * Copyright (C) 2018-2026, Brian Brice. All rights reserved.
  *
  * This file is part of maxb.
  *
@@ -182,7 +182,7 @@ int main(int argc, char* argv[])
 
 	delete io_work;
 	io_work = nullptr;
-	
+
 	for (auto& thread : io_threads) {
 		thread.join();
 	}
